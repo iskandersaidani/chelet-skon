@@ -1,0 +1,33 @@
+# Secrets — ne jamais publier
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+local.properties
+keystore.properties
+signing.properties
+*secret*
+*password*
+
+# Android build
+android/build/
+android/tools/
+*.idsig
+*.aab
+*.dex
+*.class
+
+# Outils et caches
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/
+*.log
+*.tmp
+
+# Fichiers personnels
+*.docx.bak
+~$*

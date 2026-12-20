@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chelet Skon — Le Dessinateur intrus (PC)</title>
+<style>
+:root{--blue:#1b6ca8;--blue-d:#0d4d7a;--ochre:#8f5d14;--ochre-l:#d98e2b;--harissa:#b23227;--olive:#4d7031;--ink:#24313a;--muted:#52636e;--bg:#fdf6e9;--card:#fffdf7;--line:#e7dcc4}
+body.dark{--ink:#f2ead8;--muted:#c9bfa8;--bg:#17242e;--card:#21323f;--line:#3a4f5e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px 60px}
+.hero{text-align:center;padding:18px 0 4px}.hero svg{width:110px;height:110px}
+h1{font-family:Georgia,serif;font-size:44px;margin:2px 0;color:var(--blue-d)}body.dark h1{color:#9fd0f2}
+.sub{font-weight:700;margin:0}.slogan{color:var(--muted);font-style:italic;margin:6px 0 12px}
+.zellige{height:14px;border-radius:7px;background:repeating-linear-gradient(45deg,var(--blue) 0 12px,var(--ochre-l) 12px 24px,#fff 24px 36px)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 5px 0 var(--line)}
+.hidden{display:none!important}.big{font-size:27px;font-weight:800;text-align:center;margin:4px 0 12px}
+.hint{color:var(--muted);text-align:center}.err{color:var(--harissa);font-weight:700;text-align:center;min-height:1.2em}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:15px 22px;margin:7px 0;width:100%;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-d);transition:transform .06s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-d)}
+button.alt{background:var(--olive);box-shadow:0 4px 0 #38531f}button.ghost{background:transparent;color:var(--blue-d);border:2px solid var(--blue);box-shadow:none}
+body.dark button.ghost{color:#9fd0f2}button.warn{background:var(--harissa);box-shadow:0 4px 0 #7c2119}
+button:disabled{opacity:.45;cursor:not-allowed}button small{display:block;font-weight:400;font-size:14px;margin-top:4px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--ochre-l);outline-offset:2px}
+input,select{font:inherit;width:100%;padding:13px 16px;margin:7px 0;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.name-row{display:flex;gap:10px;align-items:center}.name-row input{flex:1}
+.dot{width:34px;height:34px;border-radius:50%;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0;margin:0}
+.remove{width:48px;flex:none;background:transparent;color:var(--harissa);border:2px solid var(--harissa);box-shadow:none}
+#menuBtn{position:fixed;top:12px;inset-inline-end:12px;width:56px;height:56px;border-radius:50%;font-size:24px;z-index:60;padding:0}
+#menuOverlay{position:fixed;inset:0;background:rgba(20,35,45,.55);z-index:70;overflow:auto;padding:18px}
+#menuPanel{max-width:620px;margin:24px auto;background:var(--card);border-radius:22px;padding:22px;border:2px solid var(--line)}
+.opt-label{font-weight:800;margin:18px 0 4px}.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;width:auto;background:var(--card);color:var(--ink);border:2px solid var(--blue);box-shadow:none}
+.seg button.on{background:var(--ochre);color:#fff;border-color:var(--ochre)}
+.cat-row{display:flex;gap:10px;align-items:center;padding:7px 4px}.cat-row input{width:24px;height:24px;margin:0}
+.flip{perspective:900px;max-width:380px;margin:16px auto;cursor:pointer}.flip-inner{position:relative;min-height:300px;transition:transform .55s;transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;font-size:26px;font-weight:800}
+.face.front{background:var(--blue);color:#fff;border:6px solid var(--blue-d)}
+.face.front small{font-size:15px;font-weight:400}.face.back{transform:rotateY(180deg)}
+.face.back.normal{background:#ffe082;border:4px solid var(--ochre);color:#3d2c10}
+.face.back.intruder{background:#5b3a8e;border:4px solid #3d2566;color:#fff}
+.face .cat{font-size:17px;font-weight:600}
+.passname{font-size:40px;font-weight:900;text-align:center;color:var(--blue-d)}body.dark .passname{color:#9fd0f2}
+.turn-banner{font-size:25px;font-weight:900;text-align:center;color:var(--harissa)}
+.row{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin:6px 0}
+.timer{font-size:24px}.gauge{height:16px;background:var(--line);border-radius:999px;overflow:hidden}
+.gauge>div{height:100%;background:var(--ochre);transition:width .2s}
+canvas.board{width:100%;aspect-ratio:1;background:#fff;border:3px solid var(--line);border-radius:18px;touch-action:none;cursor:crosshair;display:block}
+canvas.small{max-width:460px;margin:12px auto;cursor:default}
+.tools{display:flex;gap:8px}.tools button{flex:1;background:var(--card);color:var(--ink);border:2px solid var(--blue);box-shadow:none}
+.tools button.on{background:var(--ochre);color:#fff;border-color:var(--ochre)}
+.player{display:flex;gap:10px;align-items:center;padding:9px 12px;border:2px solid var(--line);border-radius:14px;margin:7px 0}
+.player.active{outline:3px solid var(--ochre);font-weight:800}.player .score{margin-inline-start:auto;color:var(--muted)}
+.vote-btn{text-align:start}.vote-btn.picked{background:var(--ochre);box-shadow:0 4px 0 #6d460e}
+.badge{background:var(--ochre);color:#fff;border-radius:999px;padding:3px 11px;font-size:14px;font-weight:800}
+.discuss-timer{font-size:42px;font-weight:900;text-align:center}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:999px;z-index:90;font-weight:700;max-width:92vw;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:80;border-radius:3px;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(560deg);opacity:.15}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.flip-inner{transition:none}button{transition:none}}
+</style></head><body>
+<button id="menuBtn" aria-label="Menu du jeu" title="Menu">☰</button>
+<div id="ariaLive" class="sr-only" aria-live="polite"></div>
+<div id="menuOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="Menu">
+ <div id="menuPanel">
+  <p class="big" id="menuTitle">Menu Chelet Skon</p>
+  <div id="menuMain">
+   <button id="menuResume" class="alt"></button>
+   <button id="menuRestart"></button>
+   <button id="menuNew"></button>
+   <button id="menuOptionsBtn" class="ghost"></button>
+   <button id="menuHistoryBtn" class="ghost"></button>
+   <button id="menuQuit" class="warn"></button>
+  </div>
+  <div id="menuOptions" class="hidden">
+   <p class="opt-label" id="optLangLabel"></p>
+   <div class="seg" id="optLangSeg"><button data-lang="fr">Français</button><button data-lang="ar">العربية</button></div>
+   <p class="opt-label" id="optTurnLabel"></p>
+   <div class="seg" id="optTurnSeg"><button data-turn="10">10 s</button><button data-turn="20">20 s</button><button data-turn="30">30 s</button></div>
+   <p class="opt-label" id="optInkLabel"></p>
+   <div class="seg" id="optInkSeg"><button data-ink="limited" id="inkLimitedBtn"></button><button data-ink="unlimited" id="inkUnlimitedBtn"></button></div>
+   <p class="opt-label" id="optCatsLabel"></p><p class="hint" id="optCatsHint"></p><div id="optCategories"></div>
+   <p class="opt-label" id="optDiffLabel"></p><p class="hint" id="optDiffHint"></p>
+   <div class="seg" id="optDiffSeg"><button data-diff="facile" id="diffFacileBtn"></button><button data-diff="normal" id="diffNormalBtn"></button><button data-diff="difficile" id="diffDifficileBtn"></button></div>
+   <p class="opt-label" id="optTwoLabel"></p><p class="hint" id="optTwoHint"></p>
+   <div class="seg" id="optTwoSeg"><button data-two="off" id="twoOffBtn"></button><button data-two="on" id="twoOnBtn"></button></div>
+   <p class="opt-label" id="optDiscussLabel"></p>
+   <div class="seg" id="optDiscussSeg"><button data-discuss="0" id="discussOffBtn"></button><button data-discuss="30">30 s</button><button data-discuss="60">60 s</button><button data-discuss="90">90 s</button></div>
+   <p class="opt-label" id="optDarkLabel"></p>
+   <div class="seg" id="optDarkSeg"><button data-dark="off" id="darkOffBtn"></button><button data-dark="on" id="darkOnBtn"></button></div>
+   <p class="opt-label" id="optSoundLabel"></p>
+   <div class="seg" id="optSoundSeg"><button data-sound="off" id="soundOffBtn"></button><button data-sound="on" id="soundOnBtn"></button></div>
+   <p class="opt-label" id="optCustomLabel"></p><p class="hint" id="optCustomHint"></p>
+   <input id="customWord" maxlength="40"><select id="customCat"></select>
+   <button id="customAdd" class="ghost"></button><div id="customList"></div>
+   <p class="opt-label" id="optDataLabel"></p><p class="hint" id="optDataHint"></p>
+   <button id="exportBtn" class="ghost"></button>
+   <button id="importBtn" class="ghost"></button>
+   <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+   <button id="menuOptionsBack" class="alt"></button>
+  </div>
+  <div id="menuHistory" class="hidden">
+   <p class="big" id="historyTitle"></p><p class="hint" id="historyHint"></p>
+   <div id="historyList"></div>
+   <button id="historyReset" class="warn"></button>
+   <button id="menuHistoryBack" class="alt"></button>
+  </div>
+  <div id="menuConfirm" class="hidden">
+   <p class="big" id="menuConfirmTxt"></p>
+   <button id="menuConfirmYes" class="warn"></button>
+   <button id="menuConfirmNo" class="alt"></button>
+  </div>
+ </div>
+</div>
+<div id="toast" class="hidden" role="status"></div>
+<div class="wrap">
+ <div class="hero">
+  <svg viewBox="0 0 200 200" role="img" aria-label="Porte bleue, crayon et point d'interrogation">
+   <path d="M45 185 V85 a55 55 0 0 1 110 0 V185 Z" fill="#1b6ca8" stroke="#0d4d7a" stroke-width="6"/>
+   <g fill="#ffe082"><circle cx="72" cy="95" r="5"/><circle cx="100" cy="80" r="5"/><circle cx="128" cy="95" r="5"/><circle cx="72" cy="130" r="5"/><circle cx="100" cy="130" r="5"/><circle cx="128" cy="130" r="5"/><circle cx="72" cy="162" r="5"/><circle cx="128" cy="162" r="5"/></g>
+   <path d="M52 168 L138 66 l18 16 L70 184 Z" fill="#d98e2b" stroke="#8a5a2b" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M138 66 l26-22 -8 38 Z" fill="#ffe082" stroke="#8a5a2b" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M150 38 a17 17 0 1 1 12 30 c-7 4-9 7-9 14" fill="none" stroke="#b23227" stroke-width="11" stroke-linecap="round"/>
+   <circle cx="153" cy="100" r="7" fill="#b23227"/></svg>
+  <h1>Chelet Skon</h1><p class="sub" id="appSub"></p><p class="slogan" id="appSlogan"></p><div class="zellige"></div>
+ </div>
+
+ <section id="lang" class="card hidden" aria-label="Langue">
+  <p class="big">Choisis ta langue</p><p class="big" dir="rtl" lang="ar">اختر لغتك</p>
+  <button id="langFr">Français<small>Jouer en français, à la souris, sur ce PC</small></button>
+  <button id="langAr" class="alt" dir="rtl" lang="ar">العربية<small>العب بالعربية، بالفأرة، على الحاسوب هذا</small></button>
+ </section>
+
+ <section id="setup" class="card hidden">
+  <p class="big" id="setupTitle"></p><p class="hint" id="setupHint"></p>
+  <div id="names"></div>
+  <button id="addPlayer" class="ghost"></button>
+  <button id="setupSettings" class="ghost"></button>
+  <p class="hint" id="settingsSummary"></p>
+  <button id="startGame" class="alt"></button>
+  <p class="err" id="setupErr"></p>
+  <ul id="rulesList"></ul>
+ </section>
+
+ <section id="pass" class="card hidden">
+  <p class="big" id="passTitle"></p><p class="passname" id="passName"></p>
+  <p class="hint" id="passHint"></p>
+  <button id="passBtn" class="alt"></button>
+  <button id="passSkip" class="ghost hidden"></button>
+ </section>
+
+ <section id="reveal" class="card hidden">
+  <p class="big" id="revealTitle"></p><p class="hint" id="revealHint"></p>
+  <div class="flip" id="flip" role="button" tabindex="0" aria-label="Carte secrète"><div class="flip-inner">
+   <div class="face front">Chelet Skon<small id="flipHint"></small></div>
+   <div class="face back normal" id="cardBack"></div>
+  </div></div>
+  <button id="ackBtn" class="alt"></button>
+ </section>
+
+ <section id="draw" class="card hidden">
+  <p class="turn-banner" id="drawBanner"></p>
+  <div class="row"><span id="turnInfo"></span><span class="timer" id="timer"></span></div>
+  <div class="row"><span id="inkLabel"></span><span id="inkTxt"></span></div>
+  <div class="gauge"><div id="inkBar" style="width:100%"></div></div>
+  <canvas id="board" class="board" width="720" height="720" aria-label="Zone de dessin"></canvas>
+  <div class="tools">
+   <button id="toolPencil" class="on"></button><button id="toolEraser"></button><button id="toolUndo"></button>
+  </div>
+  <p class="hint" id="drawHint"></p>
+  <button id="endTurn" class="ghost"></button>
+  <div id="drawPlayers"></div>
+ </section>
+
+ <section id="discuss" class="card hidden">
+  <p class="big" id="discussTitle"></p><p class="discuss-timer" id="discussTimer"></p>
+  <p class="hint" id="discussHint"></p>
+  <button id="discussBtn" class="alt"></button>
+  <canvas id="boardDiscuss" class="board small" width="720" height="720"></canvas>
+ </section>
+
+ <section id="vote" class="card hidden">
+  <p class="big" id="voteTitle"></p><p class="hint" id="voteProgress"></p><p class="hint" id="voteHint"></p>
+  <div id="voteList"></div>
+  <button id="voteValidate" class="alt" disabled></button>
+  <button id="voteSkip" class="ghost"></button>
+  <p class="err" id="voteErr"></p>
+ </section>
+
+ <section id="guess" class="card hidden">
+  <p class="big" id="guessTitle"></p><div id="guessArea"></div>
+  <button id="guessSkip" class="ghost"></button>
+  <canvas id="boardGuess" class="board small" width="720" height="720"></canvas>
+ </section>
+
+ <section id="result" class="card hidden">
+  <p class="big" id="resultTitle"></p><p class="hint" id="resultTxt" style="font-size:17px"></p>
+  <canvas id="boardResult" class="board small" width="720" height="720"></canvas>
+  <div id="resultPlayers"></div>
+  <button id="resultSave" class="ghost"></button>
+  <button id="againBtn" class="alt"></button>
+  <button id="historyBtn" class="ghost"></button>
+  <button id="resetBtn" class="ghost"></button>
+  <button id="playersBtn" class="ghost"></button>
+ </section>
+</div>
+<script>
+"use strict";
+/*
+ * Chelet Skon — moteur du mode « un seul appareil » (on se passe le téléphone).
+ * Logique pure, sans DOM : testable sous Node, utilisée par index.html.
+ * Mêmes règles que le mode plusieurs téléphones : 3 à 8 joueurs, mot secret
+ * tunisien, intrus qui ne voit que la catégorie, dessin à tour de rôle,
+ * encre limitée, 20 secondes par tour, deux rotations, vote secret,
+ * dernière chance de l'intrus, scores cumulés.
+ */
+(function (global) {
+  var TURN_SECONDS = 20;
+  var INK_MAX = 2.2;
+  var ROTATIONS = 2;
+  var MIN_PLAYERS = 3;
+  var MAX_PLAYERS = 8;
+
+  var WORDS = [
+    ["Couscous", "Cuisine tunisienne"], ["Brik à l'œuf", "Cuisine tunisienne"],
+    ["Harissa", "Cuisine tunisienne"], ["Thé à la menthe", "Cuisine tunisienne"],
+    ["Makroudh", "Cuisine tunisienne"], ["Lablabi", "Cuisine tunisienne"],
+    ["Sidi Bou Saïd", "Villes et lieux"], ["La médina", "Villes et lieux"],
+    ["Le Colisée d'El Jem", "Villes et lieux"], ["Le désert de Douz", "Villes et lieux"],
+    ["Le port de Bizerte", "Villes et lieux"], ["La Grande Mosquée de Kairouan", "Villes et lieux"],
+    ["Une robe de mariée tunisienne", "Traditions"], ["Une lanterne du ramadan", "Traditions"],
+    ["Une chéchia", "Traditions"], ["Le henné", "Traditions"],
+    ["Un tapis de Kairouan", "Traditions"], ["La poterie de Nabeul", "Traditions"],
+    ["Un chameau", "Animaux"], ["Un chat de médina", "Animaux"],
+    ["Un âne", "Animaux"], ["Un flamant rose", "Animaux"],
+    ["Une cigogne", "Animaux"], ["Un poisson", "Animaux"],
+    ["Un potier", "Métiers"], ["Un pêcheur", "Métiers"],
+    ["Un vendeur de jasmin", "Métiers"], ["Un boulanger", "Métiers"],
+    ["Un tisserand", "Métiers"], ["Un chauffeur de louage", "Métiers"],
+    ["Une darbouka", "Objets du quotidien"], ["Un narguilé", "Objets du quotidien"],
+    ["Une porte bleue cloutée", "Objets du quotidien"], ["Un couffin", "Objets du quotidien"],
+    ["Une théière", "Objets du quotidien"], ["Un vélo", "Objets du quotidien"],
+    ["Un olivier", "Mer et nature"], ["Un palmier dattier", "Mer et nature"],
+    ["Une barque de pêche", "Mer et nature"], ["Une île (Djerba)", "Mer et nature"],
+    ["Un jasmin", "Mer et nature"], ["Une figue de Barbarie", "Mer et nature"],
+    ["Un joueur de mezoued", "Fête et musique"], ["Un joueur d'oud", "Fête et musique"],
+    ["Une danseuse", "Fête et musique"], ["Une guirlande de fête", "Fête et musique"],
+    ["Un drapeau tunisien", "Fête et musique"], ["Des habits neufs de l'Aïd", "Fête et musique"]
+  ];
+
+  // Les mêmes 48 mots et 8 catégories en arabe simple (même ordre).
+  var WORDS_AR = [
+    "كسكسي", "بريك بالعظمة", "هريسة", "تاي بالنعناع", "مقروض", "لبلابي",
+    "سيدي بوسعيد", "المدينة العتيقة", "قصر الجم", "صحراء دوز",
+    "ميناء بنزرت", "جامع القيروان الكبير",
+    "كسوة عروسة تونسية", "فانوس رمضان", "شاشية", "الحنّة", "زربية القيروان", "فخار نابل",
+    "جمل", "قطوس المدينة العتيقة", "حمار", "نحام وردي", "لقلق", "حوتة",
+    "فخّاري", "صيّاد حوت", "بائع ياسمين", "خبّاز", "نسّاج", "سائق لواج",
+    "دربوكة", "شيشة", "باب أزرق بالمسامير", "قفّة", "برّاد", "بسكلات",
+    "زيتونة", "نخلة تمر", "فلوكة صيد", "جزيرة جربة",
+    "ياسمين", "هندي",
+    "عازف مزود", "عازف عود", "رقّاصة", "زينة الحفلة", "علم تونس", "حوايج العيد الجدد"
+  ];
+  var CATEGORIES_AR = {
+    "Cuisine tunisienne": "المطبخ التونسي",
+    "Villes et lieux": "مدن وأماكن",
+    "Traditions": "تقاليد",
+    "Animaux": "حيوانات",
+    "Métiers": "مهن",
+    "Objets du quotidien": "حاجات يومية",
+    "Mer et nature": "البحر والطبيعة",
+    "Fête et musique": "حفلات وموسيقى",
+    "Mes mots": "كلماتي"
+  };
+  function categoryLabel(cat, lang) {
+    return lang === "ar" && CATEGORIES_AR[cat] ? CATEGORIES_AR[cat] : cat;
+  }
+  // Mot affiche selon la langue (les mots personnalises restent tels quels).
+  function wordLabel(word, lang) {
+    for (var i = 0; i < WORDS.length; i++) {
+      if (WORDS[i][0] === word) return lang === "ar" ? WORDS_AR[i] : word;
+      if (WORDS_AR[i] === word) return lang === "ar" ? word : WORDS[i][0];
+    }
+    return word;
+  }
+
+  // Palette proposée aux joueurs (couleurs au choix, sans doublon).
+  var PLAYER_COLORS = ["#1b6ca8", "#c0392b", "#5b7f3c", "#d98e2b",
+                       "#7d4fa6", "#0e7c7b", "#b5446e", "#555555",
+                       "#8a5a2b", "#2e8b57", "#d35400", "#34495e"];
+  var DIFFICULTIES = ["facile", "normal", "difficile"];
+  var DISCUSSION_CHOICES = [0, 30, 60, 90];
+
+  var CATEGORIES = [];
+  WORDS.forEach(function (w) {
+    if (CATEGORIES.indexOf(w[1]) < 0) CATEGORIES.push(w[1]);
+  });
+  var CUSTOM_CATEGORY = "Mes mots";
+
+  // Première lettre utile du mot (mode facile) : on enlève l'article
+  // (« Un chameau » -> C, « La médina » -> M, « Couscous » -> C).
+  function firstLetter(word) {
+    var raw = String(word || "").trim();
+    if (/[\u0600-\u06FF]/.test(raw)) {
+      // Arabe : on enleve l'article « ال » au debut.
+      var ar = raw.replace(/^ال/, "");
+      return ar.charAt(0) || "?";
+    }
+    var w = raw
+      .replace(/^(un|une|le|la|les|des|du|de|d'|l')\s+/i, "")
+      .replace(/^l'/i, "");
+    var ch = w.charAt(0).toUpperCase();
+    return ch || "?";
+  }
+
+  // Nom de fichier propre pour le dessin sauvegardé (sans accents).
+  function drawingFileName(word, dateStr) {
+    var slug = normalize(word || "dessin").replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "dessin";
+    var d = String(dateStr || "").replace(/[^0-9-]/g, "");
+    return "chelet-skon-" + slug + (d ? "-" + d : "") + ".png";
+  }
+
+  // Distance d'un point à un segment (gomme).
+  function pointSegDist(p, a, b) {
+    var dx = b[0] - a[0], dy = b[1] - a[1];
+    var len2 = dx * dx + dy * dy;
+    var t = len2 ? Math.max(0, Math.min(1,
+      ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2)) : 0;
+    return dist(p, [a[0] + t * dx, a[1] + t * dy]);
+  }
+
+  // Nettoie une liste de mots personnalisés [{word, category}].
+  function cleanCustomWords(list) {
+    var out = [], seen = {};
+    (list || []).forEach(function (item) {
+      if (!item) return;
+      var word = String(item.word || "").trim().slice(0, 40);
+      var cat = String(item.category || CUSTOM_CATEGORY).trim().slice(0, 40)
+        || CUSTOM_CATEGORY;
+      if (word.length < 2 || out.length >= 100) return;
+      var key = normalize(word);
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push({ word: word, category: cat });
+    });
+    return out;
+  }
+
+  // Historique des scores entre soirées (logique pure, l'écran le
+  // mémorise dans localStorage). history = {clé: {name, points, rounds}}.
+  var History = {
+    add: function (history, entries) {
+      history = history || {};
+      (entries || []).forEach(function (e) {
+        if (!e || !e.name) return;
+        var key = String(e.name).trim().toLowerCase();
+        if (!key) return;
+        if (!history[key]) history[key] = { name: e.name, points: 0, rounds: 0 };
+        history[key].name = e.name;
+        history[key].points += (+e.points || 0);
+        history[key].rounds += 1;
+      });
+      return history;
+    },
+    sorted: function (history) {
+      return Object.keys(history || {}).map(function (k) { return history[k]; })
+        .sort(function (a, b) {
+          return b.points - a.points || b.rounds - a.rounds
+            || a.name.localeCompare(b.name);
+        });
+    },
+    reset: function () { return {}; }
+  };
+
+  function normalize(text) {
+    return String(text || "").trim().toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function dist(a, b) {
+    var dx = a[0] - b[0], dy = a[1] - b[1];
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function strokeLength(pts) {
+    var len = 0;
+    for (var i = 1; i < pts.length; i++) len += dist(pts[i], pts[i - 1]);
+    return len;
+  }
+
+  function createGame(names, rng, options) {
+    rng = rng || Math.random;
+    options = options || {};
+    var clean = (names || []).map(function (n) { return String(n || "").trim().slice(0, 20); })
+      .filter(function (n) { return n.length > 0; });
+    if (clean.length < MIN_PLAYERS) throw new Error("Il faut au moins 3 joueurs");
+    if (clean.length > MAX_PLAYERS) throw new Error("8 joueurs maximum");
+    var seen = {};
+    clean.forEach(function (n) {
+      var k = n.toLowerCase();
+      if (seen[k]) throw new Error("Deux joueurs ont le même prénom : " + n);
+      seen[k] = true;
+    });
+
+    // Couleurs choisies par les joueurs (options.colors, alignées sur les
+    // prénoms) : palette connue, pas de doublon, sinon couleur par défaut.
+    var chosenColors = [];
+    clean.forEach(function (name, i) {
+      var c = options.colors && options.colors[i];
+      if (PLAYER_COLORS.indexOf(c) < 0 || chosenColors.indexOf(c) >= 0) {
+        c = PLAYER_COLORS.filter(function (x) {
+          return chosenColors.indexOf(x) < 0;
+        })[0] || PLAYER_COLORS[i % PLAYER_COLORS.length];
+      }
+      chosenColors.push(c);
+    });
+
+    var g = {
+      phase: "setup", // setup | reveal | drawing | vote | guess | result
+      players: clean.map(function (name, i) {
+        return { id: "p" + i, name: name, color: chosenColors[i], score: 0 };
+      }),
+      word: null, category: null, intruderId: null, intruderIds: [],
+      guesserId: null, lastWord: null,
+      strokes: [], turnIndex: 0, totalTurns: 0, inkUsed: 0,
+      deadline: null, // ms epoch, posé par beginTurn(now)
+      votes: {}, voteRound: 1, guessOptions: [], result: null, round: 0, firstIndex: 0,
+      playedWords: Array.isArray(options.playedWords) ? options.playedWords.slice() : [],
+      lastIntruderIds: [], skippedVoters: {}, turnStrokes: 0,
+      // Options du menu ☰ (défauts = règles d'origine).
+      turnSeconds: [10, 20, 30].indexOf(options.turnSeconds) >= 0
+        ? options.turnSeconds : TURN_SECONDS,
+      inkMax: options.inkUnlimited ? Infinity : INK_MAX,
+      // Catégories cochées (null = toutes), mots personnalisés, mode facile.
+      categories: Array.isArray(options.categories) ? options.categories.slice() : null,
+      customWords: cleanCustomWords(options.customWords),
+      // Difficulté : facile = première lettre, normal = catégorie,
+      // difficile = catégorie secrète aussi. easyMode reste accepté.
+      difficulty: DIFFICULTIES.indexOf(options.difficulty) >= 0
+        ? options.difficulty : (options.easyMode ? "facile" : "normal"),
+      easyMode: false,
+      twoIntruders: !!options.twoIntruders,
+      discussionSeconds: DISCUSSION_CHOICES.indexOf(options.discussionSeconds) >= 0
+        ? options.discussionSeconds : 60,
+      lang: options.lang === "ar" ? "ar" : "fr",
+      discussionDeadline: null,
+      awaitingFirstStroke: false
+    };
+    g.easyMode = g.difficulty === "facile";
+
+    // Applique les options du menu ☰ : durée dès le prochain tour,
+    // encre dès le prochain trait (illimitée = Infinity), catégories,
+    // mots personnalisés et mode facile dès la prochaine manche.
+    g.setOptions = function (opts) {
+      opts = opts || {};
+      if ([10, 20, 30].indexOf(opts.turnSeconds) >= 0) g.turnSeconds = opts.turnSeconds;
+      if (typeof opts.inkUnlimited === "boolean") {
+        g.inkMax = opts.inkUnlimited ? Infinity : INK_MAX;
+      }
+      if (Array.isArray(opts.categories)) g.categories = opts.categories.slice();
+      if (opts.categories === null) g.categories = null;
+      if (Array.isArray(opts.customWords)) g.customWords = cleanCustomWords(opts.customWords);
+      if (DIFFICULTIES.indexOf(opts.difficulty) >= 0) g.difficulty = opts.difficulty;
+      else if (typeof opts.easyMode === "boolean") {
+        g.difficulty = opts.easyMode ? "facile" : "normal";
+      }
+      g.easyMode = g.difficulty === "facile";
+      if (typeof opts.twoIntruders === "boolean") g.twoIntruders = opts.twoIntruders;
+      if (DISCUSSION_CHOICES.indexOf(opts.discussionSeconds) >= 0) {
+        g.discussionSeconds = opts.discussionSeconds;
+      }
+      if (opts.lang === "ar" || opts.lang === "fr") g.lang = opts.lang;
+      if (Array.isArray(opts.playedWords)) g.playedWords = opts.playedWords.slice();
+      return g;
+    };
+
+    // Tous les mots possibles : les 48 tunisiens + les mots personnalisés.
+    // En arabe, mots et catégories sont affichés en arabe ; les mots
+    // personnalisés restent tels que skon les a écrits.
+    g.allWords = function () {
+      var base = WORDS.map(function (w, i) {
+        return g.lang === "ar" ? [WORDS_AR[i], CATEGORIES_AR[w[1]] || w[1]] : w;
+      });
+      return base.concat(g.customWords.map(function (c) {
+        return [c.word, categoryLabel(c.category, g.lang)];
+      }));
+    };
+    // Mots des catégories cochées seulement (catégories canoniques en
+    // français dans les réglages, affichées selon la langue).
+    g.wordPool = function () {
+      var all = g.allWords();
+      if (!g.categories) return all;
+      var wanted = g.categories.map(function (c) {
+        return categoryLabel(c, g.lang);
+      });
+      return all.filter(function (w) { return wanted.indexOf(w[1]) >= 0; });
+    };
+
+    function player(id) {
+      for (var i = 0; i < g.players.length; i++) if (g.players[i].id === id) return g.players[i];
+      return null;
+    }
+    g.player = player;
+
+    g.isIntruder = function (id) { return g.intruderIds.indexOf(id) >= 0; };
+
+    g.secretFor = function (id) {
+      if (g.isIntruder(id)) {
+        // Les intrus ne se connaissent pas : chacun voit seulement sa carte.
+        var sec = { intruder: true, twoIntruders: g.intruderIds.length > 1 };
+        if (g.difficulty === "difficile") {
+          sec.category = null; // catégorie secrète aussi
+        } else {
+          sec.category = g.category;
+          if (g.difficulty === "facile") sec.firstLetter = firstLetter(g.word);
+        }
+        return sec;
+      }
+      return { intruder: false, word: g.word, category: g.category };
+    };
+
+    g.startRound = function () {
+      var filtered = g.wordPool();
+      if (!filtered.length) {
+        throw new Error("Choisis au moins une catégorie avec des mots "
+          + "(menu ☰ → Options → Catégories).");
+      }
+      var pool = filtered.filter(function (w) {
+        return w[0] !== g.lastWord && g.playedWords.indexOf(w[0]) < 0;
+      });
+      if (!pool.length) { // tous vus : nouvelle memoire, sauf le dernier mot
+        g.playedWords = g.lastWord ? [g.lastWord] : [];
+        pool = filtered.filter(function (w) { return w[0] !== g.lastWord; });
+        if (!pool.length) pool = filtered;
+      }
+      if (g.twoIntruders && g.players.length < 6) {
+        throw new Error("Deux intrus : il faut au moins 6 joueurs. "
+          + "Ajoute des joueurs ou désactive l'option dans le menu.");
+      }
+      var pick = pool[Math.floor(rng() * pool.length)];
+      g.word = pick[0]; g.category = pick[1]; g.lastWord = g.word;
+      g.playedWords.push(g.word);
+      g.firstIndex = g.round % g.players.length; // le premier dessinateur tourne
+      var ids = g.players.map(function (pl) { return pl.id; });
+      for (var si = ids.length - 1; si > 0; si--) {
+        var sj = Math.floor(rng() * (si + 1));
+        var st = ids[si]; ids[si] = ids[sj]; ids[sj] = st;
+      }
+      g.intruderIds = ids.slice(0, g.twoIntruders ? 2 : 1);
+      // Eviter le meme intrus deux manches de suite (audit, 4+ joueurs).
+      for (var attempt = 0; attempt < 12 && g.players.length >= 4
+           && g.intruderIds.some(function (id) {
+                return g.lastIntruderIds.indexOf(id) >= 0; }); attempt++) {
+        for (var ri = ids.length - 1; ri > 0; ri--) {
+          var rj = Math.floor(rng() * (ri + 1));
+          var rt = ids[ri]; ids[ri] = ids[rj]; ids[rj] = rt;
+        }
+        g.intruderIds = ids.slice(0, g.twoIntruders ? 2 : 1);
+      }
+      g.lastIntruderIds = g.intruderIds.slice();
+      g.intruderId = g.intruderIds[0];
+      g.guesserId = null;
+      g.strokes = [];
+      g.turnIndex = 0;
+      g.totalTurns = g.players.length * ROTATIONS;
+      g.inkUsed = 0;
+      g.deadline = null;
+      g.votes = {};
+      g.skippedVoters = {};
+      g.turnStrokes = 0;
+      g.voteRound = 1;
+      g.guessOptions = [];
+      g.result = null;
+      g.discussionDeadline = null;
+      g.awaitingFirstStroke = false;
+      g.round++;
+      g.phase = "reveal";
+      return g;
+    };
+
+    // Joueur dont c'est le tour de dessiner. Valable dès la fin de la
+    // distribution (phase "reveal") : l'écran lit currentPlayer() pour
+    // afficher « passe le téléphone à… » AVANT beginTurnOnFirstStroke().
+    // Avant la correction du 20 déc. 2026, "reveal" donnait null, l'écran
+    // sautait directement à la Discussion (dessin vide) puis au vote,
+    // alors que la phase "vote" n'existait pas encore.
+    g.currentPlayer = function () {
+      if (g.phase !== "drawing" && g.phase !== "reveal") return null;
+      if (g.turnIndex >= g.totalTurns) return null;
+      return g.players[(g.firstIndex + g.turnIndex) % g.players.length];
+    };
+
+    // À appeler quand le joueur du tour a l'appareil en main et est prêt :
+    // le minuteur de 20 secondes démarre à ce moment-là.
+    g.beginTurn = function (now) {
+      if (g.phase === "reveal") g.phase = "drawing";
+      if (g.phase !== "drawing") return;
+      g.awaitingFirstStroke = false;
+      g.deadline = (now || Date.now()) + g.turnSeconds * 1000;
+    };
+
+    // Variante « dessin bloqué » corrigée : le minuteur ne démarre qu'au
+    // premier trait du joueur, pour ne pas expirer pendant qu'on se passe
+    // le téléphone ou qu'on cherche le canvas.
+    g.beginTurnOnFirstStroke = function () {
+      if (g.phase === "reveal") g.phase = "drawing";
+      if (g.phase !== "drawing") return;
+      g.deadline = null;
+      g.awaitingFirstStroke = true;
+    };
+    // À appeler au premier toucher du canvas : démarre le minuteur.
+    // Retourne true si le minuteur vient de démarrer.
+    g.startTimerIfNeeded = function (now) {
+      if (g.phase === "drawing" && g.awaitingFirstStroke) {
+        g.awaitingFirstStroke = false;
+        g.deadline = (now || Date.now()) + g.turnSeconds * 1000;
+        return true;
+      }
+      return false;
+    };
+
+    g.secondsLeft = function (now) {
+      if (!g.deadline) return null;
+      return Math.max(0, Math.round((g.deadline - (now || Date.now())) / 1000));
+    };
+
+    // Minuteur de discussion (optionnel) : démarre à l'écran Discussion,
+    // à zéro l'écran passe au vote. 0 = pas de minuteur.
+    g.beginDiscussion = function (now) {
+      g.discussionDeadline = g.discussionSeconds > 0
+        ? (now || Date.now()) + g.discussionSeconds * 1000 : null;
+      return g.discussionDeadline;
+    };
+    g.discussionSecondsLeft = function (now) {
+      if (!g.discussionDeadline) return null;
+      return Math.max(0, Math.round((g.discussionDeadline - (now || Date.now())) / 1000));
+    };
+    g.discussionExpired = function (now) {
+      return !!g.discussionDeadline && (now || Date.now()) >= g.discussionDeadline;
+    };
+
+    function advanceTurn() {
+      g.turnIndex++;
+      g.inkUsed = 0;
+      g.turnStrokes = 0;
+      g.deadline = null; // le suivant appuiera sur « À moi de dessiner »
+      g.awaitingFirstStroke = false;
+      if (g.turnIndex >= g.totalTurns) {
+        g.phase = "vote";
+        g.votes = {};
+        g.skippedVoters = {};
+      }
+    }
+    g.advanceTurn = advanceTurn;
+
+    // Retourne true si le temps du tour est écoulé (et passe au suivant).
+    g.checkTimeout = function (now) {
+      if (g.phase === "drawing" && g.deadline && (now || Date.now()) > g.deadline) {
+        advanceTurn();
+        return true;
+      }
+      return false;
+    };
+
+    // Ajoute un trait du joueur courant. Encre limitée, tronquée comme en
+    // mode plusieurs téléphones. Retourne {inkEmpty, turnAdvanced}.
+    g.addStroke = function (points) {
+      // On ne dessine que pendant la phase dessin (pas pendant la
+      // distribution, même si currentPlayer() connaît déjà le joueur).
+      if (g.phase !== "drawing") return { inkEmpty: false, turnAdvanced: false };
+      var cur = g.currentPlayer();
+      if (!cur) return { inkEmpty: false, turnAdvanced: false };
+      if (g.turnStrokes >= 60) return { inkEmpty: false, turnAdvanced: false, strokeCap: true };
+      var clean = (points || []).slice(0, 400).map(function (pt) {
+        return [Math.round(Math.min(1, Math.max(0, +pt[0] || 0)) * 10000) / 10000,
+                Math.round(Math.min(1, Math.max(0, +pt[1] || 0)) * 10000) / 10000];
+      });
+      if (clean.length < 2) return { inkEmpty: false, turnAdvanced: false };
+      var length = strokeLength(clean);
+      if (g.inkUsed + length > g.inkMax) {
+        var allowed = g.inkMax - g.inkUsed, kept = [clean[0]], acc = 0;
+        for (var i = 1; i < clean.length; i++) {
+          var seg = dist(clean[i], clean[i - 1]);
+          if (acc + seg > allowed) break;
+          acc += seg; kept.push(clean[i]);
+        }
+        clean = kept; length = acc;
+        if (clean.length < 2) {
+          advanceTurn();
+          return { inkEmpty: true, turnAdvanced: true };
+        }
+      }
+      g.inkUsed += length;
+      g.strokes.push({ player_id: cur.id, color: cur.color, points: clean });
+      g.turnStrokes++;
+      if (g.inkUsed >= g.inkMax - 1e-9) {
+        advanceTurn();
+        return { inkEmpty: true, turnAdvanced: true };
+      }
+      return { inkEmpty: false, turnAdvanced: false };
+    };
+
+    // Gomme : pendant son tour seulement, efface SES PROPRES traits qui
+    // passent près du point touché. L'encre utilisée n'est pas rendue.
+    g.eraseAt = function (x, y, radius) {
+      if (g.phase !== "drawing") return 0;
+      var cur = g.currentPlayer();
+      if (!cur) return 0;
+      var r = radius || 0.035, before = g.strokes.length;
+      g.strokes = g.strokes.filter(function (st) {
+        if (st.player_id !== cur.id) return true;
+        for (var i = 1; i < st.points.length; i++) {
+          if (pointSegDist([x, y], st.points[i - 1], st.points[i]) <= r) {
+            return false;
+          }
+        }
+        return !(st.points.length === 1 && dist([x, y], st.points[0]) <= r);
+      });
+      return before - g.strokes.length;
+    };
+
+    // Annuler le dernier trait du joueur du tour (encre non rendue).
+    g.undoLastStroke = function () {
+      if (g.phase !== "drawing") return false;
+      var cur = g.currentPlayer();
+      if (!cur) return false;
+      for (var i = g.strokes.length - 1; i >= 0; i--) {
+        if (g.strokes[i].player_id === cur.id) {
+          g.strokes.splice(i, 1);
+          return true;
+        }
+      }
+      return false;
+    };
+
+    g.endTurn = function () {
+      if (g.phase === "drawing") advanceTurn();
+    };
+
+    function finish(intruderWins, reason) {
+      g.phase = "result";
+      g.deadline = null;
+      g.awaitingFirstStroke = false;
+      var points = {};
+      g.players.forEach(function (pl) { points[pl.id] = 0; });
+      if (intruderWins) {
+        g.intruderIds.forEach(function (id) {
+          var p = player(id);
+          if (p) { p.score += 2; points[p.id] = 2; }
+        });
+      } else {
+        g.players.forEach(function (pl) {
+          if (!g.isIntruder(pl.id)) { pl.score += 1; points[pl.id] = 1; }
+        });
+      }
+      g.result = {
+        intruder_wins: intruderWins, reason: reason,
+        intruder_id: g.intruderId, intruder_ids: g.intruderIds.slice(),
+        word: g.word, category: g.category,
+        points: points // points gagnés cette manche (historique des soirées)
+      };
+    }
+
+    function resolveVotes() {
+      var counts = {};
+      Object.keys(g.votes).forEach(function (k) {
+        counts[g.votes[k]] = (counts[g.votes[k]] || 0) + 1;
+      });
+      var ids = Object.keys(counts);
+      if (!ids.length) {
+        finish(true, "Aucun vote : le groupe n'a pas tranché, l'intrus s'échappe !");
+        return;
+      }
+      var top = Math.max.apply(null, ids.map(function (id) { return counts[id]; }));
+      var leaders = ids.filter(function (id) { return counts[id] === top; });
+      if (leaders.length > 1) {
+        if (g.voteRound === 1) {
+          g.voteRound = 2;
+          g.votes = {};
+          g.skippedVoters = {};
+          return;
+        }
+        finish(true, g.intruderIds.length > 1
+          ? "Égalité au second vote : le groupe n'a démasqué aucun intrus, ils s'échappent !"
+          : "Égalité au second vote : le groupe n'a pas démasqué l'intrus, il s'échappe !");
+        return;
+      }
+      if (!g.isIntruder(leaders[0])) {
+        finish(true, g.intruderIds.length > 1
+          ? "Le groupe a voté contre un innocent : les deux intrus gagnent immédiatement !"
+          : "Le groupe a voté contre un innocent : l'intrus gagne immédiatement !");
+        return;
+      }
+      g.guesserId = leaders[0];
+      var all = g.allWords();
+      var sameCat = all.filter(function (w) { return w[1] === g.category && w[0] !== g.word; })
+        .map(function (w) { return w[0]; });
+      // Catégorie pauvre (ex. un seul mot personnalisé) : compléter avec
+      // d'autres mots pour garder 4 propositions.
+      if (sameCat.length < 3) {
+        var others = all.filter(function (w) {
+          return w[0] !== g.word && sameCat.indexOf(w[0]) < 0;
+        }).map(function (w) { return w[0]; });
+        for (var oi = others.length - 1; oi > 0; oi--) {
+          var oj = Math.floor(rng() * (oi + 1));
+          var ot = others[oi]; others[oi] = others[oj]; others[oj] = ot;
+        }
+        sameCat = sameCat.concat(others);
+      }
+      // Mélange Fisher-Yates avec le rng injecté (tests déterministes).
+      for (var i = sameCat.length - 1; i > 0; i--) {
+        var j = Math.floor(rng() * (i + 1));
+        var t = sameCat[i]; sameCat[i] = sameCat[j]; sameCat[j] = t;
+      }
+      g.guessOptions = sameCat.slice(0, 3).concat([g.word]);
+      for (var a = g.guessOptions.length - 1; a > 0; a--) {
+        var b = Math.floor(rng() * (a + 1));
+        var u = g.guessOptions[a]; g.guessOptions[a] = g.guessOptions[b]; g.guessOptions[b] = u;
+      }
+      g.phase = "guess";
+    }
+
+    // Vote secret d'un joueur. Résout quand tout le monde a voté.
+    g.castVote = function (voterId, targetId) {
+      if (g.phase !== "vote") {
+        throw new Error("Le vote n'est pas encore ouvert : terminez d'abord "
+          + "le dessin. Si l'écran reste bloqué, recommencez la manche "
+          + "depuis le menu ☰.");
+      }
+      if (!player(voterId) || !player(targetId) || voterId === targetId) {
+        throw new Error("Choisis le prénom d'un autre joueur, puis valide ton vote.");
+      }
+      g.votes[voterId] = targetId;
+      delete g.skippedVoters[voterId];
+      if (g.voteDoneCount() >= g.players.length) resolveVotes();
+      return g.phase;
+    };
+
+    // Joueur absent au moment de voter : on le passe, le vote continue
+    // sans lui (audit F2). Son absence ne bloque jamais la manche.
+    g.voteDoneCount = function () {
+      return Object.keys(g.votes).length + Object.keys(g.skippedVoters).length;
+    };
+    g.skipVote = function (voterId) {
+      if (g.phase !== "vote") {
+        throw new Error("Le vote n'est pas encore ouvert : terminez d'abord le dessin.");
+      }
+      if (!player(voterId)) throw new Error("Joueur inconnu.");
+      if (!g.votes[voterId]) g.skippedVoters[voterId] = true;
+      if (g.voteDoneCount() >= g.players.length) resolveVotes();
+      return g.phase;
+    };
+
+    g.guess = function (text) {
+      if (g.phase !== "guess") {
+        throw new Error("La devinette n'est pas encore ouverte. Si l'écran "
+          + "reste bloqué, recommencez la manche depuis le menu ☰.");
+      }
+      var guess = normalize(text);
+      var okGuess = guess && (guess === normalize(g.word)
+        || guess === normalize(wordLabel(g.word, "ar"))
+        || guess === normalize(wordLabel(g.word, "fr")));
+      if (okGuess) {
+        finish(true, g.intruderIds.length > 1
+          ? "Démasqué, un intrus a deviné le mot secret : les deux intrus gagnent !"
+          : "Démasqué, l'intrus a deviné le mot secret : il gagne !");
+      } else {
+        finish(false, g.intruderIds.length > 1
+          ? "L'intrus démasqué n'a pas trouvé le mot : le groupe gagne, l'autre intrus aussi est révélé !"
+          : "L'intrus démasqué n'a pas trouvé le mot : le groupe gagne !");
+      }
+      return g.result;
+    };
+
+    g.resetScores = function () {
+      g.players.forEach(function (p) { p.score = 0; });
+    };
+
+    g.inkRemaining = function () {
+      return isFinite(g.inkMax) ? Math.max(0, g.inkMax - g.inkUsed) : Infinity;
+    };
+
+    return g;
+  }
+
+  var api = {
+    createGame: createGame,
+    WORDS: WORDS,
+    CATEGORIES: CATEGORIES,
+    CUSTOM_CATEGORY: CUSTOM_CATEGORY,
+    PLAYER_COLORS: PLAYER_COLORS,
+    TURN_SECONDS: TURN_SECONDS,
+    INK_MAX: INK_MAX,
+    MIN_PLAYERS: MIN_PLAYERS,
+    MAX_PLAYERS: MAX_PLAYERS,
+    normalize: normalize,
+    firstLetter: firstLetter,
+    drawingFileName: drawingFileName,
+    WORDS_AR: WORDS_AR,
+    CATEGORIES_AR: CATEGORIES_AR,
+    categoryLabel: categoryLabel,
+    wordLabel: wordLabel,
+    DIFFICULTIES: DIFFICULTIES,
+    DISCUSSION_CHOICES: DISCUSSION_CHOICES,
+    cleanCustomWords: cleanCustomWords,
+    History: History
+  };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  global.SoloEngine = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("cs_pc_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("cs_pc_"+k,JSON.stringify(v))}catch(e){}}};
+let LANG=store.get("lang",null); if(LANG!=="fr"&&LANG!=="ar")LANG=null;
+const STR={
+fr:{sub:"Le Dessinateur intrus, entre amis — version PC",slogan:"« Dessine clairement et tu révèles le mot ; dessine trop peu et tu te révèles toi-même. »",
+setup:"Un seul PC, on se passe la souris",setupHint:"Écris les prénoms (3 à 8). Clique le rond coloré pour changer la couleur de dessin. Les cartes et les votes se font en secret, un par un, en se passant la souris.",
+addPlayer:"Ajouter un joueur",settings:"Régler catégories, difficulté et options",start:"Commencer la manche",
+rules:"<li>3 à 8 joueurs, sur ce PC.</li><li>Tous reçoivent secrètement le même mot… sauf <b>l'intrus</b>, qui ne voit que la catégorie.</li><li>À tour de rôle, chacun dessine à la souris dans sa couleur. Encre limitée, minuteur au premier trait, deux rotations. Gomme et annuler si tu te trompes.</li><li>Interdit de dire le mot ou de l'écrire en lettres.</li><li>Puis discussion et vote secret : qui est l'intrus ?</li>",
+menu:"Menu Chelet Skon",resume:"Reprendre la partie",restart:"Recommencer la manche",newGame:"Nouvelle partie / changer de joueurs",
+options:"Options de la partie",history:"Classement des soirées",quit:"Quitter la partie",
+optLang:"Langue / اللغة",optTurn:"Durée d'un tour de dessin",optInk:"Encre du tour",inkLimited:"Limitée",inkUnlimited:"Illimitée",
+optCats:"Catégories des mots",optCatsHint:"Coche les catégories qui peuvent sortir. Au moins une doit rester cochée.",
+optDiff:"Difficulté pour l'intrus",optDiffHint:"Facile : catégorie + première lettre. Normal : catégorie seulement. Difficile : même la catégorie est secrète.",
+facile:"Facile",normal:"Normal",difficile:"Difficile",optTwo:"Deux intrus",optTwoHint:"À partir de 6 joueurs. Ils ne se connaissent pas.",
+no:"Non",yes:"Oui",twoYes:"Oui, deux intrus",optDiscuss:"Minuteur de discussion",discussOff:"Sans",
+optDark:"Mode sombre (soirée)",light:"Clair",dark:"Sombre",optSound:"Petits sons (fin de tour, résultat)",soundOff:"Sans son",soundOn:"Avec sons",
+optCustom:"Mes mots personnalisés",optCustomHint:"Prénoms des amis, blagues de la bande… Mélangés aux 48 mots tunisiens, gardés sur ce PC.",
+customPh:"Nouveau mot (ex. Zlabia de skon)",addWord:"Ajouter ce mot",optData:"Mes données (mots + classement)",
+optDataHint:"Exporte un fichier JSON pour garder tes mots et ton classement, ou importe-le sur un autre PC. Rien ne sort de ce PC sans ton clic.",
+exportBtn:"Exporter mes mots et mon classement",importBtn:"Importer un fichier exporté",backMenu:"Retour au menu",
+historyHint:"Points cumulés d'une soirée à l'autre, gardés sur ce PC.",historyReset:"Remettre le classement à zéro",
+historyEmpty:"Aucune manche terminée pour le moment.",rounds:"manches",points:"{n} pts",
+confirmYes:"Oui, je confirme",confirmNo:"Non, je continue la partie",
+quitConfirm:"Quitter la partie en cours ?",restartConfirm:"Recommencer la manche ? Les scores restent.",
+newConfirm:"Nouvelle partie ? La manche en cours sera perdue.",historyResetConfirm:"Remettre le classement des soirées à zéro ?",
+passTo:"Passe la souris à",ready:"C'est moi, je suis prêt",cardOf:"Carte secrète de {name}",
+cardHint:"Clique la carte pour la retourner. Ne la montre à personne.",flipHint:"clique la porte pour révéler ta carte",
+ack:"J'ai vu, je cache et je passe",youAreIntruder:"Tu es l'intrus !",twoIntrudersNote:"Il y a deux intrus, vous ne vous connaissez pas.",
+category:"Catégorie",firstLetter:"Première lettre",secretCategory:"Catégorie secrète aussi… bonne chance !",
+drawTurn:"{name}, à toi de dessiner !",turnInfo:"Tour {n} sur {total} · rotation {r}",
+touchDraw:"Clique et glisse dans le cadre pour dessiner. Le minuteur démarre au premier trait.",
+ink:"Encre du tour",inkLeft:"reste {n} %",inkUnlimitedTxt:"illimitée",
+pencil:"Crayon",eraser:"Gomme",undo:"Annuler mon trait",endTurn:"J'ai fini mon tour",
+skipAbsent:"{name} est absent : passer son tour",discuss:"Discussion",
+discussHint:"Regardez le dessin, discutez à voix haute : qui a dessiné bizarrement ? Puis votez en secret, un par un.",
+toVote:"Passer au vote secret",voteOf:"Vote de {name}",voteProgress:"Vote {n} sur {total}",
+voteSecond:" · second tour après égalité",voteHint:"Clique le prénom de l'intrus présumé, puis « Valider mon vote ». Ne vote pas pour toi-même.",
+validateVote:"Valider mon vote",pickFirst:"Choisis d'abord un prénom.",voteSkip:"{name} est absent : continuer sans son vote",
+votePass:"Au tour de voter, en secret",meVote:"C'est moi, je vote",guessTitle:"Démasqué ! Dernière chance…",
+guessPass:"L'intrus démasqué doit deviner",meGuess:"C'est moi, je devine",
+guessHint:"Catégorie : {cat}. Choisis parmi les 4 propositions, ou écris ta réponse.",
+guessHintNoCat:"Choisis parmi les 4 propositions, ou écris ta réponse.",
+freeGuessPh:"Ou écris le mot ici",validateGuess:"Valider ma réponse",
+guessSkip:"L'intrus est absent / il abandonne",intruderWins:"L'intrus gagne !",intrudersWin:"Les intrus gagnent !",
+groupWins:"Le groupe gagne !",intruderWas:"L'intrus était",intrudersWere:"Les intrus étaient",
+secretWord:"Mot secret :",saveDrawing:"Enregistrer le dessin (image PNG)",drawingSaved:"Dessin enregistré dans tes téléchargements.",
+again:"Nouvelle manche",resetScores:"Réinitialiser les scores",changePlayers:"Changer les joueurs",
+summary:"{cats} catégorie(s) · difficulté {diff} · tour {turn} s · discussion {disc}",
+discNone:"sans minuteur",wordAdded:"Mot ajouté.",wordRemoved:"Mot enlevé.",exported:"Fichier exporté.",imported:"Données importées.",
+importBad:"Fichier illisible : rien n'a été importé.",catKeepOne:"Garde au moins une catégorie cochée.",
+colorOf:"Couleur de {name} (cliquer pour changer)",removePlayer:"Enlever ce joueur"},
+ar:{sub:"الرسّام الدخيل، بين الأصحاب — نسخة الحاسوب",slogan:"« ارسم بوضوح تكشف الكلمة، وارسم قليل تكشف روحك. »",
+setup:"حاسوب واحد، نمرّرو الفأرة لبعضنا",setupHint:"اكتب الأسماء (من 3 إلى 8). انقر الدائرة الملوّنة باش تبدّل لون الرسم. البطاقات والتصويت في السر، واحد واحد، ونمرّرو الفأرة لبعضنا.",
+addPlayer:"زيد لاعب",settings:"ضبط الأصناف والصعوبة والخيارات",start:"ابدأ الجولة",
+rules:"<li>من 3 إلى 8 لاعبين، على الحاسوب هذا.</li><li>الكل ياخذو نفس الكلمة في السر… إلا <b>الدخيل</b>، يشوف الصنف برك.</li><li>بالدور، كل واحد يرسم بالفأرة بلونو. الحبر محدود، والمؤقّت يبدأ مع أول خط، وزوز دورات. الممحاة والإلغاء موجودين إذا غلطت.</li><li>ممنوع تقول الكلمة ولا تكتبها بالحروف.</li><li>بعدها نقاش وتصويت في السر: شكون الدخيل؟</li>",
+menu:"قائمة Chelet Skon",resume:"كمّل اللعبة",restart:"عاود الجولة",newGame:"لعبة جديدة / بدّل اللاعبين",
+options:"خيارات اللعبة",history:"ترتيب السهرات",quit:"اخرج من اللعبة",
+optLang:"اللغة / Langue",optTurn:"مدة دور الرسم",optInk:"حبر الدور",inkLimited:"محدود",inkUnlimited:"بلا حدود",
+optCats:"أصناف الكلمات",optCatsHint:"علّم الأصناف اللي تنجم تخرج. لازم يبقى صنف واحد على الأقل معلّم.",
+optDiff:"الصعوبة للدخيل",optDiffHint:"ساهل: الصنف + أول حرف. عادي: الصنف برك. صعيب: حتى الصنف سرّي.",
+facile:"ساهل",normal:"عادي",difficile:"صعيب",optTwo:"زوز دخيلين",optTwoHint:"ابتداء من 6 لاعبين. ما يعرفوش بعضهم.",
+no:"لا",yes:"إي",twoYes:"إي، زوز دخيلين",optDiscuss:"مؤقّت النقاش",discussOff:"بلا مؤقّت",
+optDark:"الوضع الليلي (سهرة)",light:"فاتح",dark:"غامق",optSound:"أصوات صغيرة (نهاية الدور، النتيجة)",soundOff:"بلا صوت",soundOn:"بالأصوات",
+optCustom:"كلماتي الخاصة",optCustomHint:"أسماء الأصحاب، نكت الشلة… تتخلّط مع 48 كلمة تونسية وتتبقى في الحاسوب هذا.",
+customPh:"كلمة جديدة (مثال: زلابية سكون)",addWord:"زيد الكلمة هذي",optData:"بياناتي (الكلمات + الترتيب)",
+optDataHint:"صدّر ملف JSON باش تحفظ كلماتك وترتيبك، ولا استوردو في حاسوب آخر. حتى شيء ما يخرج من الحاسوب بلا نقرك.",
+exportBtn:"صدّر كلماتي وترتيبي",importBtn:"استورد ملف مصدّر",backMenu:"ارجع للقائمة",
+historyHint:"النقاط تتجمع من سهرة لسهرة وتتبقى في الحاسوب هذا.",historyReset:"صفّر الترتيب",
+historyEmpty:"حتى جولة ما كمّلت لتوة.",rounds:"جولات",points:"{n} نقطة",
+confirmYes:"إي، نأكّد",confirmNo:"لا، نكمّل اللعبة",
+quitConfirm:"تخرج من اللعبة اللي ماشية؟",restartConfirm:"تعاود الجولة؟ النقاط تبقى.",
+newConfirm:"لعبة جديدة؟ الجولة اللي ماشية باش تضيع.",historyResetConfirm:"تصفّر ترتيب السهرات؟",
+passTo:"مرّر الفأرة لـ",ready:"أنا هو، حاضر",cardOf:"البطاقة السرّية متاع {name}",
+cardHint:"انقر البطاقة باش تقلبها. ما تورّيها لحتى حد.",flipHint:"انقر الباب باش تكشف بطاقتك",
+ack:"شفت، نخبّي ونمرّر",youAreIntruder:"أنت الدخيل!",twoIntrudersNote:"فما زوز دخيلين، ما تعرفوش بعضكم.",
+category:"الصنف",firstLetter:"أول حرف",secretCategory:"حتى الصنف سرّي… بالتوفيق!",
+drawTurn:"{name}، دورك ترسم!",turnInfo:"الدور {n} من {total} · الدورة {r}",
+touchDraw:"انقر واسحب في الإطار باش ترسم. المؤقّت يبدأ مع أول خط.",
+ink:"حبر الدور",inkLeft:"يبقى {n} ٪",inkUnlimitedTxt:"بلا حدود",
+pencil:"قلم",eraser:"ممحاة",undo:"الغي خطّي الأخير",endTurn:"كمّلت دوري",
+skipAbsent:"{name} غايب: عدّي دورو",discuss:"النقاش",
+discussHint:"شوفو الرسمة وتناقشو بصوت عالي: شكون رسم بطريقة غريبة؟ بعدها صوّتو في السر، واحد واحد.",
+toVote:"امشي للتصويت السرّي",voteOf:"تصويت {name}",voteProgress:"التصويت {n} من {total}",
+voteSecond:" · دور ثاني بعد التعادل",voteHint:"انقر اسم الدخيل المشتبه فيه، بعدها «أكّد تصويتي». ما تصوّتش لروحك.",
+validateVote:"أكّد تصويتي",pickFirst:"اختر اسم قبل.",voteSkip:"{name} غايب: كمّل بلا تصويتو",
+votePass:"دور التصويت، في السر",meVote:"أنا هو، نصوّت",guessTitle:"تكشفت! آخر فرصة…",
+guessPass:"الدخيل اللي تكشف لازم يخمّن",meGuess:"أنا هو، نخمّن",
+guessHint:"الصنف: {cat}. اختر من 4 اقتراحات، ولا اكتب جوابك.",
+guessHintNoCat:"اختر من 4 اقتراحات، ولا اكتب جوابك.",
+freeGuessPh:"ولا اكتب الكلمة هنا",validateGuess:"أكّد جوابي",
+guessSkip:"الدخيل غايب / يستسلم",intruderWins:"الدخيل يربح!",intrudersWin:"الدخيلين يربحو!",
+groupWins:"المجموعة تربح!",intruderWas:"الدخيل كان",intrudersWere:"الدخيلين كانو",
+secretWord:"الكلمة السرّية:",saveDrawing:"احفظ الرسمة (صورة PNG)",drawingSaved:"الرسمة تحفظت في التنزيلات متاعك.",
+again:"جولة جديدة",resetScores:"صفّر النقاط",changePlayers:"بدّل اللاعبين",
+summary:"{cats} صنف · الصعوبة {diff} · الدور {turn} ثواني · النقاش {disc}",
+discNone:"بلا مؤقّت",wordAdded:"الكلمة تزادت.",wordRemoved:"الكلمة تنحّات.",exported:"الملف تصدّر.",imported:"البيانات تستوردت.",
+importBad:"الملف ما يتقراش: حتى شيء ما تستورد.",catKeepOne:"خلّي صنف واحد على الأقل معلّم.",
+colorOf:"لون {name} (انقر باش تبدّل)",removePlayer:"نحّي اللاعب هذا"}};
+const t=(k,v)=>{let s=(STR[LANG]||STR.fr)[k]||STR.fr[k]||k;if(v)for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
+let OPT=Object.assign({turnSeconds:20,inkUnlimited:false,categories:null,difficulty:"normal",twoIntruders:false,discussionSeconds:60,darkMode:false,sound:false},store.get("options",{}));
+let customWords=SoloEngine.cleanCustomWords(store.get("custom",[]));
+let G=null,revealIdx=0,voteIdx=0,selectedVote=null,tool="pencil",drawing=false,pts=[],timerInt=null,discInt=null,discLeftMs=null,historyDoneFor=null,confirmCb=null,menuPaused=false;
+function saveOpt(){store.set("options",OPT)}
+function gameOptions(){return{turnSeconds:OPT.turnSeconds,inkUnlimited:OPT.inkUnlimited,categories:OPT.categories,
+ customWords:customWords,difficulty:OPT.difficulty,twoIntruders:OPT.twoIntruders,
+ discussionSeconds:OPT.discussionSeconds,lang:LANG,playedWords:store.get("played",[])}}
+function toast(msg){const e=$("toast");e.textContent=msg;e.classList.remove("hidden");clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.add("hidden"),3200)}
+function announce(msg){$("ariaLive").textContent=msg}
+function beep(freq){if(!OPT.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+ const ctx=beep._c||(beep._c=new C()),o=ctx.createOscillator(),g=ctx.createGain();
+ o.frequency.value=freq||660;g.gain.value=.06;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.14)}catch(e){}}
+const SCREENS=["lang","setup","pass","reveal","draw","discuss","vote","guess","result"];
+let lastScreen=null;
+function show(id){SCREENS.forEach(x=>$(x).classList.toggle("hidden",x!==id));
+ if(id!==lastScreen){lastScreen=id;window.scrollTo(0,0)}}
+function rows(activeId){return G.players.map(p=>`<div class="player ${p.id===activeId?"active":""}">
+ <span class="dot" style="background:${p.color};cursor:default" aria-hidden="true"></span><span>${esc(p.name)}</span>
+ <span class="score">${esc(t("points",{n:p.score}))}</span></div>`).join("")}
+function paint(canvas,strokes){const ctx=canvas.getContext("2d"),W=canvas.width;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,W,W);ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=10;
+ (strokes||[]).forEach(st=>{ctx.strokeStyle=st.color;ctx.beginPath();
+  st.points.forEach((pt,i)=>i?ctx.lineTo(pt[0]*W,pt[1]*W):ctx.moveTo(pt[0]*W,pt[1]*W));
+  if(st.points.length===1)ctx.lineTo(st.points[0][0]*W+.1,st.points[0][1]*W+.1);ctx.stroke()})}
+// --- Langue / textes ---
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+ document.body.classList.toggle("dark",!!OPT.darkMode);
+ const map={appSub:"sub",appSlogan:"slogan",menuTitle:"menu",menuResume:"resume",menuRestart:"restart",menuNew:"newGame",
+ menuOptionsBtn:"options",menuHistoryBtn:"history",menuQuit:"quit",optLangLabel:"optLang",optTurnLabel:"optTurn",
+ optInkLabel:"optInk",inkLimitedBtn:"inkLimited",inkUnlimitedBtn:"inkUnlimited",optCatsLabel:"optCats",optCatsHint:"optCatsHint",
+ optDiffLabel:"optDiff",optDiffHint:"optDiffHint",diffFacileBtn:"facile",diffNormalBtn:"normal",diffDifficileBtn:"difficile",
+ optTwoLabel:"optTwo",optTwoHint:"optTwoHint",twoOffBtn:"no",twoOnBtn:"twoYes",optDiscussLabel:"optDiscuss",
+ discussOffBtn:"discussOff",optDarkLabel:"optDark",darkOffBtn:"light",darkOnBtn:"dark",optSoundLabel:"optSound",
+ soundOffBtn:"soundOff",soundOnBtn:"soundOn",optCustomLabel:"optCustom",optCustomHint:"optCustomHint",customAdd:"addWord",
+ optDataLabel:"optData",optDataHint:"optDataHint",exportBtn:"exportBtn",importBtn:"importBtn",menuOptionsBack:"backMenu",
+ historyTitle:"history",historyHint:"historyHint",historyReset:"historyReset",menuHistoryBack:"backMenu",
+ menuConfirmYes:"confirmYes",menuConfirmNo:"confirmNo",setupTitle:"setup",setupHint:"setupHint",addPlayer:"addPlayer",
+ setupSettings:"settings",startGame:"start",revealHint:"cardHint",flipHint:"flipHint",ackBtn:"ack",inkLabel:"ink",
+ toolPencil:"pencil",toolEraser:"eraser",toolUndo:"undo",endTurn:"endTurn",discussTitle:"discuss",discussHint:"discussHint",
+ discussBtn:"toVote",voteHint:"voteHint",voteValidate:"validateVote",guessTitle:"guessTitle",guessSkip:"guessSkip",
+ resultSave:"saveDrawing",againBtn:"again",historyBtn:"history",resetBtn:"resetScores",playersBtn:"changePlayers"};
+ for(const id in map)if($(id))$(id).textContent=t(map[id]);
+ $("rulesList").innerHTML=t("rules");$("customWord").placeholder=t("customPh");
+ $("menuBtn").setAttribute("aria-label",t("menu"));renderOptions();renderSummary();refreshNameRows()}
+function setLang(l){LANG=l;store.set("lang",l);applyLang();if(G)G.setOptions({lang:l})}
+$("langFr").onclick=()=>{setLang("fr");show("setup")};
+$("langAr").onclick=()=>{setLang("ar");show("setup")};
+// --- Preparation ---
+function nameRows(){return Array.from(document.querySelectorAll("#names .name-row"))}
+function addNameRow(value,color){if(nameRows().length>=8)return;
+ const taken=nameRows().map(r=>r.dataset.color);let c=color;
+ if(SoloEngine.PLAYER_COLORS.indexOf(c)<0||taken.indexOf(c)>=0)
+  c=SoloEngine.PLAYER_COLORS.find(x=>taken.indexOf(x)<0)||SoloEngine.PLAYER_COLORS[0];
+ const div=document.createElement("div");div.className="name-row";div.dataset.color=c;
+ div.innerHTML=`<button class="dot" style="background:${c}" aria-label=""></button>
+  <input class="pname" maxlength="20" value="${esc(value||"")}">
+  <button class="remove" aria-label="">✖</button>`;
+ div.querySelector(".dot").onclick=()=>{const others=nameRows().filter(r=>r!==div).map(r=>r.dataset.color);
+  let i=SoloEngine.PLAYER_COLORS.indexOf(div.dataset.color);
+  for(let k=0;k<12;k++){i=(i+1)%12;if(others.indexOf(SoloEngine.PLAYER_COLORS[i])<0)break}
+  div.dataset.color=SoloEngine.PLAYER_COLORS[i];div.querySelector(".dot").style.background=div.dataset.color};
+ div.querySelector(".remove").onclick=()=>{if(nameRows().length>3)div.remove();refreshNameRows()};
+ $("names").appendChild(div);refreshNameRows()}
+function refreshNameRows(){nameRows().forEach(r=>{const n=r.querySelector(".pname").value||"";
+ r.querySelector(".dot").setAttribute("aria-label",t("colorOf",{name:n}));
+ r.querySelector(".remove").setAttribute("aria-label",t("removePlayer"))})}
+function initSetup(){if(!nameRows().length){const saved=store.get("names",[]);
+  const defs=saved.length>=3?saved:[{name:"Skon"},{name:"Ahmed"},{name:"Hamdi"},{name:"Wassim"}];
+  defs.slice(0,8).forEach(d=>addNameRow(d.name,d.color))}
+ renderSummary();show("setup")}
+$("addPlayer").onclick=()=>addNameRow("");
+$("setupSettings").onclick=()=>openMenu("options");
+function renderSummary(){const cats=OPT.categories?OPT.categories.length:SoloEngine.CATEGORIES.length+(customWords.length?1:0);
+ $("settingsSummary").textContent=t("summary",{cats:cats,diff:t(OPT.difficulty),turn:OPT.turnSeconds,
+  disc:OPT.discussionSeconds?OPT.discussionSeconds+" s":t("discNone")})}
+$("startGame").onclick=()=>{const rows=nameRows(),names=rows.map(r=>r.querySelector(".pname").value.trim()).filter(Boolean);
+ const colors=rows.filter(r=>r.querySelector(".pname").value.trim()).map(r=>r.dataset.color);
+ try{G=SoloEngine.createGame(names,Math.random,Object.assign(gameOptions(),{colors:colors}));
+  G.startRound()}catch(e){$("setupErr").textContent=e.message;return}
+ $("setupErr").textContent="";
+ store.set("names",G.players.map(p=>({name:p.name,color:p.color})));
+ store.set("played",G.playedWords);revealIdx=0;revealPass()};
+// --- Passage / carte ---
+function pass(title,name,hint,btn,cb,skipLabel,skipCb){$("passTitle").textContent=title;$("passName").textContent=name;
+ $("passHint").textContent=hint||"";$("passBtn").textContent=btn;$("passBtn").onclick=cb;
+ const sk=$("passSkip");if(skipLabel){sk.textContent=skipLabel;sk.classList.remove("hidden");sk.onclick=skipCb}
+ else sk.classList.add("hidden");
+ announce(title+" "+name);show("pass")}
+function revealPass(){const p=G.players[revealIdx];
+ pass(t("passTo"),p.name,t("cardHint"),t("ready"),()=>{
+  $("revealTitle").textContent=t("cardOf",{name:p.name});
+  const sec=G.secretFor(p.id),back=$("cardBack");$("flip").classList.remove("flipped");
+  if(sec.intruder){back.className="face back intruder";
+   back.innerHTML=`<div>?</div><div>${esc(t("youAreIntruder"))}</div>`+
+    (sec.twoIntruders?`<div class="cat">${esc(t("twoIntrudersNote"))}</div>`:"")+
+    (sec.category?`<div class="cat">${esc(t("category"))} : ${esc(sec.category)}</div>`:`<div class="cat">${esc(t("secretCategory"))}</div>`)+
+    (sec.firstLetter?`<div class="cat">${esc(t("firstLetter"))} : ${esc(sec.firstLetter)}</div>`:"");
+  }else{back.className="face back normal";
+   back.innerHTML=`<div>${esc(sec.word)}</div><div class="cat">${esc(t("category"))} : ${esc(sec.category)}</div>`}
+  show("reveal")})}
+$("flip").onclick=()=>$("flip").classList.toggle("flipped");
+$("flip").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("flip").classList.toggle("flipped")}};
+$("ackBtn").onclick=()=>{revealIdx++;if(revealIdx<G.players.length)revealPass();else drawPass()};
+// --- Dessin souris ---
+function drawPass(){const p=G.currentPlayer();if(!p){discuss();return}
+ pass(t("passTo"),p.name,t("drawTurn",{name:p.name}),t("ready"),()=>renderDraw(),
+  t("skipAbsent",{name:p.name}),()=>{G.beginTurnOnFirstStroke();G.endTurn();afterTurn()})}
+function renderDraw(){const p=G.currentPlayer();if(!p){discuss();return}
+ G.beginTurnOnFirstStroke();tool="pencil";syncTools();
+ $("drawBanner").textContent=t("drawTurn",{name:p.name});
+ $("turnInfo").textContent=t("turnInfo",{n:G.turnIndex+1,total:G.totalTurns,r:Math.floor(G.turnIndex/G.players.length)+1});
+ $("drawHint").textContent=t("touchDraw");$("drawPlayers").innerHTML=rows(p.id);
+ announce($("drawBanner").textContent);paint($("board"),G.strokes);updateInk();startTimer();show("draw")}
+function syncTools(){$("toolPencil").classList.toggle("on",tool==="pencil");
+ $("toolEraser").classList.toggle("on",tool==="eraser");
+ $("toolPencil").setAttribute("aria-pressed",tool==="pencil");
+ $("toolEraser").setAttribute("aria-pressed",tool==="eraser")}
+$("toolPencil").onclick=()=>{tool="pencil";syncTools()};
+$("toolEraser").onclick=()=>{tool="eraser";syncTools()};
+$("toolUndo").onclick=()=>{G.undoLastStroke();paint($("board"),G.strokes)};
+function updateInk(){const left=G.inkRemaining();
+ $("inkBar").style.width=isFinite(left)?Math.max(0,left/2.2*100)+"%":"100%";
+ $("inkTxt").textContent=isFinite(left)?t("inkLeft",{n:Math.round(left/2.2*100)}):t("inkUnlimitedTxt")}
+function startTimer(){clearInterval(timerInt);
+ const tick=()=>{if(menuPaused)return;
+  if(G.checkTimeout()){beep(440);afterTurn();return}
+  const s=G.secondsLeft();$("timer").textContent=s==null?"":s+" s"};
+ tick();timerInt=setInterval(tick,250)}
+function afterTurn(){clearInterval(timerInt);if(G.phase==="vote")discuss();else drawPass()}
+$("endTurn").onclick=()=>{G.endTurn();afterTurn()};
+function boardPos(e){const r=$("board").getBoundingClientRect();
+ return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]}
+const board=$("board");
+board.addEventListener("pointerdown",e=>{if(!G||G.phase!=="drawing")return;e.preventDefault();
+ board.setPointerCapture&&board.setPointerCapture(e.pointerId);drawing=true;pts=[boardPos(e)];
+ G.startTimerIfNeeded();
+ if(tool==="eraser"){G.eraseAt(pts[0][0],pts[0][1]);paint(board,G.strokes)}});
+board.addEventListener("pointermove",e=>{if(!drawing)return;e.preventDefault();const pt=boardPos(e);
+ if(tool==="eraser"){G.eraseAt(pt[0],pt[1]);paint(board,G.strokes);return}
+ pts.push(pt);paint(board,G.strokes.concat([{color:G.currentPlayer().color,points:pts}]))});
+function endStroke(){if(!drawing)return;drawing=false;
+ if(tool!=="eraser"&&pts.length>=1){if(pts.length===1)pts.push([pts[0][0]+.001,pts[0][1]+.001]);
+  const r=G.addStroke(pts);updateInk();paint(board,G.strokes);
+  if(r.turnAdvanced){beep(440);afterTurn();return}}
+ pts=[]}
+board.addEventListener("pointerup",endStroke);board.addEventListener("pointercancel",endStroke);
+// --- Discussion / vote ---
+function discuss(){clearInterval(timerInt);show("discuss");paint($("boardDiscuss"),G.strokes);
+ announce(t("discuss"));clearInterval(discInt);discLeftMs=G.discussionSeconds*1000;
+ const tick=()=>{if(menuPaused)return;
+  $("discussTimer").textContent=G.discussionSeconds?Math.ceil(discLeftMs/1000)+" s":"";
+  if(G.discussionSeconds&&discLeftMs<=0){clearInterval(discInt);beep(880);voteIdx=0;votePass()}
+  discLeftMs-=250};
+ tick();discInt=setInterval(tick,250)}
+$("discussBtn").onclick=()=>{clearInterval(discInt);voteIdx=0;votePass()};
+function votePass(){const voter=G.players[voteIdx];
+ pass(t("votePass"),voter.name,t("voteProgress",{n:voteIdx+1,total:G.players.length}),t("meVote"),()=>{
+  selectedVote=null;$("voteTitle").textContent=t("voteOf",{name:voter.name});
+  $("voteProgress").textContent=t("voteProgress",{n:voteIdx+1,total:G.players.length})+(G.voteRound===2?t("voteSecond"):"");
+  $("voteErr").textContent="";$("voteValidate").disabled=true;
+  $("voteSkip").textContent=t("voteSkip",{name:voter.name});
+  const paintList=()=>{$("voteList").innerHTML=G.players.filter(p=>p.id!==voter.id).map(p=>
+   `<button class="vote-btn ${selectedVote===p.id?"picked":""}" data-vote="${p.id}" aria-pressed="${selectedVote===p.id}">
+    <span class="dot" style="background:${p.color};display:inline-block;vertical-align:middle;cursor:default"></span>
+    ${esc(p.name)} ${selectedVote===p.id?"✓":""}</button>`).join("");
+   document.querySelectorAll("[data-vote]").forEach(b=>b.onclick=()=>{selectedVote=b.dataset.vote;
+    $("voteValidate").disabled=false;paintList()})};
+  paintList();show("vote")},
+  t("voteSkip",{name:voter.name}),()=>{try{G.skipVote(voter.id)}catch(e){toast(e.message);return}nextVoter()})}
+function nextVoter(){voteIdx++;
+ if(G.phase==="guess")guessPass();
+ else if(G.phase==="result")showResult();
+ else if(voteIdx<G.players.length)votePass();
+ else{voteIdx=0;discuss()}}
+$("voteValidate").onclick=()=>{if(!selectedVote){$("voteErr").textContent=t("pickFirst");return}
+ try{G.castVote(G.players[voteIdx].id,selectedVote)}catch(e){$("voteErr").textContent=e.message;return}
+ beep(660);nextVoter()};
+$("voteSkip").onclick=()=>{try{G.skipVote(G.players[voteIdx].id)}catch(e){$("voteErr").textContent=e.message;return}nextVoter()};
+// --- Devinette / resultat ---
+function guessPass(){const intr=G.player(G.guesserId||G.intruderId);
+ pass(t("guessPass"),intr.name,"",t("meGuess"),()=>{
+  $("guessArea").innerHTML=`<p class="hint">${esc(G.difficulty==="difficile"?t("guessHintNoCat"):t("guessHint",{cat:G.category||""}))}</p>`+
+   G.guessOptions.map(w=>`<button data-guess="${esc(w)}">${esc(w)}</button>`).join("")+
+   `<input id="freeGuess" placeholder="${esc(t("freeGuessPh"))}"><button class="alt" id="freeBtn">${esc(t("validateGuess"))}</button>`;
+  document.querySelectorAll("[data-guess]").forEach(b=>b.onclick=()=>{G.guess(b.dataset.guess);showResult()});
+  $("freeBtn").onclick=()=>{G.guess($("freeGuess").value);showResult()};
+  show("guess");paint($("boardGuess"),G.strokes)})}
+$("guessSkip").onclick=()=>{G.guess("");showResult()};
+function confetti(){const colors=["#1b6ca8","#d98e2b","#b23227","#4d7031","#ffe082"];
+ for(let i=0;i<50;i++){const d=document.createElement("div");d.className="confetti";
+  d.style.left=Math.random()*100+"vw";d.style.background=colors[i%5];
+  d.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(d);
+  setTimeout(()=>d.remove(),3400)}}
+function showResult(){clearInterval(timerInt);clearInterval(discInt);beep(880);
+ const r=G.result||{};
+ if(r.points&&historyDoneFor!==r){historyDoneFor=r;
+  store.set("history",SoloEngine.History.add(store.get("history",{}),
+   G.players.map(p=>({name:p.name,points:r.points[p.id]||0}))))}
+ const ids=r.intruder_ids||[r.intruder_id];
+ const names=ids.map(id=>{const p=G.player(id);return p?p.name:"?"}).join(" + ");
+ $("resultTitle").textContent=r.intruder_wins?(ids.length>1?t("intrudersWin"):t("intruderWins")):t("groupWins");
+ $("resultTxt").innerHTML=`${esc(ids.length>1?t("intrudersWere"):t("intruderWas"))} <b>${esc(names)}</b>.<br>`+
+  `${esc(t("secretWord"))} <b>${esc(r.word||"")}</b> (${esc(r.category||"")})`;
+ $("resultPlayers").innerHTML=rows(null);announce($("resultTitle").textContent);
+ show("result");paint($("boardResult"),G.strokes);if(!r.intruder_wins)confetti()}
+$("againBtn").onclick=()=>{try{G.setOptions(gameOptions());G.startRound()}catch(e){toast(e.message);return}
+ store.set("played",G.playedWords);revealIdx=0;revealPass()};
+$("resetBtn").onclick=()=>{G.resetScores();showResult()};
+$("playersBtn").onclick=()=>initSetup();
+$("historyBtn").onclick=()=>openMenu("history");
+$("resultSave").onclick=()=>{const r=G.result||{},c=document.createElement("canvas");
+ c.width=900;c.height=1080;const ctx=c.getContext("2d");
+ ctx.fillStyle="#fdf6e9";ctx.fillRect(0,0,900,1080);ctx.fillStyle="#0d4d7a";
+ ctx.font="bold 52px Georgia,serif";ctx.textAlign="center";ctx.fillText("Chelet Skon",450,80);
+ const tmp=document.createElement("canvas");tmp.width=720;tmp.height=720;paint(tmp,G.strokes);
+ ctx.drawImage(tmp,90,120,720,720);ctx.fillStyle="#24313a";ctx.font="bold 38px system-ui,sans-serif";
+ ctx.fillText(t("secretWord")+" "+(r.word||"?"),450,930);
+ ctx.fillStyle="#52636e";ctx.font="28px system-ui,sans-serif";
+ ctx.fillText((r.category?r.category+" · ":"")+new Date().toLocaleDateString(LANG==="ar"?"ar-TN":"fr-FR"),450,980);
+ const a=document.createElement("a");a.href=c.toDataURL("image/png");
+ a.download=SoloEngine.drawingFileName(r.word,new Date().toISOString().slice(0,10));
+ document.body.appendChild(a);a.click();a.remove();toast(t("drawingSaved"))};
+// --- Menu / options ---
+function menuShow(which){["menuMain","menuOptions","menuHistory","menuConfirm"].forEach(id=>
+ $(id).classList.toggle("hidden",id!=="menu"+which.charAt(0).toUpperCase()+which.slice(1)))}
+function openMenu(which){menuPaused=true;$("menuOverlay").classList.remove("hidden");
+ renderOptions();renderHistory();menuShow(which||"main")}
+function closeMenu(){menuPaused=false;$("menuOverlay").classList.add("hidden")}
+$("menuBtn").onclick=()=>openMenu("main");
+$("menuResume").onclick=closeMenu;
+$("menuOptionsBtn").onclick=()=>openMenu("options");
+$("menuHistoryBtn").onclick=()=>openMenu("history");
+$("menuOptionsBack").onclick=()=>menuShow("main");
+$("menuHistoryBack").onclick=()=>menuShow("main");
+function menuAsk(txt,cb){$("menuConfirmTxt").textContent=txt;confirmCb=cb;menuShow("confirm")}
+$("menuConfirmNo").onclick=()=>menuShow("main");
+$("menuConfirmYes").onclick=()=>{const cb=confirmCb;confirmCb=null;closeMenu();if(cb)cb()};
+$("menuRestart").onclick=()=>{if(!G){closeMenu();return}
+ menuAsk(t("restartConfirm"),()=>{try{G.setOptions(gameOptions());G.startRound()}catch(e){toast(e.message);return}
+  store.set("played",G.playedWords);revealIdx=0;revealPass()})};
+$("menuNew").onclick=()=>menuAsk(t("newConfirm"),()=>{G=null;initSetup()});
+$("menuQuit").onclick=()=>menuAsk(t("quitConfirm"),()=>{G=null;clearInterval(timerInt);clearInterval(discInt);initSetup()});
+$("historyReset").onclick=()=>menuAsk(t("historyResetConfirm"),()=>{store.set("history",{});renderHistory()});
+function renderHistory(){const list=SoloEngine.History.sorted(store.get("history",{}));
+ $("historyList").innerHTML=list.length?list.map((h,i)=>
+  `<div class="player"><span class="badge">${i+1}</span><span>${esc(h.name)}</span>
+   <span class="score">${esc(t("points",{n:h.points}))} · ${h.rounds} ${esc(t("rounds"))}</span></div>`).join("")
+  :`<p class="hint">${esc(t("historyEmpty"))}</p>`}
+function seg(id,attr,val){document.querySelectorAll("#"+id+" button").forEach(b=>
+ b.classList.toggle("on",String(b.dataset[attr])===String(val)))}
+function allCategories(){const cats=SoloEngine.CATEGORIES.slice();
+ customWords.forEach(w=>{if(cats.indexOf(w.category)<0)cats.push(w.category)});return cats}
+function renderOptions(){seg("optLangSeg","lang",LANG);seg("optTurnSeg","turn",OPT.turnSeconds);
+ seg("optInkSeg","ink",OPT.inkUnlimited?"unlimited":"limited");seg("optDiffSeg","diff",OPT.difficulty);
+ seg("optTwoSeg","two",OPT.twoIntruders?"on":"off");seg("optDiscussSeg","discuss",OPT.discussionSeconds);
+ seg("optDarkSeg","dark",OPT.darkMode?"on":"off");seg("optSoundSeg","sound",OPT.sound?"on":"off");
+ const cats=allCategories(),checked=OPT.categories||cats;
+ $("optCategories").innerHTML=cats.map(c=>{
+  const n=SoloEngine.WORDS.filter(w=>w[1]===c).length+customWords.filter(w=>w.category===c).length;
+  return`<label class="cat-row"><input type="checkbox" data-cat="${esc(c)}" ${checked.indexOf(c)>=0?"checked":""}>
+   <span>${esc(SoloEngine.categoryLabel(c,LANG))}</span><span class="badge">${n}</span></label>`}).join("");
+ document.querySelectorAll("[data-cat]").forEach(cb=>cb.onchange=()=>{
+  const sel=Array.from(document.querySelectorAll("[data-cat]:checked")).map(x=>x.dataset.cat);
+  if(!sel.length){cb.checked=true;toast(t("catKeepOne"));return}
+  OPT.categories=sel.length===cats.length?null:sel;saveOpt();applyOptToGame();renderSummary()});
+ $("customCat").innerHTML=allCategories().concat([SoloEngine.CUSTOM_CATEGORY])
+  .filter((c,i,a)=>a.indexOf(c)===i)
+  .map(c=>`<option value="${esc(c)}">${esc(SoloEngine.categoryLabel(c,LANG))}</option>`).join("");
+ $("customList").innerHTML=customWords.map((w,i)=>
+  `<div class="player"><span>${esc(w.word)}</span><span class="score">${esc(SoloEngine.categoryLabel(w.category,LANG))}</span>
+   <button class="remove" data-del="${i}" aria-label="${esc(t("wordRemoved"))}">✖</button></div>`).join("");
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+  customWords.splice(+b.dataset.del,1);store.set("custom",customWords);
+  applyOptToGame();renderOptions();renderSummary();toast(t("wordRemoved"))})}
+function applyOptToGame(){if(G)G.setOptions(gameOptions())}
+function optSeg(id,fn){document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>fn(b.dataset))}
+optSeg("optLangSeg",d=>setLang(d.lang));
+optSeg("optTurnSeg",d=>{OPT.turnSeconds=+d.turn;saveOpt();applyOptToGame();renderOptions();renderSummary()});
+optSeg("optInkSeg",d=>{OPT.inkUnlimited=d.ink==="unlimited";saveOpt();applyOptToGame();renderOptions()});
+optSeg("optDiffSeg",d=>{OPT.difficulty=d.diff;saveOpt();applyOptToGame();renderOptions();renderSummary()});
+optSeg("optTwoSeg",d=>{OPT.twoIntruders=d.two==="on";saveOpt();applyOptToGame();renderOptions()});
+optSeg("optDiscussSeg",d=>{OPT.discussionSeconds=+d.discuss;saveOpt();applyOptToGame();renderOptions();renderSummary()});
+optSeg("optDarkSeg",d=>{OPT.darkMode=d.dark==="on";saveOpt();applyLang()});
+optSeg("optSoundSeg",d=>{OPT.sound=d.sound==="on";saveOpt();renderOptions();beep(660)});
+$("customAdd").onclick=()=>{const w=$("customWord").value.trim();if(w.length<2)return;
+ customWords=SoloEngine.cleanCustomWords(customWords.concat([{word:w,category:$("customCat").value}]));
+ store.set("custom",customWords);$("customWord").value="";
+ if(OPT.categories&&OPT.categories.indexOf($("customCat").value)<0){
+  OPT.categories.push($("customCat").value);saveOpt()}
+ applyOptToGame();renderOptions();renderSummary();toast(t("wordAdded"))};
+$("exportBtn").onclick=()=>{const data={app:"chelet-skon-pc",version:1,
+ customWords:customWords,history:store.get("history",{}),options:OPT};
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ a.download="chelet-skon-mes-donnees.json";document.body.appendChild(a);a.click();a.remove();
+ toast(t("exported"))};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=()=>{const f=$("importFile").files[0];if(!f)return;
+ f.text().then(txt=>{try{const d=JSON.parse(txt);
+   if(d.app!=="chelet-skon-pc")throw new Error("bad");
+   customWords=SoloEngine.cleanCustomWords(d.customWords||[]);store.set("custom",customWords);
+   store.set("history",d.history||{});
+   if(d.options){OPT=Object.assign(OPT,d.options);saveOpt()}
+   applyLang();applyOptToGame();toast(t("imported"));
+  }catch(e){toast(t("importBad"))}});
+ $("importFile").value=""};
+// --- Demarrage ---
+if(!LANG){LANG="fr";applyLang();LANG=null;show("lang")}
+else{applyLang();initSetup()}
+</script></body></html>

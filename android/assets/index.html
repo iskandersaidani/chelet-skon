@@ -1,0 +1,3077 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chelet Skon — Le Dessinateur intrus</title>
+<style>
+/* ===== DESIGN SYSTEM OFFICIEL — CHELET SKON (skon, 20 déc. 2026) =====
+   Univers Tunisian Cartoon 3D. Palette officielle exacte :
+   Primary Blue #0879D9, Deep Blue #07366E, Primary Yellow #FFC629,
+   Cream White #FFF9EF, Red #E94B43, Purple #853CE8, Green #40B978.
+   Les teintes foncées ci-dessous ne servent qu'aux ombres et au
+   contraste du texte sur les boutons. */
+:root{
+  --primary:#0879D9; --deep:#07366E; --yellow:#FFC629; --cream:#FFF9EF;
+  --red:#E94B43; --purple:#853CE8; --green:#40B978;
+  --blue:var(--primary); --blue-dark:var(--deep);
+  --chaux:var(--cream); --paper:var(--cream); --card:var(--cream);
+  --ink:#17324D; --muted:#52708C; --line:#CFE6F7; --soft:#EAF5FF;
+  --ochre:#9A6A00; --ochre-light:var(--yellow);
+  --harissa:var(--red); --olive:var(--green);
+  --green-dark:#1E7A4C; --red-dark:#C7332B; --yellow-dark:#D99A00;
+  --shadow:0 4px 0 rgba(7,54,110,.16), 0 12px 26px rgba(7,54,110,.13);
+  --radius:22px;
+}
+body.dark{
+  --chaux:#062A52; --paper:#0B3D73; --card:#0B3D73;
+  --ink:#FFF9EF; --muted:#BFE0F7; --line:#1D5C99; --soft:#0E4A8A;
+  --shadow:0 4px 0 rgba(0,0,0,.35), 0 12px 26px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);min-height:100vh;
+  font-family:ui-rounded,"SF Pro Rounded","Baloo 2","Fredoka",
+    system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255,198,41,.20), transparent 34%),
+    radial-gradient(circle at 94% 6%, rgba(8,121,217,.20), transparent 38%),
+    linear-gradient(180deg,#DFF2FF 0%, var(--cream) 46%, #FFF3D6 100%);}
+body.dark{background:
+    radial-gradient(circle at 10% 0%, rgba(255,198,41,.14), transparent 34%),
+    linear-gradient(180deg,#07366E 0%, #062A52 60%, #041E3D 100%);}
+/* Bande zellige discrète en haut des écrans fonctionnels. */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:8px;z-index:55;
+  background:conic-gradient(from 45deg, var(--primary) 0 25%, var(--cream) 0 50%,
+    var(--yellow) 0 75%, var(--cream) 0) 0 0/20px 20px repeat-x;opacity:.95}
+.wrap{max-width:520px;margin:0 auto;padding:10px 12px 20px;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+/* Barre supérieure de l'accueil : engrenage, langue. */
+.topbar{display:flex;justify-content:space-between;align-items:center;
+  padding:6px 2px 0;min-height:54px}
+body.compact .topbar{display:none}
+.top-btn{width:50px;height:50px;min-height:50px;padding:0;margin:0;border-radius:50%;
+  background:linear-gradient(180deg,#2E9BEF,var(--primary));color:#fff;
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 0 var(--deep);
+  display:flex;align-items:center;justify-content:center}
+.top-btn svg{width:27px;height:27px;fill:#fff}
+.lang-pill{width:auto;min-height:50px;padding:8px 16px;margin:0;border-radius:999px;
+  background:linear-gradient(180deg,#0B4A8F,var(--deep));color:#fff;
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 0 rgba(4,30,61,.65);
+  display:flex;align-items:center;gap:9px;font-size:17px;font-weight:900}
+.lang-flag{width:26px;height:26px;border-radius:50%;flex:none;
+  border:2px solid #fff;overflow:hidden;display:inline-block}
+.lang-flag.fr{background:linear-gradient(90deg,#2456A6 0 33%,#fff 33% 66%,#E94B43 66%)}
+.lang-flag.ar{background:radial-gradient(circle at 50% 50%, #fff 0 34%, transparent 35%),
+  var(--red)}
+.lang-chev{font-size:15px;opacity:.9}
+/* Hero accueil : illustration officielle de skon, logo intégré. */
+.hero{text-align:center;padding:0}
+.hero-img{display:block;width:100%;max-width:480px;height:auto;max-height:42vh;object-fit:cover;object-position:top center;margin:0 auto;
+  border-radius:0 0 26px 26px}
+.hero-compact{display:none;align-items:center;justify-content:center;gap:10px;
+  padding:4px 58px 2px}
+.hero-compact img{width:46px;height:46px;border-radius:13px;
+  border:2px solid #fff;box-shadow:0 3px 0 rgba(7,54,110,.25)}
+.hero-compact span{font-size:27px;font-weight:900;color:var(--deep);
+  letter-spacing:.2px;white-space:nowrap}
+body.dark .hero-compact span{color:var(--cream)}
+body.compact .hero-img,body.compact .slogan{display:none}
+body.compact .hero-compact{display:flex}
+h1{margin:0;font-size:clamp(29px,8.5vw,38px);line-height:1.1;
+  white-space:nowrap;color:var(--deep);font-weight:900}
+.sub{display:none}
+/* Parchemin slogan sous le logo, comme le modèle de skon. */
+.slogan{margin:10px 4px 4px;padding:11px 16px;text-align:center;
+  background:linear-gradient(180deg,#FFE9B8,#FFD98A);color:#5A3A08;
+  border:2px solid #E3B45C;border-radius:16px;font-size:15px;font-weight:800;
+  line-height:1.45;box-shadow:0 3px 0 rgba(154,106,0,.35)}
+body.dark .slogan{background:linear-gradient(180deg,#8A6420,#6E4E14);
+  color:#FFF3D6;border-color:#B98A2E}
+.zellige{display:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;
+  padding:14px;margin:10px 0;box-shadow:var(--shadow)}
+.card.home-card{background:transparent;border:0;box-shadow:none;padding:4px 0;margin:0}
+button{display:block;width:100%;min-height:54px;padding:13px 16px;margin:8px 0;
+  border:2px solid rgba(255,255,255,.75);border-radius:20px;
+  background:linear-gradient(180deg,#2E9BEF,var(--primary));color:#fff;
+  font-family:inherit;font-size:17px;line-height:1.2;font-weight:900;cursor:pointer;
+  box-shadow:0 5px 0 var(--deep), 0 10px 18px rgba(7,54,110,.16);
+  overflow-wrap:anywhere;transition:transform .07s, box-shadow .07s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+button.alt{background:linear-gradient(180deg,#55CC8C,var(--green-dark));
+  box-shadow:0 5px 0 #14532F, 0 10px 18px rgba(30,122,76,.20)}
+button.alt:active{box-shadow:0 1px 0 #14532F}
+button.warn{background:linear-gradient(180deg,#F27068,var(--red-dark));
+  box-shadow:0 5px 0 #8E1F1A, 0 10px 18px rgba(199,51,43,.20)}
+button.warn:active{box-shadow:0 1px 0 #8E1F1A}
+button.yellow{background:linear-gradient(180deg,#FFD65C,var(--yellow));
+  color:var(--deep);border-color:#FFE9A8;
+  box-shadow:0 5px 0 var(--yellow-dark), 0 10px 18px rgba(217,154,0,.25)}
+button.yellow:active{box-shadow:0 1px 0 var(--yellow-dark)}
+button.purple{background:linear-gradient(180deg,#A468F2,var(--purple));
+  box-shadow:0 5px 0 #5B21B6, 0 10px 18px rgba(133,60,232,.22)}
+button.purple:active{box-shadow:0 1px 0 #5B21B6}
+button.ghost{background:var(--cream);color:var(--deep);
+  border-color:var(--line);box-shadow:0 5px 0 var(--line)}
+body.dark button.ghost{background:var(--soft);color:var(--cream);
+  border-color:var(--line);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+button:disabled{opacity:.45}
+button.primary{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:6;font-size:19px;padding:15px 16px}
+.btn-row{display:flex;gap:9px}
+.btn-row button{flex:1;margin:8px 0;padding:11px 6px;font-size:15px}
+button.small{min-height:48px;padding:10px 12px;font-size:15px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:4px solid var(--yellow);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Boutons de mode de l'accueil, modèle de skon : icône, titre, ligne courte. */
+.mode-btn{min-height:74px;padding:12px 16px;text-align:start;
+  display:flex;align-items:center;gap:14px;border-radius:24px}
+.mode-btn .mode-ico{flex:none;width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.55)}
+.mode-btn .mode-ico svg{width:34px;height:34px;fill:currentColor}
+.mode-btn .mode-txt{flex:1;display:flex;flex-direction:column;gap:2px}
+.mode-btn .mode-txt b{font-size:21px;line-height:1.15}
+.mode-btn .mode-txt small{font-size:14px;font-weight:800;opacity:.88}
+.mode-btn .chev{flex:none;font-size:30px;font-weight:900;opacity:.85}
+body.rtl .mode-btn .chev{transform:scaleX(-1)}
+/* Cartes crème du bas : Classement, À propos, Règles. */
+.home-cards{display:flex;gap:10px;margin:12px 0 4px}
+.home-card-btn{flex:1;margin:0;padding:13px 4px 11px;border-radius:22px;
+  background:linear-gradient(180deg,#FFFDF6,var(--cream));color:var(--deep);
+  border:2px solid #F0DFC2;box-shadow:0 5px 0 #E3C98F, 0 10px 18px rgba(7,54,110,.12);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:15px;font-weight:900}
+body.dark .home-card-btn{background:var(--soft);color:var(--cream);
+  border-color:var(--line);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.home-card-btn svg{width:34px;height:34px;fill:var(--primary)}
+.home-card-btn.star svg{fill:var(--yellow-dark)}
+.home-card-btn.info svg{fill:var(--deep)}
+body.dark .home-card-btn.info svg{fill:var(--cream)}
+/* Silhouette médina + bordure zellige en bas de l'accueil. */
+.home-foot{margin:14px -12px -20px;padding:0}
+.home-foot svg{display:block;width:100%;height:64px}
+.help-box{text-align:start;line-height:1.55;font-size:15px}
+.help-box h3{margin:16px 0 4px;color:var(--deep)}
+body.dark .help-box h3{color:var(--yellow)}
+.help-box details{background:var(--soft);border:2px solid var(--line);
+  border-radius:16px;padding:11px 13px;margin:8px 0}
+.help-box summary{font-weight:900;cursor:pointer}
+.about-logo{display:block;width:150px;height:150px;margin:4px auto 10px;
+  border-radius:34px;border:3px solid #fff;
+  box-shadow:0 5px 0 rgba(7,54,110,.25), 0 14px 28px rgba(7,54,110,.20)}
+.demo-note{background:var(--soft);border:2px solid var(--line);border-radius:18px;
+  padding:13px;margin:10px 0;line-height:1.55;font-size:16px;text-align:center}
+.demo-progress{font-weight:900;color:var(--muted);text-align:center;margin:2px 0}
+input,select{width:100%;padding:15px;margin:8px 0;border:2px solid var(--line);
+  border-radius:18px;font-family:inherit;font-size:18px;font-weight:700;
+  background:#fff;color:var(--ink)}
+body.dark input,body.dark select{background:var(--paper);color:var(--ink)}
+.check-row{display:flex;align-items:center;gap:12px;padding:12px;margin:7px 0;
+  background:var(--soft);border:2px solid var(--line);border-radius:18px;
+  font-size:17px;font-weight:700;cursor:pointer}
+.check-row input{width:27px;height:27px;margin:0;flex:none;accent-color:var(--primary)}
+.check-row .cnt{margin-left:auto;color:var(--muted);font-size:14px;font-weight:800}
+body.rtl .check-row .cnt{margin-left:0;margin-right:auto}
+.word-row{display:flex;align-items:center;gap:8px;padding:10px 12px;margin:7px 0;
+  background:#fff;border:2px solid var(--line);border-radius:18px;font-size:16px}
+body.dark .word-row{background:var(--paper)}
+.word-row .cat{color:var(--muted);font-size:13px}
+.word-row button{width:auto;padding:8px 13px;margin:0 0 0 auto;font-size:15px}
+#qrCanvas{display:block;margin:12px auto;background:#fff;border:3px solid var(--line);
+  border-radius:20px;width:min(280px,80vw);height:min(280px,80vw)}
+.turn-banner{font-size:23px;font-weight:900;text-align:center;
+  color:var(--deep);margin:4px 0 8px}
+body.dark .turn-banner{color:var(--yellow)}
+.player{display:flex;align-items:center;gap:10px;padding:11px 13px;margin:7px 0;
+  background:var(--soft);border:2px solid var(--line);border-radius:18px;
+  font-size:17px;font-weight:700}
+.player.active{outline:3px solid var(--yellow);font-weight:900}
+.dot{width:21px;height:21px;border-radius:50%;flex:none;
+  border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.score{margin-left:auto;font-weight:900;color:var(--deep)}
+body.rtl .score{margin-left:0;margin-right:auto}
+body.dark .score{color:var(--yellow)}
+.badge{font-size:12px;background:var(--yellow);color:var(--deep);
+  border-radius:999px;padding:2px 10px;font-weight:900}
+.hidden{display:none!important}
+.err{color:var(--red-dark);font-weight:900;text-align:center;min-height:20px}
+body.dark .err{color:#FFB3AE}
+.hint{color:var(--muted);font-size:14px;text-align:center;line-height:1.45;margin:6px 0}
+.big{font-size:22px;font-weight:900;text-align:center;margin:2px 0 8px;color:var(--deep)}
+body.dark .big{color:var(--cream)}
+/* Carte secrète : dos porte bleue cloutée, face jaune ou violette. */
+.flip{perspective:900px;height:190px;margin:12px 0;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;
+  transition:transform .55s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip.open .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;border-radius:28px 28px 22px 22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:18px;text-align:center;box-shadow:var(--shadow)}
+.face.front{color:#fff;font-size:28px;font-weight:900;
+  background:
+    radial-gradient(circle, var(--yellow) 3.4px, transparent 4.2px) 0 0/46px 46px,
+    linear-gradient(180deg,var(--primary),var(--deep));
+  border:3px solid var(--deep)}
+.face.front small{font-size:15px;font-weight:800;opacity:.94}
+.face.back{transform:rotateY(180deg)}
+.face.back.normal{background:linear-gradient(180deg,#FFF3D6,#FFE9A8);
+  border:3px solid var(--yellow);color:#5A3A08}
+.face.back.intruder{background:linear-gradient(180deg,#EFE6FF,#DCCBFF);
+  border:3px solid var(--purple);color:#3B1470}
+.face .word{font-size:32px;font-weight:900;margin:8px 0}
+.face .cat{font-size:16px;line-height:1.45;font-weight:700}
+.face .q{font-size:68px;font-weight:900;color:var(--purple);line-height:1}
+canvas.board{width:100%;aspect-ratio:1/1;background:#fff;border:3px solid var(--line);
+  border-radius:20px;touch-action:none;display:block;
+  box-shadow:inset 0 0 0 2px rgba(8,121,217,.06)}
+.gauge{height:17px;background:var(--soft);border:2px solid var(--line);
+  border-radius:999px;overflow:hidden;margin:8px 0}
+.gauge>div{height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--yellow),var(--green));
+  transition:width .2s}
+.row{display:flex;justify-content:space-between;align-items:center;
+  font-weight:900;margin:6px 0}
+.timer{font-size:25px;color:var(--red-dark)}
+body.dark .timer{color:#FFB3AE}
+.vote-btn{text-align:left}
+body.rtl .vote-btn{text-align:right}
+.vote-btn.picked{background:linear-gradient(180deg,#FFD65C,var(--yellow));
+  color:var(--deep);box-shadow:0 5px 0 var(--yellow-dark)}
+.rules{font-size:15px;line-height:1.55;padding-left:20px}
+body.rtl .rules{padding-left:0;padding-right:20px}
+.rules li{margin:7px 0}
+.addr{background:var(--soft);border:2px dashed var(--primary);border-radius:18px;
+  padding:13px;text-align:center;font-size:18px;font-weight:900;
+  color:var(--deep);word-break:break-all}
+body.dark .addr{color:var(--cream)}
+.party-code{font-size:54px;font-weight:900;letter-spacing:10px;
+  text-align:center;color:var(--deep);margin:6px 0}
+body.dark .party-code{color:var(--yellow)}
+.passname{font-size:38px;font-weight:900;text-align:center;
+  color:var(--deep);margin:16px 0}
+body.dark .passname{color:var(--yellow)}
+.name-row{display:flex;gap:8px;align-items:center}
+.name-row .dot{margin-left:2px;cursor:pointer;width:32px;height:32px}
+.name-row button{width:auto;padding:12px 16px;margin:8px 0}
+canvas.board.small{max-width:270px;margin:8px auto}
+.tools{display:flex;gap:9px;margin:10px 0}
+.tools button{flex:1;margin:0;padding:13px 4px;font-size:16px;
+  background:var(--cream);color:var(--deep);
+  border-color:var(--line);box-shadow:0 5px 0 var(--line)}
+body.dark .tools button{background:var(--soft);color:var(--cream)}
+.tools button.on{background:linear-gradient(180deg,#FFD65C,var(--yellow));
+  color:var(--deep);box-shadow:0 5px 0 var(--yellow-dark)}
+.swatches{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin:10px 0}
+.swatch{width:44px;height:44px;border-radius:50%;cursor:pointer;
+  border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(7,54,110,.20)}
+.swatch.picked{box-shadow:0 0 0 4px var(--yellow)}
+.swatch.taken{opacity:.25;pointer-events:none}
+.discuss-timer{font-size:56px;font-weight:900;text-align:center;
+  color:var(--red-dark);margin:6px 0}
+body.dark .discuss-timer{color:#FFB3AE}
+#menuBtn{position:fixed;top:calc(14px + env(safe-area-inset-top));right:12px;
+  width:52px;height:52px;min-height:52px;padding:0;margin:0;border-radius:50%;
+  font-size:27px;line-height:1;color:#fff;z-index:60;
+  background:linear-gradient(180deg,#0B4A8F,var(--deep));
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 5px 0 rgba(4,30,61,.65)}
+body.rtl #menuBtn{right:auto;left:12px}
+body.home #menuBtn{display:none}
+#menuOverlay{position:fixed;inset:0;background:rgba(7,54,110,.58);z-index:70;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:70px 14px 14px;overflow-y:auto}
+#menuPanel{background:var(--card);border:2px solid var(--line);border-radius:28px;
+  padding:18px;width:100%;max-width:440px;
+  box-shadow:0 16px 38px rgba(7,54,110,.35)}
+#menuPanel .big{margin:2px 0 8px}
+.seg{display:flex;gap:8px;margin:8px 0}
+.seg button{flex:1;margin:0;padding:12px 4px;font-size:15px;
+  background:var(--cream);color:var(--deep);
+  border-color:var(--line);box-shadow:0 4px 0 var(--line)}
+body.dark .seg button{background:var(--soft);color:var(--cream)}
+.seg button.on{background:linear-gradient(180deg,#FFD65C,var(--yellow));
+  color:var(--deep);box-shadow:0 4px 0 var(--yellow-dark)}
+.opt-label{font-weight:900;margin:16px 0 2px;color:var(--deep)}
+body.dark .opt-label{color:var(--yellow)}
+#toast{position:fixed;left:14px;right:14px;
+  bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;
+  background:var(--deep);color:var(--cream);border:2px solid rgba(255,255,255,.35);
+  border-radius:18px;padding:14px 16px;font-size:16px;font-weight:800;
+  text-align:center;box-shadow:0 10px 26px rgba(7,54,110,.4)}
+.vote-validate{font-size:19px;padding:15px}
+body.rtl{direction:rtl}
+body.rtl .party-code, body.rtl .addr, body.rtl #partyCodeInput{direction:ltr}
+.confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:90;
+  border-radius:3px;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(560deg);opacity:.15}}
+@media (prefers-reduced-motion:reduce){
+  .flip-inner{transition:none} .confetti{display:none}
+  button{transition:none}
+}
+</style></head><body>
+<button id="menuBtn" aria-label="Menu du jeu" title="Menu">☰</button>
+<div id="menuOverlay" class="hidden">
+  <div id="menuPanel">
+    <p class="big">Menu Chelet Skon</p>
+    <p class="hint" id="menuHint"></p>
+    <div id="menuMain">
+      <button id="menuResume" class="alt">Reprendre</button>
+      <button id="menuRestart">Recommencer</button>
+      <button id="menuNew">Nouvelle partie</button>
+      <button id="menuOptionsBtn" class="ghost">Options</button>
+      <button id="menuHistoryBtn" class="ghost">Classement</button>
+      <button id="menuQrBtn" class="ghost">Inviter (QR)</button>
+      <button id="menuHelpBtn" class="ghost">Aide</button>
+      <button id="menuDemoQuit" class="ghost hidden">Quitter la démo</button>
+      <button id="menuQuit" class="warn">Quitter</button>
+    </div>
+    <div id="menuOptions" class="hidden">
+      <p class="opt-label" id="optLangLabel">Langue / اللغة</p>
+      <div class="seg" id="optLangSeg">
+        <button data-lang="fr">Français</button>
+        <button data-lang="ar">العربية</button>
+      </div>
+      <p class="opt-label" id="optTurnLabel">Durée d'un tour de dessin</p>
+      <div class="seg" id="optTurnSeg">
+        <button data-turn="10">10 s</button>
+        <button data-turn="20">20 s</button>
+        <button data-turn="30">30 s</button>
+      </div>
+      <p class="opt-label" id="optInkLabel">Encre du tour</p>
+      <div class="seg" id="optInkSeg">
+        <button data-ink="limited" id="inkLimitedBtn">Limitée</button>
+        <button data-ink="unlimited" id="inkUnlimitedBtn">Illimitée</button>
+      </div>
+      <p class="hint" id="optMultiHint"></p>
+      <p class="opt-label" id="optCatsLabel">Catégories des mots</p>
+      <p class="hint" id="optCatsHint">Au moins une catégorie cochée.</p>
+      <div id="optCategories"></div>
+      <p class="opt-label" id="optDiffLabel">Difficulté pour l'intrus</p>
+      <p class="hint" id="optDiffHint">Facile : catégorie + lettre. Normal : catégorie. Difficile : rien.</p>
+      <div class="seg" id="optDiffSeg">
+        <button data-diff="facile" id="diffFacileBtn">Facile</button>
+        <button data-diff="normal" id="diffNormalBtn">Normal</button>
+        <button data-diff="difficile" id="diffDifficileBtn">Difficile</button>
+      </div>
+      <p class="opt-label" id="optTwoLabel">Deux intrus</p>
+      <p class="hint" id="optTwoHint">Dès 6 joueurs. Ils ne se connaissent pas.</p>
+      <div class="seg" id="optTwoSeg">
+        <button data-two="off" id="twoOffBtn">Non</button>
+        <button data-two="on" id="twoOnBtn">Oui</button>
+      </div>
+      <p class="opt-label" id="optDiscussLabel">Minuteur de discussion</p>
+      <p class="hint" id="optDiscussHint">À zéro, on vote.</p>
+      <div class="seg" id="optDiscussSeg">
+        <button data-discuss="0" id="discussOffBtn">Sans</button>
+        <button data-discuss="30">30 s</button>
+        <button data-discuss="60">60 s</button>
+        <button data-discuss="90">90 s</button>
+      </div>
+      <p class="opt-label" id="optDarkLabel">Mode sombre (soirée)</p>
+      <div class="seg" id="optDarkSeg">
+        <button data-dark="off" id="darkOffBtn">Clair</button>
+        <button data-dark="on" id="darkOnBtn">Sombre</button>
+      </div>
+      <p class="opt-label" id="optCustomLabel">Mes mots personnalisés</p>
+      <p class="hint" id="optCustomHint">Mélangés aux 48 mots, gardés sur ce téléphone.</p>
+      <input id="customWord" maxlength="40" placeholder="Nouveau mot (ex. Zlabia de skon)">
+      <select id="customCat"></select>
+      <button id="customAdd" class="ghost">Ajouter</button>
+      <div id="customList"></div>
+      <p class="opt-label" id="optVibLabel">Vibration (tour, vote, résultat)</p>
+      <div class="seg" id="optVibSeg">
+        <button data-vib="on" id="vibOnBtn">Oui</button>
+        <button data-vib="off" id="vibOffBtn">Non</button>
+      </div>
+      <p class="opt-label" id="optKeywordLabel">Changer le mot-clé de ce téléphone</p>
+      <input id="optKeyword" maxlength="30" placeholder="Nouveau mot-clé">
+      <button id="optKeywordSave" class="ghost">Enregistrer</button>
+      <p class="hint" id="keywordHint">Pour ce téléphone seulement, en lettres latines.</p>
+      <button id="menuOptionsBack" class="alt">Retour</button>
+    </div>
+    <div id="menuHistory" class="hidden">
+      <p class="big">Classement</p>
+      <p class="hint" id="historyHint">Points gardés sur ce téléphone.</p>
+      <div id="historyList"></div>
+      <button id="historyReset" class="warn">Remettre à zéro</button>
+      <button id="menuHistoryBack" class="alt">Retour</button>
+    </div>
+    <div id="menuQr" class="hidden">
+      <p class="big">Inviter les amis</p>
+      <p class="hint" id="qrHint">Tes amis scannent ce code : la page s’ouvre.</p>
+      <canvas id="qrCanvas" width="290" height="290"></canvas>
+      <p class="addr" id="qrAddr"></p>
+      <p class="hint" id="qrSoloHint">Utile seulement en mode plusieurs téléphones.</p>
+      <button id="menuQrBack" class="alt">Retour</button>
+    </div>
+    <div id="menuHelp" class="hidden">
+      <p class="big" id="helpTitle">Aide</p>
+      <div class="help-box" id="helpBox"></div>
+      <button id="helpDemoBtn" class="yellow">Apprendre</button>
+      <button id="helpEmailBtn" class="alt">Écrire à skon</button>
+      <p class="hint" id="helpEmailHint"></p>
+      <button id="menuHelpBack" class="ghost">Retour</button>
+    </div>
+    <div id="menuAbout" class="hidden">
+      <p class="big" id="aboutTitle">À propos</p>
+      <img class="about-logo" src="/logo.webp" alt="Chelet Skon — Le Dessinateur Intrus">
+      <div class="help-box" id="aboutBox"></div>
+      <button id="aboutHelpBtn" class="ghost">Aide</button>
+      <button id="aboutEmailBtn" class="alt">Écrire à skon</button>
+      <p class="hint" id="aboutEmailHint"></p>
+      <button id="menuAboutBack" class="ghost">Retour</button>
+    </div>
+    <div id="menuConfirm" class="hidden">
+      <p class="big" id="menuConfirmTxt"></p>
+      <button id="menuConfirmYes" class="warn">Oui</button>
+      <button id="menuConfirmNo" class="alt">Non</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+<div class="wrap">
+<div class="topbar" id="homeTopbar">
+  <button id="homeSettingsBtn" class="top-btn" aria-label="Réglages" title="Réglages">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-1.7-1L14.9 3h-4l-.4 3a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 1.7 1l.4 3h4l.4-3a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+  </button>
+  <button id="homeLangBtn" class="lang-pill" aria-label="Langue">
+    <span class="lang-flag fr" id="homeLangFlag"></span>
+    <span id="homeLangLabel">Français</span><span class="lang-chev">▾</span>
+  </button>
+</div>
+<div class="hero">
+  <img class="hero-img" src="/home-hero.webp"
+    alt="Chelet Skon — Le Dessinateur Intrus">
+  <div class="hero-compact">
+    <img src="/logo.webp" alt="">
+    <span>Chelet Skon</span>
+  </div>
+  <h1 class="sr-only">Chelet Skon</h1>
+  <p class="sub" id="appSub">Le Dessinateur intrus, entre amis</p>
+  <p class="slogan" id="appSlogan">« Dessine clairement et tu révèles le mot ; dessine trop peu et tu te révèles toi-même. »</p>
+</div>
+
+<!-- Choix de la langue, dès le début -->
+<div id="lang" class="card hidden">
+  <p class="big">Choisis ta langue</p>
+  <p class="big" dir="rtl" lang="ar">اختر لغتك</p>
+  <button id="langFr" class="mode-btn">Français</button>
+  <button id="langAr" class="mode-btn alt" dir="rtl" lang="ar">العربية</button>
+</div>
+
+<!-- Verrouillage mot-clé -->
+<div id="lock" class="card">
+  <p class="big">Mot-clé de la soirée</p>
+  <p class="hint" id="lockHint">Écris le mot-clé en lettres latines.</p>
+  <input id="kw" type="password" placeholder="Mot-clé" autocomplete="off">
+  <button id="unlock" class="primary">Ouvrir</button>
+  <p class="err" id="lockErr"></p>
+</div>
+
+<!-- Choix du mode -->
+<div id="mode" class="card home-card hidden">
+  <p class="big sr-only">Comment on joue ?</p>
+  <button id="modeMulti" class="mode-btn yellow">
+    <span class="mode-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4zM4.5 11a3 3 0 1 0-2.6-4.2A5.5 5.5 0 0 1 4.5 11zm15 0a5.5 5.5 0 0 0 2.6-4.2A3 3 0 1 0 19.5 11zM2 18.4c.4-1.9 2-3.4 4-4.1A7.4 7.4 0 0 0 5 18v2H2zm20 0v1.6h-3v-2a7.4 7.4 0 0 0-1-3.7c2 .7 3.6 2.2 4 4.1z"/></svg></span>
+    <span class="mode-txt"><b id="modeMultiTitle">Plusieurs téléphones</b><small id="modeMultiSub">Jouez ensemble !</small></span>
+    <span class="chev" aria-hidden="true">›</span>
+  </button>
+  <button id="modeSolo" class="mode-btn">
+    <span class="mode-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4 18.2a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zM8 5v11h8V5z"/></svg></span>
+    <span class="mode-txt"><b id="modeSoloTitle">Un seul appareil</b><small id="modeSoloSub">Jouez à tour de rôle !</small></span>
+    <span class="chev" aria-hidden="true">›</span>
+  </button>
+  <div class="home-cards">
+    <button id="homeHistoryBtn" class="home-card-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v2h3v3a5 5 0 0 1-5 5h-.4A6 6 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A6 6 0 0 1 7.4 13H7a5 5 0 0 1-5-5V5h3zm0 4H4v1a3 3 0 0 0 3 3zm14 0v4a3 3 0 0 0 3-3V7z"/></svg>
+      <span id="homeHistoryLabel">Classement</span>
+    </button>
+    <button id="homeAboutBtn" class="home-card-btn star">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+      <span id="homeAboutLabel">À propos</span>
+    </button>
+    <button id="homeRulesBtn" class="home-card-btn info">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4.2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM10.4 11h3.2v7h-3.2z"/></svg>
+      <span id="homeRulesLabel">Règles</span>
+    </button>
+  </div>
+  <div class="home-foot" aria-hidden="true">
+    <svg viewBox="0 0 520 64" preserveAspectRatio="none">
+      <path d="M0 64 V44 h34 V34 h18 V44 h30 V28 a14 14 0 0 1 28 0 V44 h36 V36 h22 V44 h40 V24 h8 V14 h6 V24 h8 V44 h42 V34 a16 16 0 0 1 32 0 V44 h38 V38 h24 V44 h34 V30 a12 12 0 0 1 24 0 V44 h36 V36 h20 V44 h40 V64 Z" fill="#07366E"/>
+      <rect y="58" width="520" height="6" fill="#FFC629"/>
+    </svg>
+  </div>
+  <div id="hostAddrBox" class="hidden">
+    <p class="hint" id="hostAddrHint">Adresse à donner aux amis, connectés au point d'accès de l'hôte :</p>
+    <p class="addr" id="hostAddr"></p>
+  </div>
+</div>
+
+<!-- Démo guidée, joueurs fictifs, aucun score compté -->
+<div id="demo" class="card hidden">
+  <p class="demo-progress" id="demoProgress"></p>
+  <p class="big" id="demoTitle"></p>
+  <div class="demo-note" id="demoNote"></div>
+  <div id="demoArea"></div>
+  <p class="err" id="demoErr"></p>
+  <button id="demoNext" class="alt primary">Suivant</button>
+  <div class="btn-row">
+    <button id="demoQuit" class="ghost">Quitter la démo</button>
+    <button id="demoHelp" class="ghost">Aide</button>
+  </div>
+</div>
+
+<!-- ===== Mode plusieurs téléphones ===== -->
+<div id="createParty" class="card hidden">
+  <p class="big">Créer la partie</p>
+  <p class="hint" id="createHint">Tu es l’hôte. Règle, puis invite par QR ou code.</p>
+  <input id="hostName" maxlength="20" placeholder="Ton prénom (hôte)">
+  <p class="hint" id="hostColorHint">Ta couleur de dessin :</p>
+  <div class="swatches" id="hostColors"></div>
+  <p class="hint" id="createSummary"></p>
+  <button id="createSettingsBtn" class="ghost small">Réglages</button>
+  <button id="createBtn" class="alt primary">Créer</button>
+  <button id="createBack" class="ghost small">Retour</button>
+  <p class="err" id="createErr"></p>
+</div>
+
+<div id="join" class="card hidden">
+  <p class="big">Rejoindre la partie</p>
+  <input id="name" maxlength="20" placeholder="Ton prénom">
+  <p class="hint" id="joinColorHint">Ta couleur de dessin :</p>
+  <div class="swatches" id="joinColors"></div>
+  <input id="partyCodeInput" maxlength="4" placeholder="Code de partie (4 lettres)"
+    autocomplete="off" style="text-transform:uppercase;text-align:center;letter-spacing:4px">
+  <p class="hint" id="partyCodeHint">Code affiché chez l’hôte.</p>
+  <button id="joinBtn" class="primary">Rejoindre</button>
+  <button id="joinBack" class="ghost small">Retour</button>
+  <p class="err" id="joinErr"></p>
+</div>
+
+<div id="lobby" class="card hidden">
+  <p class="big">Salle d'attente</p>
+  <div id="lobbyPlayers"></div>
+  <p class="hint" id="lobbyHint"></p>
+  <div id="lobbyAddrBox" class="hidden">
+    <p class="hint" id="lobbyAddrHint">Tes amis ouvrent cette adresse dans leur navigateur :</p>
+    <p class="addr" id="lobbyAddr"></p>
+  </div>
+  <div id="lobbyCodeBox" class="hidden">
+    <p class="hint" id="lobbyCodeHint">Code de partie à donner à tes amis :</p>
+    <p class="party-code" id="lobbyCode"></p>
+    <button id="lobbyQrBtn" class="ghost small">QR code</button>
+  </div>
+  <button id="lobbySettingsBtn" class="ghost small hidden">Réglages</button>
+  <button id="startBtn" class="alt primary hidden">Commencer</button>
+</div>
+
+<div id="reveal" class="card hidden">
+  <p class="big">Ta carte secrète</p>
+  <p class="hint" id="revealHint">Touche la carte. Ne la montre à personne.</p>
+  <div class="flip" id="flip"><div class="flip-inner">
+    <div class="face front">Chelet Skon<small>touche la carte</small></div>
+    <div class="face back normal" id="cardBack"></div>
+  </div></div>
+  <button id="ackBtn" class="alt primary">Prêt</button>
+  <p class="hint" id="ackHint"></p>
+  <button id="forceBtn" class="ghost small hidden">Commencer (hôte)</button>
+</div>
+
+<div id="draw" class="card hidden">
+  <p class="turn-banner" id="drawBanner"></p>
+  <div class="row"><span id="turnInfo"></span><span class="timer" id="timer"></span></div>
+  <div class="row"><span class="ink-label">Encre du tour</span><span id="inkTxt"></span></div>
+  <div class="gauge"><div id="inkBar" style="width:100%"></div></div>
+  <canvas id="board" class="board" role="img" aria-label="Dessin commun" width="640" height="640"></canvas>
+  <div class="tools" id="drawTools">
+    <button id="toolPencil" class="on">Crayon</button>
+    <button id="toolEraser">Gomme</button>
+    <button id="toolUndo">Annuler</button>
+  </div>
+  <p class="hint" id="drawHint"></p>
+  <button id="endTurnBtn" class="alt primary hidden">Terminé</button>
+  <div id="drawPlayers" class="hidden"></div>
+</div>
+
+<div id="discussion" class="card hidden">
+  <p class="big">Discussion</p>
+  <p class="discuss-timer" id="discussTimer"></p>
+  <p class="hint" id="discussHintTxt">Qui a dessiné bizarrement ? Discutez, puis votez.</p>
+  <canvas id="boardDiscuss" class="board small" width="640" height="640"></canvas>
+  <button id="discussDoneBtn" class="alt primary hidden">Voter</button>
+  <p class="hint" id="discussHint"></p>
+</div>
+
+<div id="vote" class="card hidden">
+  <p class="big">Qui est l'intrus ?</p>
+  <p class="hint" id="voteHint"></p>
+  <div id="voteList"></div>
+  <button id="voteValidate" class="alt vote-validate primary" disabled>Valider</button>
+  <button id="voteSkipAbsent" class="ghost small hidden">Sans les absents</button>
+  <p class="hint" id="voteCount"></p>
+  <canvas id="boardVote" class="board small" width="640" height="640"></canvas>
+</div>
+
+<div id="guess" class="card hidden">
+  <p class="big" id="guessTitle"></p>
+  <div id="guessArea"></div>
+  <canvas id="boardGuess" class="board small" width="640" height="640"></canvas>
+</div>
+
+<div id="result" class="card hidden">
+  <p class="big" id="resultTitle"></p>
+  <p class="hint" id="resultTxt" style="font-size:16px"></p>
+  <canvas id="boardResult" class="board small" width="640" height="640"></canvas>
+  <div id="resultPlayers"></div>
+  <div class="btn-row"><button id="resultSave" class="ghost">Enregistrer</button>
+  <button id="resultShare" class="ghost">Partager</button></div>
+  <button id="againBtn" class="alt primary hidden">Manche suivante</button>
+  <button id="resetBtn" class="ghost small hidden">Scores à zéro</button>
+  <p class="hint" id="resultHint"></p>
+</div>
+
+<!-- ===== Mode un seul appareil ===== -->
+<div id="soloSetup" class="card hidden">
+  <p class="big">Un seul appareil</p>
+  <p class="hint" id="soloHint">Prénoms (3 à 8). Touche un rond pour changer sa couleur.</p>
+  <div id="soloNames"></div>
+  <div class="btn-row"><button id="soloAdd" class="ghost">+ Joueur</button>
+  <button id="soloSettingsBtn" class="ghost">Réglages</button></div>
+  <p class="hint" id="soloSettingsHint"></p>
+  <button id="soloStart" class="alt primary">Commencer</button>
+  <button id="soloSetupBack" class="ghost small">Retour</button>
+  <p class="err" id="soloSetupErr"></p>
+</div>
+
+<div id="soloPass" class="card hidden">
+  <p class="big" id="soloPassTitle">Passe le téléphone à</p>
+  <p class="passname" id="soloPassName"></p>
+  <p class="hint" id="soloPassHint"></p>
+  <button id="soloPassBtn" class="alt primary">C'est moi</button>
+  <button id="soloPassSkip" class="ghost small hidden">Passer</button>
+</div>
+
+<div id="soloReveal" class="card hidden">
+  <p class="big" id="soloRevealTitle">Ta carte secrète</p>
+  <p class="hint" id="soloRevealHint">Touche la carte pour la retourner. Ne la montre à personne.</p>
+  <div class="flip" id="soloFlip"><div class="flip-inner">
+    <div class="face front">Chelet Skon<small>touche la carte</small></div>
+    <div class="face back normal" id="soloCardBack"></div>
+  </div></div>
+  <button id="soloAckBtn" class="alt primary">Cacher</button>
+</div>
+
+<div id="soloDraw" class="card hidden">
+  <p class="turn-banner" id="soloDrawBanner"></p>
+  <div class="row"><span id="soloTurnInfo"></span><span class="timer" id="soloTimer"></span></div>
+  <div class="row"><span class="ink-label">Encre du tour</span><span id="soloInkTxt"></span></div>
+  <div class="gauge"><div id="soloInkBar" style="width:100%"></div></div>
+  <canvas id="soloBoard" class="board" role="img" aria-label="Dessin commun" width="640" height="640"></canvas>
+  <div class="tools" id="soloDrawTools">
+    <button id="soloToolPencil" class="on">Crayon</button>
+    <button id="soloToolEraser">Gomme</button>
+    <button id="soloToolUndo">Annuler</button>
+  </div>
+  <p class="hint" id="soloDrawHint"></p>
+  <button id="soloEndTurnBtn" class="alt primary">Terminé</button>
+  <div id="soloDrawPlayers" class="hidden"></div>
+</div>
+
+<div id="soloDiscuss" class="card hidden">
+  <p class="big">Discussion</p>
+  <p class="discuss-timer" id="soloDiscussTimer"></p>
+  <p class="hint" id="soloDiscussHint">Qui a dessiné bizarrement ? Discutez, puis votez.</p>
+  <button id="soloDiscussBtn" class="alt vote-validate primary">Voter</button>
+  <canvas id="soloBoardDiscuss" class="board small" width="640" height="640"></canvas>
+</div>
+
+<div id="soloVote" class="card hidden">
+  <p class="big" id="soloVoteTitle">Ton vote secret</p>
+  <p class="hint" id="soloVoteProgress"></p>
+  <p class="hint" id="soloVoteHint">Touche un prénom, puis Valider. Pas pour toi.</p>
+  <div id="soloVoteList"></div>
+  <button id="soloVoteValidate" class="alt vote-validate primary" disabled>Valider</button>
+  <button id="soloVoteSkip" class="ghost small">Absent</button>
+  <p class="err" id="soloVoteErr"></p>
+</div>
+
+<div id="soloGuess" class="card hidden">
+  <p class="big">Démasqué ! Dernière chance…</p>
+  <div id="soloGuessArea"></div>
+  <canvas id="soloBoardGuess" class="board small" width="640" height="640"></canvas>
+</div>
+
+<div id="soloResult" class="card hidden">
+  <p class="big" id="soloResultTitle"></p>
+  <p class="hint" id="soloResultTxt" style="font-size:16px"></p>
+  <canvas id="soloBoardResult" class="board small" width="640" height="640"></canvas>
+  <div id="soloResultPlayers"></div>
+  <div class="btn-row"><button id="soloResultSave" class="ghost">Enregistrer</button>
+  <button id="soloResultShare" class="ghost">Partager</button></div>
+  <button id="soloAgainBtn" class="alt primary">Manche suivante</button>
+  <div class="btn-row"><button id="soloHistoryBtn" class="ghost">Classement</button>
+  <button id="soloPlayersBtn" class="ghost">Joueurs</button></div>
+  <div class="btn-row"><button id="soloResetBtn" class="ghost">Scores à zéro</button>
+  <button id="soloModeBtn" class="ghost">Accueil</button></div>
+</div>
+
+<p class="err" id="netErr"></p>
+</div>
+<script src="/solo-engine.js"></script>
+<script src="/qr.js"></script>
+<script>
+"use strict";
+// ===== Mot-clé d'accès : skon peut le changer ici, entre les guillemets. =====
+const MOT_CLE = "chelet-skon";
+// =============================================================================
+// ================= Langue : français / العربية (RTL) =================
+// Choix dès le premier écran, mémorisé sur l'appareil, modifiable au menu.
+// En mode plusieurs téléphones, chacun choisit sa langue sur son téléphone.
+let LANG = null;
+try { LANG = localStorage.getItem("cs_lang"); } catch(e) {}
+if (LANG !== "fr" && LANG !== "ar") LANG = null;
+const STR = {
+fr: {
+  appSub:"Le Dessinateur intrus, entre amis",
+  slogan:"« Dessine clairement et tu révèles le mot ; dessine trop peu et tu te révèles toi-même. »",
+  lockTitle:"Mot-clé de la soirée",
+  lockHint:"Écris le mot-clé en lettres latines.",
+  kwPh:"Mot-clé", unlock:"Ouvrir",
+  kwWrong:"Mot-clé faux. Le jeu reste fermé.",
+  modeTitle:"Comment on joue ?",
+  modeMulti:"Plusieurs téléphones",
+  modeMultiSmall:"Jouez ensemble !",
+  modeSolo:"Un seul appareil",
+  modeSoloSmall:"Jouez à tour de rôle !",
+  aboutBtn:"À propos", rulesBtn:"Règles", settingsBtn:"Réglages",
+  aboutTitle:"À propos de Chelet Skon",
+  aboutHtml:"<p><b>Chelet Skon — Le Dessinateur Intrus</b>, le jeu de soirée de skon : dessiner le même mot secret à tour de rôle, sauf l’intrus qui fait semblant.</p><p>3 à 8 joueurs, 48 mots tunisiens, français et arabe, hors ligne, aucun compte, aucun paiement.</p><p>Version 3.0 — design officiel Tunisian Cartoon 3D.</p>",
+  hostAddrHint:"Adresse à donner aux amis, connectés au point d'accès de l'hôte :",
+  rules:"<li>3 à 8 joueurs.</li><li>Tous reçoivent secrètement le même mot… sauf <b>l'intrus</b>, qui ne voit que la catégorie.</li><li>À tour de rôle, chacun ajoute des traits au même dessin, dans sa couleur. Encre limitée, minuteur au premier trait, deux rotations. Gomme et annuler sont là si tu te trompes.</li><li>Interdit de dire le mot à voix haute ou de l'écrire.</li><li>Puis discussion, vote secret : qui est l'intrus ?</li>",
+  menuTitle:"Menu Chelet Skon", resume:"Reprendre",
+  restart:"Recommencer", restartHost:"Recommencer (hôte)",
+  newGame:"Nouvelle partie", options:"Options",
+  history:"Classement", inviteQr:"Inviter (QR)", quit:"Quitter",
+  optTurn:"Durée d'un tour de dessin", optInk:"Encre du tour",
+  inkLimited:"Limitée", inkUnlimited:"Illimitée",
+  optCats:"Catégories des mots",
+  optCatsHint:"Au moins une catégorie cochée.",
+  wordsCount:"{n} mot(s)",
+  optDiff:"Difficulté pour l'intrus",
+  optDiffHint:"Facile : catégorie + lettre. Normal : catégorie. Difficile : rien.",
+  facile:"Facile", normal:"Normal", difficile:"Difficile",
+  optTwo:"Deux intrus",
+  optTwoHint:"Dès 6 joueurs. Ils ne se connaissent pas.",
+  no:"Non", yes:"Oui", twoYes:"Oui",
+  optDiscuss:"Minuteur de discussion",
+  optDiscussHint:"À zéro, on vote.",
+  discussOff:"Sans",
+  optDark:"Mode sombre (soirée)", light:"Clair", dark:"Sombre",
+  optCustom:"Mes mots personnalisés",
+  optCustomHint:"Mélangés aux 48 mots.",
+  customWordPh:"Nouveau mot (ex. Zlabia de skon)", addWord:"Ajouter",
+  noCustom:"Aucun mot personnalisé pour le moment.",
+  optVib:"Vibration (tour, vote, résultat)",
+  optKeyword:"Changer le mot-clé de ce téléphone", newKeywordPh:"Nouveau mot-clé",
+  saveKeyword:"Enregistrer",
+  keywordHint:"Pour ce téléphone seulement, en lettres latines.",
+  backMenu:"Retour",
+  historyTitle:"Classement des soirées",
+  historyHint:"Points gardés sur ce téléphone, soirée après soirée.",
+  historyReset:"Remettre à zéro",
+  historyEmpty:"Aucune manche terminée pour le moment. Joue en mode un seul appareil : les points s'ajouteront ici, soirée après soirée.",
+  roundsCount:"{n} manche(s)", points:"{n} pt",
+  qrTitle:"Inviter les amis",
+  qrHint:"Tes amis scannent ce code : la page s’ouvre, code déjà rempli.",
+  qrSoloHint:"Utile seulement en mode plusieurs téléphones.",
+  qrFail:"QR code impossible pour cette adresse : donne l'adresse et le code ci-dessous à tes amis.",
+  partyCodeIs:"Code de partie : {code}",
+  confirmYes:"Oui", confirmNo:"Non",
+  createTitle:"Créer la partie",
+  createHint:"Règle, puis invite par QR ou code.",
+  hostNamePh:"Ton prénom (hôte)", yourColor:"Ta couleur de dessin :",
+  createSettings:"Réglages",
+  createBtn:"Créer", changeMode:"Retour",
+  joinTitle:"Rejoindre la partie", namePh:"Ton prénom",
+  partyCodePh:"Code de partie (4 lettres)",
+  partyCodeHint:"Code affiché chez l’hôte.",
+  joinBtn:"Rejoindre",
+  lobbyTitle:"Salle d'attente",
+  lobbyAddrHint:"Tes amis ouvrent cette adresse dans leur navigateur :",
+  lobbyCodeHint:"Code de partie à donner à tes amis :",
+  showQr:"QR code",
+  lobbySettings:"Réglages",
+  startRound:"Commencer",
+  lobbyWaitPlayers:"Il faut au moins {min} joueurs ({n} pour le moment).",
+  lobbyHostReady:"Tout le monde est là ? Lance la manche !",
+  lobbyWaitHost:"En attente que l'hôte lance la manche…",
+  lobbyInRound:"Manche en cours : tu joueras à la prochaine !",
+  you:"(toi)", hostBadge:"hôte", nextRoundBadge:"prochaine manche",
+  revealTitle:"Ta carte secrète",
+  revealHint:"Touche la carte. Ne la montre à personne.",
+  cardFront:"Chelet Skon", cardFrontSmall:"touche la carte",
+  ackReady:"Prêt", ackWaiting:"Prêt. En attente des autres…",
+  acksCount:"{n}/{total} joueurs prêts", forceBtn:"Commencer (hôte)",
+  inkTurn:"Encre du tour", pencil:"Crayon", eraser:"Gomme", undo:"Annuler",
+  endTurn:"Terminé",
+  yourTurnDraw:"À TOI DE DESSINER", nameDraws:"{name} dessine…",
+  touchDrawing:"touche le dessin", waitFirstStroke:"en attente du 1er trait",
+  pausedMenu:"Pause — menu de l'hôte ouvert",
+  drawHintMineWait:"Dessine. Tour {n}/{total}",
+  drawHintMine:"Dessine au doigt. Tour {n}/{total}",
+  drawHintOther:"Regarde le dessin. Tour {n}/{total}",
+  discussion:"Discussion",
+  discussHintTxt:"Qui a dessiné bizarrement ? Discutez, puis votez.",
+  discussDone:"Voter",
+  discussWait:"L'hôte peut passer au vote avant la fin du minuteur.",
+  voteTitle:"Qui est l'intrus ?",
+  voteHintTie:"Égalité. Rediscutez, puis revotez. Si égalité encore, l'intrus s'échappe et gagne. ",
+  voteHint:"",
+  voteHow:"Touche un prénom, puis Valider.",
+  validateVote:"Valider", voteSaved:"Vote enregistré",
+  votesCount:"{n}/{total} votes validés",
+  guessCaught:"Démasqué. Dernière chance…",
+  guessHint:"Devine le mot secret (catégorie : {cat}) pour gagner quand même.",
+  guessHintNoCat:"Devine le mot secret pour gagner quand même.",
+  freeGuessPh:"…ou écris ta réponse", validateGuess:"Valider",
+  guessOtherTitle:"Intrus démasqué",
+  guessOtherHint:"Dernière chance pour l’intrus…",
+  intruderWins:"L'intrus gagne", intrudersWin:"Les intrus gagnent",
+  groupWins:"Le groupe gagne",
+  intruderWas:"L'intrus était", intrudersWere:"Les intrus étaient",
+  secretWord:"Le mot secret :",
+  saveDrawing:"Enregistrer", shareDrawing:"Partager",
+  newRound:"Manche suivante", resetScoresHost:"Scores à zéro",
+  resultWaitHost:"En attente que l'hôte relance une manche…",
+  soloTitle:"Un seul appareil",
+  soloHint:"Prénoms (3 à 8). Touche un rond pour changer sa couleur.",
+  playerNamePh:"Prénom du joueur {n}", removePlayer:"Enlever",
+  addPlayer:"+ Joueur",
+  soloSettings:"Réglages",
+  startSolo:"Commencer",
+  passTo:"Passe le téléphone à", readyBtn:"C'est moi",
+  revealPassTitle:"Passe le téléphone à",
+  revealPassHint:"Les autres regardent ailleurs. {name} va voir sa carte secrète.",
+  showMyCard:"Voir ma carte",
+  cardOf:"Carte de {name}",
+  soloRevealHint:"Touche la carte. Ne la montre à personne.",
+  ackPass:"Cacher",
+  drawPassTitle:"Tour {n}/{total} — passe le téléphone à",
+  drawPassHint:"{name} dessine, {ink}.",
+  inkLimitedTxt:"encre limitée", inkUnlimitedTxt:"encre illimitée",
+  meDraw:"Dessiner",
+  soloDrawBanner:"{name}, À TOI DE DESSINER",
+  soloDrawHintWait:"Dessine. Tour {n}/{total}",
+  soloDrawHint:"Dessine sans dire ni écrire le mot. Tour {n}/{total}",
+  screenProblem:"Petit souci d'écran : recommencez la manche depuis le menu.",
+  soloDiscussTie:"Égalité au vote. Rediscutez, puis revotez en secret. Si égalité encore, l'intrus s'échappe et gagne.",
+  soloDiscussHint:"Qui a dessiné bizarrement ? Discutez, puis votez en secret.",
+  passVote:"Voter",
+  voteNotOpen:"Le vote n'est pas encore ouvert : terminez d'abord le dessin.",
+  votePassTitle:"Vote secret — passe le téléphone à",
+  votePassHint:"Les autres regardent ailleurs. {name} vote en secret. Vote {n} sur {total}.",
+  meVote:"Voter",
+  voteOf:"Vote de {name}", voteProgress:"Vote {n} sur {total}",
+  voteSecond:" — second vote après égalité",
+  soloVoteHint:"Touche un prénom, puis Valider. Pas pour toi.",
+  pickFirst:"Choisis d'abord un prénom, puis valide.",
+  guessPassTitle:"Intrus démasqué. Passe le téléphone à",
+  guessPassHint:"{name} était l'intrus. Il lui reste une dernière chance de deviner le mot secret.",
+  meGuess:"Deviner",
+  resetScores:"Scores à zéro", changePlayers:"Joueurs",
+  intruderCard:"Tu es l'INTRUS", categoryIs:"Catégorie :",
+  secretCategory:"Catégorie secrète", hardNote:"(difficulté difficile)",
+  firstLetterIs:"Première lettre du mot :",
+  twoIntrudersNote:"Vous êtes deux intrus, mais tu ne sais pas qui est l'autre.",
+  intruderAdvice:"Dessine comme si tu savais.",
+  secretWordIs:"Le mot secret est :", drawAdvice:"Dessine-le, sans le dire.",
+  menuHintSolo:"Partie en pause.",
+  menuHintHost:"Dessin en pause.",
+  menuHintGuest:"La partie continue.",
+  menuHintNone:"Choisis d'abord un mode de jeu.",
+  optGuestHint:"Réglages de l’hôte.",
+  optHostHint:"Appliqué à la prochaine manche.",
+  optSoloHint:"Appliqué à la prochaine manche.",
+  catsChosen:"Catégories : {list}",
+  catAtLeastOne:"Choisis au moins une catégorie : le jeu a besoin de mots.",
+  wordDeleted:"Mot supprimé : {word}",
+  wordTooShort:"Écris un mot d'au moins 2 lettres.",
+  wordExists:"Ce mot existe déjà dans le jeu.",
+  wordAdded:"Mot ajouté : {word} ({cat})",
+  turnToast:"Tour de {sec} secondes.",
+  inkUnlimitedToast:"Encre illimitée.", inkLimitedToast:"Encre limitée.",
+  diffToast:"Difficulté : {diff}.",
+  twoToastOn:"Deux intrus activés (6 joueurs minimum).",
+  twoToastOff:"Un seul intrus.",
+  discussToast:"Discussion : {sec} secondes.",
+  discussOffToast:"Discussion sans minuteur.",
+  darkToastOn:"Mode sombre activé.", darkToastOff:"Mode clair activé.",
+  keywordTooShort:"Mot-clé trop court : 3 lettres minimum.",
+  keywordSaved:"Nouveau mot-clé enregistré pour ce téléphone.",
+  restartConfirm:"Recommencer la manche ? Le dessin et les votes en cours seront perdus, les scores restent.",
+  newConfirm:"Nouvelle partie ? La manche en cours sera perdue.",
+  quitConfirm:"Quitter Chelet Skon ? La manche en cours sera perdue.",
+  historyResetConfirm:"Remettre le classement des soirées à zéro ? Tous les points cumulés seront effacés.",
+  historyResetToast:"Classement remis à zéro.",
+  restartToast:"Nouvelle manche, mêmes joueurs, scores gardés.",
+  restartAllToast:"Manche recommencée pour tout le monde.",
+  newToast:"Nouvelle partie : salle d'attente, scores à zéro.",
+  summaryCats:"{n} catégorie(s) cochée(s)", summaryAllCats:"toutes les catégories",
+  summaryCustom:"{n} mot(s) personnalisé(s)", summaryDiff:"difficulté {diff}",
+  summaryTwo:"deux intrus", summaryDiscuss:"discussion {sec} s",
+  summaryNoDiscuss:"discussion sans minuteur", summaryTurn:"tour {sec} s",
+  netLost:"Connexion au téléphone de l'hôte perdue… vérifie le Wi-Fi.",
+  drawingSavedDl:"Dessin téléchargé en image PNG.",
+  shareText:"Notre dessin Chelet Skon, le Dessinateur intrus.",
+  demoBtn:"Apprendre",
+  helpBtn:"Aide", homeBtn:"Accueil",
+  helpTitle:"Aide",
+  helpHtml:"<h3>Le but</h3><p>3 à 8 joueurs. Tous reçoivent le même mot secret, sauf l’intrus : il voit seulement la catégorie. Chacun dessine à tour de rôle, sans dire ni écrire le mot. Puis discussion et vote secret.</p><h3>Les points</h3><p>Vote contre un innocent : l’intrus gagne (+2). Intrus démasqué : il peut encore deviner le mot. Sinon, le groupe gagne (+1 chacun).</p><details><summary>Rejoindre par QR ou code</summary><p>Connecte-toi au point d’accès Wi-Fi de l’hôte, scanne son QR code, ou ouvre l’adresse affichée et tape le code de partie à 4 lettres.</p></details><details><summary>Je ne peux pas dessiner</summary><p>Attends ton tour, touche le grand carré blanc et glisse le doigt. Le minuteur démarre au premier trait. Vérifie l’encre en haut.</p></details><details><summary>Vote bloqué</summary><p>En un seul appareil, touche Absent pour passer un joueur parti. En plusieurs téléphones, l’hôte touche Continuer sans les absents.</p></details><details><summary>Un joueur est parti</summary><p>La manche continue sans lui : passe son tour, son vote, ou laisse l’hôte continuer.</p></details>",
+  emailBtn:"Écrire à skon",
+  emailHint:"919kander@gmail.com — rien n’est envoyé automatiquement.",
+  emailSubject:"Chelet Skon — aide",
+  emailBody:"Bonjour skon,\n\nJ’ai besoin d’aide pour Chelet Skon.\nMode : \nTéléphone : \nProblème : \n\nMerci !",
+  demoProgress:"Démo — étape {n} sur {total}",
+  demoNext:"Suivant",
+  demoQuit:"Quitter la démo",
+  demoPlayReal:"Jouer",
+  demoAgain:"Refaire la démo",
+  demoHome:"Accueil",
+  demoDrawFirst:"Dessine d’abord un trait dans le carré.",
+  demoPickFirst:"Choisis d’abord une réponse.",
+  demoRightVote:"Oui, Yassine était l’intrus. Il lui reste une dernière chance.",
+  demoWrongVote:"Non, ce n’était pas lui. Dans une vraie manche, l’intrus gagnerait. Ici, on continue pour apprendre : c’était Yassine.",
+  demoRightGuess:"Il a trouvé : l’intrus gagne quand même.",
+  demoWrongGuess:"Raté : le groupe gagne.",
+  demoS0Title:"Bienvenue",
+  demoS0Note:"Manche fictive avec Skon, Amina, Yassine et Lina. Aucun point ne sera compté. Tu peux quitter à tout moment.",
+  demoS1Title:"La carte secrète",
+  demoS1Note:"Skon touche sa carte : mot secret « Couscous ». Il ne la montre à personne.",
+  demoS2Title:"La carte de l’intrus",
+  demoS2Note:"Yassine est l’intrus : il voit seulement la catégorie, pas le mot. Il devra faire semblant.",
+  demoS3Title:"À toi de dessiner",
+  demoS3Note:"Chacun ajoute des traits au même dessin, dans sa couleur, sans écrire le mot. Essaie : dessine un trait.",
+  demoS4Title:"Discussion",
+  demoS4Note:"On regarde le dessin et on discute : qui a dessiné bizarrement ? Yassine a dessiné une fourchette, sans savoir pourquoi.",
+  demoS5Title:"Vote secret",
+  demoS5Note:"Qui est l’intrus, à ton avis ? Touche un prénom.",
+  demoS6Title:"Dernière chance",
+  demoS6Note:"Yassine est démasqué. S’il devine le mot, il gagne quand même. Choisis sa réponse.",
+  demoS7Title:"Résultat",
+  demoS7Note:"Voilà une manche complète : carte, dessin, discussion, vote, devinette. À toi de jouer avec tes amis !",
+  skipTurn:"Passer",
+  absentBtn:"Absent",
+  skipAbsentBtn:"Sans les absents",
+  guessAbandon:"Abandonner",
+  sessionExpired:"Session expirée : rejoins la partie.",
+  noVoteReason:"Aucun vote : le groupe n’a pas tranché, l’intrus s’échappe !",
+  langChanged:"Langue : français."
+},
+ar: {
+  appSub:"الرسّام الدخيل، مع الأصحاب",
+  slogan:"« ارسم بوضوح تكشف الكلمة، وارسم قليلاً تكشف نفسك. »",
+  lockTitle:"كلمة سر السهرة",
+  lockHint:"اكتب كلمة السر بحروف لاتينية.",
+  kwPh:"كلمة السر", unlock:"افتح",
+  kwWrong:"كلمة السر غالطة. اللعبة تبقى مسكّرة.",
+  modeTitle:"كيفاش نلعبو؟",
+  modeMulti:"برشا تلفونات",
+  modeMultiSmall:"العبوا مع بعضكم!",
+  modeSolo:"جهاز واحد",
+  modeSoloSmall:"العبوا بالدور!",
+  aboutBtn:"حول اللعبة", rulesBtn:"القوانين", settingsBtn:"الإعدادات",
+  aboutTitle:"حول Chelet Skon",
+  aboutHtml:"<p><b>Chelet Skon — الرسّام الدخيل</b>، لعبة السهرة متاع سكون: ارسموا نفس الكلمة في السر بالدور، إلا الدخيل يعمل روحو يعرف.</p><p>من 3 إلى 8 لاعبين، 48 كلمة تونسية، بالفرنسية والعربية، من غير إنترنت، من غير حساب، من غير خلاص.</p><p>النسخة 3.0 — التصميم الرسمي Tunisian Cartoon 3D.</p>",
+  hostAddrHint:"العنوان اللي تعطيه للأصحاب المتصلين بنقطة الواي فاي متاع المضيف:",
+  rules:"<li>من 3 إلى 8 لاعبين.</li><li>الكل ياخذو نفس الكلمة في السر… إلا <b>الدخيل</b>، يشوف كان الصنف.</li><li>بالدور، كل واحد يزيد خطوط في نفس الرسمة بلونو. الحبر محدود، والمؤقّت يبدا من أول خط، وزوز دورات. الممحاة والإلغاء موجودين إذا غلطت.</li><li>ممنوع تقول الكلمة بصوت عالٍ ولا تكتبها.</li><li>بعدها نقاش وتصويت في السر: شكون الدخيل؟</li>",
+  menuTitle:"قائمة Chelet Skon", resume:"كمّل",
+  restart:"عاود", restartHost:"عاود (المضيف)",
+  newGame:"لعبة جديدة", options:"الخيارات",
+  history:"الترتيب", inviteQr:"ادعُ (QR)", quit:"اخرج",
+  optTurn:"مدة دور الرسم", optInk:"حبر الدور",
+  inkLimited:"محدود", inkUnlimited:"من غير حد",
+  optCats:"أصناف الكلمات",
+  optCatsHint:"لازم صنف واحد معلّم على الأقل.",
+  wordsCount:"{n} كلمة",
+  optDiff:"الصعوبة على الدخيل",
+  optDiffHint:"سهلة: الصنف + حرف. عادية: الصنف. صعيبة: حتى شيء.",
+  facile:"سهلة", normal:"عادية", difficile:"صعيبة",
+  optTwo:"زوز دخيلين",
+  optTwoHint:"من 6 لاعبين. ما يعرفوش بعضهم.",
+  no:"لا", yes:"إي", twoYes:"إي",
+  optDiscuss:"مؤقّت النقاش",
+  optDiscussHint:"كي يوفى، نصوّتو.",
+  discussOff:"من غير",
+  optDark:"الوضع الليلي (السهرة)", light:"فاتح", dark:"ليلي",
+  optCustom:"كلماتي الخاصة",
+  optCustomHint:"تتخلّط مع 48 كلمة.",
+  customWordPh:"كلمة جديدة (مثال: زلابية سكون)", addWord:"زيد",
+  noCustom:"ما فماش كلمات خاصة توّا.",
+  optVib:"الاهتزاز (الدور، التصويت، النتيجة)",
+  optKeyword:"بدّل كلمة سر التلفون هذا", newKeywordPh:"كلمة سر جديدة",
+  saveKeyword:"احفظ",
+  keywordHint:"للتلفون هذا فقط، بحروف لاتينية.",
+  backMenu:"ارجع",
+  historyTitle:"ترتيب السهرات",
+  historyHint:"نقاط محفوظة في التلفون هذا، سهرة بعد سهرة.",
+  historyReset:"رجّع لصفر",
+  historyEmpty:"ما كملت حتى جولة توّا. العب في وضع جهاز واحد: النقاط تتزاد هنا، سهرة بعد سهرة.",
+  roundsCount:"{n} جولة", points:"{n} نقطة",
+  qrTitle:"ادعُ الأصحاب",
+  qrHint:"أصحابك يصوّرو الرمز: الصفحة تتفتح والكود معمّر.",
+  qrSoloHint:"يخدم كان في وضع برشا تلفونات.",
+  qrFail:"رمز QR ما ينجمش للعنوان هذا: أعطِ العنوان والكود اللي تحت لأصحابك.",
+  partyCodeIs:"كود اللعبة: {code}",
+  confirmYes:"إي", confirmNo:"لا",
+  createTitle:"اخلق اللعبة",
+  createHint:"اضبط، وبعد ادعُ بـ QR ولا بالكود.",
+  hostNamePh:"اسمك (المضيف)", yourColor:"لون الرسم متاعك:",
+  createSettings:"الإعدادات",
+  createBtn:"اخلق", changeMode:"ارجع",
+  joinTitle:"ادخل للعبة", namePh:"اسمك",
+  partyCodePh:"كود اللعبة (4 حروف)",
+  partyCodeHint:"الكود ظاهر عند المضيف.",
+  joinBtn:"ادخل",
+  lobbyTitle:"قاعة الانتظار",
+  lobbyAddrHint:"أصحابك يفتحو العنوان هذا في المتصفح متاعهم:",
+  lobbyCodeHint:"كود اللعبة اللي تعطيه لأصحابك:",
+  showQr:"رمز QR",
+  lobbySettings:"الإعدادات",
+  startRound:"ابدأ",
+  lobbyWaitPlayers:"لازم على الأقل {min} لاعبين ({n} توّا).",
+  lobbyHostReady:"الكل حاضرين؟ ابدأ الجولة!",
+  lobbyWaitHost:"نستنّاو المضيف يبدا الجولة…",
+  lobbyInRound:"الجولة ماشية: تلعب في الجولة الجاية!",
+  you:"(إنت)", hostBadge:"المضيف", nextRoundBadge:"الجولة الجاية",
+  revealTitle:"بطاقتك السرية",
+  revealHint:"امسّ البطاقة. ما تورّيها لحتى حد.",
+  cardFront:"Chelet Skon", cardFrontSmall:"امسّ البطاقة",
+  ackReady:"حاضر", ackWaiting:"حاضر. نستنّى في الآخرين…",
+  acksCount:"{n}/{total} لاعبين حاضرين", forceBtn:"ابدأ (المضيف)",
+  inkTurn:"حبر الدور", pencil:"قلم", eraser:"ممحاة", undo:"ألغِ",
+  endTurn:"كمّلت",
+  yourTurnDraw:"دورك باش ترسم", nameDraws:"{name} يرسم…",
+  touchDrawing:"امسّ الرسمة", waitFirstStroke:"نستنّاو أول خط",
+  pausedMenu:"وقفة — قائمة المضيف مفتوحة",
+  drawHintMineWait:"ارسم. الدور {n}/{total}",
+  drawHintMine:"ارسم بصبعك. الدور {n}/{total}",
+  drawHintOther:"تفرّج في الرسمة. الدور {n}/{total}",
+  discussion:"النقاش",
+  discussHintTxt:"شكون رسم بطريقة غريبة؟ تناقشو، وبعد صوّتو.",
+  discussDone:"صوّت",
+  discussWait:"المضيف ينجم يمشي للتصويت قبل ما يوفى المؤقّت.",
+  voteTitle:"شكون الدخيل؟",
+  voteHintTie:"تعادل. عاودو النقاش، وبعد عاودو التصويت. إذا تعادل مرة أخرى، الدخيل يهرب ويربح. ",
+  voteHint:"",
+  voteHow:"امسّ اسم، وبعد أكّد.",
+  validateVote:"أكّد", voteSaved:"تسجّل التصويت",
+  votesCount:"{n}/{total} تصويت تأكّد",
+  guessCaught:"تكشفت! آخر فرصة…",
+  guessHint:"خمّن الكلمة السرية (الصنف: {cat}) باش تربح رغم ذلك.",
+  guessHintNoCat:"خمّن الكلمة السرية باش تربح رغم ذلك.",
+  freeGuessPh:"…ولا اكتب جوابك", validateGuess:"أكّد",
+  guessOtherTitle:"الدخيل تكشف",
+  guessOtherHint:"آخر فرصة للدخيل…",
+  intruderWins:"الدخيل يربح", intrudersWin:"الدخيلين يربحو",
+  groupWins:"المجموعة تربح",
+  intruderWas:"الدخيل كان", intrudersWere:"الدخيلين كانو",
+  secretWord:"الكلمة السرية:",
+  saveDrawing:"احفظ", shareDrawing:"شارك",
+  newRound:"الجولة الجاية", resetScoresHost:"النقاط لصفر",
+  resultWaitHost:"نستنّاو المضيف يعاود جولة…",
+  soloTitle:"جهاز واحد",
+  soloHint:"الأسامي (من 3 إلى 8). امسّ دائرة باش تبدّل لونها.",
+  playerNamePh:"اسم اللاعب {n}", removePlayer:"نحّي",
+  addPlayer:"+ لاعب",
+  soloSettings:"الإعدادات",
+  startSolo:"ابدأ",
+  passTo:"مرّر التلفون إلى", readyBtn:"أنا هو",
+  revealPassTitle:"مرّر التلفون إلى",
+  revealPassHint:"الآخرين يغزرو في بلاصة أخرى. {name} باش يشوف بطاقتو السرية.",
+  showMyCard:"ورّيني بطاقتي",
+  cardOf:"بطاقة {name}",
+  soloRevealHint:"امسّ البطاقة. ما تورّيها لحتى حد.",
+  ackPass:"خبّي",
+  drawPassTitle:"الدور {n}/{total} — مرّر التلفون إلى",
+  drawPassHint:"{name} يرسم، {ink}.",
+  inkLimitedTxt:"الحبر محدود", inkUnlimitedTxt:"الحبر من غير حد",
+  meDraw:"ارسم",
+  soloDrawBanner:"{name}، دورك باش ترسم",
+  soloDrawHintWait:"ارسم. الدور {n}/{total}",
+  soloDrawHint:"ارسم من غير ما تقول الكلمة ولا تكتبها. الدور {n}/{total}",
+  screenProblem:"مشكل صغير في الشاشة: عاودو الجولة من القائمة.",
+  soloDiscussTie:"تعادل في التصويت. عاودو النقاش، وبعد عاودو التصويت في السر. إذا تعادل مرة أخرى، الدخيل يهرب ويربح.",
+  soloDiscussHint:"شكون رسم بطريقة غريبة؟ تناقشو، وبعد صوّتو في السر.",
+  passVote:"صوّت",
+  voteNotOpen:"التصويت ما تفتحش توّا: كمّلو الرسم الأول.",
+  votePassTitle:"تصويت سري — مرّر التلفون إلى",
+  votePassHint:"الآخرين يغزرو في بلاصة أخرى. {name} يصوّت في السر. التصويت {n} من {total}.",
+  meVote:"صوّت",
+  voteOf:"تصويت {name}", voteProgress:"التصويت {n} من {total}",
+  voteSecond:" — تصويت ثاني بعد التعادل",
+  soloVoteHint:"امسّ اسم، وبعد أكّد. مو على روحك.",
+  pickFirst:"اختار اسم الأول، وبعد أكّد.",
+  guessPassTitle:"الدخيل تكشف. مرّر التلفون إلى",
+  guessPassHint:"{name} كان الدخيل. بقاتلو آخر فرصة باش يخمّن الكلمة السرية.",
+  meGuess:"خمّن",
+  resetScores:"النقاط لصفر", changePlayers:"اللاعبين",
+  intruderCard:"إنت الدخيل", categoryIs:"الصنف:",
+  secretCategory:"صنف سري", hardNote:"(صعوبة صعيبة)",
+  firstLetterIs:"أول حرف من الكلمة:",
+  twoIntrudersNote:"إنتوما زوز دخيلين، أما ما تعرفش شكون الآخر.",
+  intruderAdvice:"ارسم كاينك تعرف.",
+  secretWordIs:"الكلمة السرية هي:", drawAdvice:"ارسمها، من غير ما تقولها.",
+  menuHintSolo:"اللعبة واقفة.",
+  menuHintHost:"الرسم واقف.",
+  menuHintGuest:"اللعبة تكمّل.",
+  menuHintNone:"اختار وضع اللعب الأول.",
+  optGuestHint:"إعدادات المضيف.",
+  optHostHint:"يتطبّق من الجولة الجاية.",
+  optSoloHint:"يتطبّق من الجولة الجاية.",
+  catsChosen:"الأصناف: {list}",
+  catAtLeastOne:"اختار صنف واحد على الأقل: اللعبة لازمها كلمات.",
+  wordDeleted:"الكلمة تنحّات: {word}",
+  wordTooShort:"اكتب كلمة فيها حرفين على الأقل.",
+  wordExists:"الكلمة هذي موجودة ديجا في اللعبة.",
+  wordAdded:"الكلمة تزادت: {word} ({cat})",
+  turnToast:"دور {sec} ثانية.",
+  inkUnlimitedToast:"الحبر من غير حد.", inkLimitedToast:"الحبر محدود.",
+  diffToast:"الصعوبة: {diff}.",
+  twoToastOn:"الزوز دخيلين تفعّلو (6 لاعبين على الأقل).",
+  twoToastOff:"دخيل واحد فقط.",
+  discussToast:"النقاش: {sec} ثانية.",
+  discussOffToast:"النقاش من غير مؤقّت.",
+  darkToastOn:"الوضع الليلي تفعّل.", darkToastOff:"الوضع الفاتح تفعّل.",
+  keywordTooShort:"كلمة السر قصيرة: 3 حروف على الأقل.",
+  keywordSaved:"كلمة السر الجديدة تحفظت للتلفون هذا.",
+  restartConfirm:"تعاود الجولة من الأول؟ الرسمة والتصويت اللي ماشيين يضيعو، والنقاط تبقى.",
+  newConfirm:"لعبة جديدة؟ الجولة اللي ماشية تضيع.",
+  quitConfirm:"تخرج من Chelet Skon؟ الجولة اللي ماشية تضيع.",
+  historyResetConfirm:"ترجّع ترتيب السهرات لصفر؟ النقاط المتجمعة الكل تتمسح.",
+  historyResetToast:"الترتيب رجع لصفر.",
+  restartToast:"جولة جديدة، نفس اللاعبين، النقاط محفوظة.",
+  restartAllToast:"الجولة تعاودت للكل.",
+  newToast:"لعبة جديدة: قاعة الانتظار، النقاط لصفر.",
+  summaryCats:"{n} صنف معلّم", summaryAllCats:"الأصناف الكل",
+  summaryCustom:"{n} كلمة خاصة", summaryDiff:"الصعوبة {diff}",
+  summaryTwo:"زوز دخيلين", summaryDiscuss:"النقاش {sec} ثانية",
+  summaryNoDiscuss:"النقاش من غير مؤقّت", summaryTurn:"الدور {sec} ثانية",
+  netLost:"الاتصال بتلفون المضيف ضاع… تأكّد من الواي فاي.",
+  drawingSavedDl:"الرسمة تنزّلت صورة PNG.",
+  shareText:"رسمنا في Chelet Skon، الرسّام الدخيل.",
+  demoBtn:"تعلّم",
+  helpBtn:"مساعدة", homeBtn:"الرئيسية",
+  helpTitle:"مساعدة",
+  helpHtml:"<h3>الهدف</h3><p>من 3 إلى 8 لاعبين. الكل ياخذو نفس الكلمة السرية، إلا الدخيل: يشوف كان الصنف. كل واحد يرسم بالدور، من غير ما يقول الكلمة ولا يكتبها. بعدها نقاش وتصويت في السر.</p><h3>النقاط</h3><p>تصويت ضد بريء: الدخيل يربح (+2). الدخيل تكشف: ينجم يخمّن الكلمة. وإلا المجموعة تربح (+1 لكل واحد).</p><details><summary>الدخول بـ QR ولا بالكود</summary><p>اتصل بنقطة الواي فاي متاع المضيف، صوّر رمز QR متاعو، ولا افتح العنوان الظاهر واكتب كود اللعبة متاع 4 حروف.</p></details><details><summary>ما ننجمش نرسم</summary><p>استنّى دورك، امسّ المربّع الأبيض الكبير وحرّك صبعك. المؤقّت يبدا من أول خط. تأكّد من الحبر الفوق.</p></details><details><summary>التصويت واقف</summary><p>في جهاز واحد، امسّ غائب باش تتعدّى لاعب مشى. في برشا تلفونات، المضيف يمسّ كمّل من غير الغائبين.</p></details><details><summary>لاعب مشى</summary><p>الجولة تكمّل من غيرو: تعدّى دورو ولا تصويتو، ولا خلّي المضيف يكمّل.</p></details>",
+  emailBtn:"اكتب لسكون",
+  emailHint:"919kander@gmail.com — حتى شيء ما يتبعث وحدو.",
+  emailSubject:"Chelet Skon — aide",
+  emailBody:"سلام سكون،\n\nنحتاج مساعدة في Chelet Skon.\nالوضع: \nالتلفون: \nالمشكل: \n\nشكراً!",
+  demoProgress:"تجربة — خطوة {n} من {total}",
+  demoNext:"التالي",
+  demoQuit:"اخرج من التجربة",
+  demoPlayReal:"العب",
+  demoAgain:"عاود التجربة",
+  demoHome:"الرئيسية",
+  demoDrawFirst:"ارسم خط الأول في المربّع.",
+  demoPickFirst:"اختار جواب الأول.",
+  demoRightVote:"إي، ياسين كان الدخيل. بقاتلو آخر فرصة.",
+  demoWrongVote:"لا، مو هو. في جولة حقيقية الدخيل كان يربح. هنا نكمّلو باش نتعلّمو: كان ياسين.",
+  demoRightGuess:"لقاها: الدخيل يربح رغم ذلك.",
+  demoWrongGuess:"غلط: المجموعة تربح.",
+  demoS0Title:"مرحبا",
+  demoS0Note:"جولة خيالية مع سكون وأمينة وياسين ولينا. حتى نقطة ما تتحسبش. تنجم تخرج وقت ما تحب.",
+  demoS1Title:"البطاقة السرية",
+  demoS1Note:"سكون يمسّ بطاقتو: الكلمة السرية «كسكسي». ما يورّيها لحتى حد.",
+  demoS2Title:"بطاقة الدخيل",
+  demoS2Note:"ياسين هو الدخيل: يشوف كان الصنف، مو الكلمة. لازم يعمل روحو فاهم.",
+  demoS3Title:"دورك باش ترسم",
+  demoS3Note:"كل واحد يزيد خطوط في نفس الرسمة بلونو، من غير ما يكتب الكلمة. جرّب: ارسم خط.",
+  demoS4Title:"النقاش",
+  demoS4Note:"نتفرّجو في الرسمة ونتناقشو: شكون رسم بطريقة غريبة؟ ياسين رسم فرشيطة، من غير ما يعرف علاش.",
+  demoS5Title:"تصويت سري",
+  demoS5Note:"شكون الدخيل في رأيك؟ امسّ اسم.",
+  demoS6Title:"آخر فرصة",
+  demoS6Note:"ياسين تكشف. إذا خمّن الكلمة، يربح رغم ذلك. اختار جوابو.",
+  demoS7Title:"النتيجة",
+  demoS7Note:"هذي جولة كاملة: بطاقة، رسم، نقاش، تصويت، تخمين. دورك تلعب مع أصحابك!",
+  skipTurn:"تعدّى",
+  absentBtn:"غائب",
+  skipAbsentBtn:"من غير الغائبين",
+  guessAbandon:"استسلم",
+  sessionExpired:"الجلسة وفّات: ادخل للعبة من جديد.",
+  noVoteReason:"حتى تصويت: المجموعة ما قرّرتش، الدخيل هرب!",
+  langChanged:"اللغة: العربية."
+}};
+function t(key, vars) {
+  let txt = (STR[LANG] && STR[LANG][key]) || STR.fr[key] || key;
+  if (vars) Object.keys(vars).forEach(k => {
+    txt = txt.split("{" + k + "}").join(vars[k]);
+  });
+  return txt;
+}
+// Raisons de résultat et erreurs serveur/moteur, traduites à l'affichage.
+const REASON_AR = {
+  "Aucun vote : le groupe n'a pas tranché, l'intrus s'échappe !":
+    "حتى تصويت: المجموعة ما قرّرتش، الدخيل هرب!",
+  "Égalité au second vote : le groupe n'a pas démasqué l'intrus, il s'échappe !":
+    "تعادل في التصويت الثاني: المجموعة ما كشفتش الدخيل، هرب!",
+  "Égalité au second vote : le groupe n'a démasqué aucun intrus, ils s'échappent !":
+    "تعادل في التصويت الثاني: المجموعة ما كشفت حتى دخيل، هربو!",
+  "Le groupe a voté contre un innocent : l'intrus gagne immédiatement !":
+    "المجموعة صوّتت ضد بريء: الدخيل يربح على طول!",
+  "Le groupe a voté contre un innocent : les deux intrus gagnent immédiatement !":
+    "المجموعة صوّتت ضد بريء: الزوز دخيلين يربحو على طول!",
+  "Démasqué, l'intrus a deviné le mot secret : il gagne !":
+    "تكشف، أما الدخيل خمّن الكلمة السرية: يربح!",
+  "Démasqué, un intrus a deviné le mot secret : les deux intrus gagnent !":
+    "تكشف، أما دخيل خمّن الكلمة السرية: الزوز دخيلين يربحو!",
+  "L'intrus démasqué n'a pas trouvé le mot : le groupe gagne !":
+    "الدخيل اللي تكشف ما لقاش الكلمة: المجموعة تربح!",
+  "L'intrus démasqué n'a pas trouvé le mot : le groupe gagne, l'autre intrus aussi est révélé !":
+    "الدخيل اللي تكشف ما لقاش الكلمة: المجموعة تربح، والدخيل الآخر يتكشف زادة!"
+};
+const ERROR_AR = {
+  "Session expirée : rejoins la partie.": "الجلسة وفّات: ادخل للعبة من جديد.",
+  "Seul l'hôte continue sans les absents": "المضيف فقط يكمّل من غير الغائبين",
+  "Prénom manquant": "الاسم ناقص",
+  "Partie complète (8 joueurs max)": "اللعبة كاملة (8 لاعبين على الأكثر)",
+  "Code de partie faux : demande le code à 4 lettres affiché chez l'hôte.":
+    "كود اللعبة غالط: اسأل على الكود متاع 4 حروف الظاهر عند المضيف.",
+  "Cette couleur est déjà prise par un autre joueur : choisis-en une autre.":
+    "اللون هذا مأخوذ من لاعب آخر: اختار لون آخر.",
+  "Joueur inconnu, rejoins la partie": "لاعب ما نعرفوهش، ادخل للعبة من جديد",
+  "Seul l'hôte lance la partie": "المضيف فقط يبدا اللعبة",
+  "Il faut au moins 3 joueurs": "لازم على الأقل 3 لاعبين",
+  "Deux intrus : il faut au moins 6 joueurs. Attends d'autres amis ou désactive l'option dans le menu.":
+    "زوز دخيلين: لازم على الأقل 6 لاعبين. استنّى أصحاب آخرين ولا نحّي الخيار من القائمة.",
+  "Deux intrus : il faut au moins 6 joueurs.": "زوز دخيلين: لازم على الأقل 6 لاعبين.",
+  "Manche déjà en cours": "الجولة ماشية ديجا",
+  "Ce n'est pas ton tour": "مو دورك",
+  "Partie en pause (menu de l'hôte)": "اللعبة واقفة (قائمة المضيف)",
+  "Le vote n'est pas encore ouvert : terminez d'abord le dessin. Si l'écran reste bloqué, l'hôte peut recommencer la manche depuis le menu ☰.":
+    "التصويت ما تفتحش توّا: كمّلو الرسم الأول. إذا الشاشة بقات واقفة، المضيف ينجم يعاود الجولة من القائمة.",
+  "Choisis le prénom d'un autre joueur, puis valide ton vote.":
+    "اختار اسم لاعب آخر، وبعد أكّد تصويتك.",
+  "Pas à toi de deviner": "مو دورك باش تخمّن",
+  "Seul l'hôte recommence la manche": "المضيف فقط يعاود الجولة",
+  "Seul l'hôte règle les options": "المضيف فقط يضبط الخيارات",
+  "Choisis au moins une catégorie": "اختار صنف واحد على الأقل",
+  "Seul l'hôte met en pause": "المضيف فقط يوقّف اللعبة",
+  "Seul l'hôte réinitialise": "المضيف فقط يرجّع النقاط",
+  "Seul l'hôte passe au vote": "المضيف فقط يمشي للتصويت",
+  "Il faut au moins 3 joueurs.": "لازم على الأقل 3 لاعبين.",
+  "8 joueurs maximum": "8 لاعبين على الأكثر",
+  "Choisis au moins une catégorie avec des mots (menu ☰ → Options → Catégories).":
+    "اختار صنف واحد على الأقل فيه كلمات (القائمة، الخيارات، الأصناف).",
+  "Deux intrus : il faut au moins 6 joueurs. Ajoute des joueurs ou désactive l'option dans le menu.":
+    "زوز دخيلين: لازم على الأقل 6 لاعبين. زيد لاعبين ولا نحّي الخيار من القائمة.",
+  "Le vote n'est pas encore ouvert : terminez d'abord le dessin. Si l'écran reste bloqué, recommencez la manche depuis le menu ☰.":
+    "التصويت ما تفتحش توّا: كمّلو الرسم الأول. إذا الشاشة بقات واقفة، عاودو الجولة من القائمة.",
+  "La devinette n'est pas encore ouverte. Si l'écran reste bloqué, recommencez la manche depuis le menu ☰.":
+    "التخمين ما تفتحش توّا. إذا الشاشة بقات واقفة، عاودو الجولة من القائمة."
+};
+function trReason(txt) {
+  return LANG === "ar" && REASON_AR[txt] ? REASON_AR[txt] : (txt || "");
+}
+function trError(msg) {
+  if (LANG !== "ar" || !msg) return msg || "";
+  if (ERROR_AR[msg]) return ERROR_AR[msg];
+  if (msg.indexOf("Deux joueurs ont le même prénom") === 0) {
+    return "زوز لاعبين عندهم نفس الاسم: " + msg.split(":").slice(1).join(":").trim();
+  }
+  return msg;
+}
+
+const $ = id => document.getElementById(id);
+const SCREENS = ["lang","lock","mode","demo","createParty","join","lobby","reveal","draw",
+  "discussion","vote","guess","result",
+  "soloSetup","soloPass","soloReveal","soloDraw","soloDiscuss","soloVote","soloGuess","soloResult"];
+let lastScreen = null;
+function show(id){
+  SCREENS.forEach(x => $(x).classList.toggle("hidden", x !== id));
+  // Hero compact pendant le jeu : l'action principale reste visible
+  // sans défiler sur un petit téléphone.
+  document.body.classList.toggle("compact",
+    ["lang","lock","mode"].indexOf(id) < 0);
+  document.body.classList.toggle("home",
+    ["lang","lock","mode"].indexOf(id) >= 0);
+  // Retour en haut seulement quand l'écran change : sinon le bouton de vote
+  // restait hors écran après le dessin, mais le polling multi ne doit pas
+  // empêcher de faire défiler la page.
+  if(id !== lastScreen){ lastScreen = id; window.scrollTo(0, 0); }
+}
+// Textes statiques traduits à chaque changement de langue.
+const STATIC_I18N = [
+  ["appSub","appSub"],["appSlogan","slogan"],["lockHint","lockHint"],
+  ["unlock","unlock"],["hostAddrHint","hostAddrHint"],
+  ["menuResume","resume"],["menuRestart","restart"],["menuNew","newGame"],
+  ["menuOptionsBtn","options"],["menuHistoryBtn","history"],
+  ["menuQrBtn","inviteQr"],["menuHelpBtn","helpBtn"],
+  ["menuDemoQuit","demoQuit"],["menuQuit","quit"],
+  ["helpTitle","helpTitle"],["helpEmailBtn","emailBtn"],
+  ["helpEmailHint","emailHint"],["menuHelpBack","backMenu"],
+  ["helpDemoBtn","demoBtn"],["homeHistoryLabel","history"],
+  ["homeAboutLabel","aboutBtn"],["homeRulesLabel","rulesBtn"],
+  ["aboutTitle","aboutTitle"],["aboutHelpBtn","helpBtn"],
+  ["aboutEmailBtn","emailBtn"],["aboutEmailHint","emailHint"],
+  ["menuAboutBack","backMenu"],
+  ["demoNext","demoNext"],["demoQuit","demoQuit"],["demoHelp","helpBtn"],
+  ["voteSkipAbsent","skipAbsentBtn"],["soloVoteSkip","absentBtn"],
+  ["optTurnLabel","optTurn"],["optInkLabel","optInk"],
+  ["inkLimitedBtn","inkLimited"],["inkUnlimitedBtn","inkUnlimited"],
+  ["optCatsLabel","optCats"],["optCatsHint","optCatsHint"],
+  ["optDiffLabel","optDiff"],["optDiffHint","optDiffHint"],
+  ["diffFacileBtn","facile"],["diffNormalBtn","normal"],
+  ["diffDifficileBtn","difficile"],
+  ["optTwoLabel","optTwo"],["optTwoHint","optTwoHint"],
+  ["twoOffBtn","no"],["twoOnBtn","twoYes"],
+  ["optDiscussLabel","optDiscuss"],["optDiscussHint","optDiscussHint"],
+  ["discussOffBtn","discussOff"],
+  ["optDarkLabel","optDark"],["darkOffBtn","light"],["darkOnBtn","dark"],
+  ["optCustomLabel","optCustom"],["optCustomHint","optCustomHint"],
+  ["customAdd","addWord"],["optVibLabel","optVib"],
+  ["vibOnBtn","yes"],["vibOffBtn","no"],
+  ["optKeywordLabel","optKeyword"],["optKeywordSave","saveKeyword"],
+  ["keywordHint","keywordHint"],["menuOptionsBack","backMenu"],
+  ["historyHint","historyHint"],["historyReset","historyReset"],
+  ["menuHistoryBack","backMenu"],["qrHint","qrHint"],["qrSoloHint","qrSoloHint"],
+  ["menuQrBack","backMenu"],["menuConfirmYes","confirmYes"],
+  ["menuConfirmNo","confirmNo"],
+  ["createHint","createHint"],["hostColorHint","yourColor"],
+  ["createSettingsBtn","createSettings"],["createBtn","createBtn"],
+  ["createBack","changeMode"],
+  ["joinColorHint","yourColor"],["partyCodeHint","partyCodeHint"],
+  ["joinBtn","joinBtn"],["joinBack","changeMode"],
+  ["lobbyAddrHint","lobbyAddrHint"],["lobbyCodeHint","lobbyCodeHint"],
+  ["lobbyQrBtn","showQr"],["lobbySettingsBtn","lobbySettings"],
+  ["startBtn","startRound"],["revealHint","revealHint"],
+  ["ackBtn","ackReady"],["forceBtn","forceBtn"],
+  ["toolPencil","pencil"],["toolEraser","eraser"],["toolUndo","undo"],
+  ["endTurnBtn","endTurn"],["discussHintTxt","discussHintTxt"],
+  ["discussDoneBtn","discussDone"],["voteValidate","validateVote"],
+  ["resultSave","saveDrawing"],["resultShare","shareDrawing"],
+  ["againBtn","newRound"],["resetBtn","resetScoresHost"],
+  ["soloHint","soloHint"],["soloAdd","addPlayer"],
+  ["soloSettingsBtn","soloSettings"],["soloStart","startSolo"],
+  ["soloSetupBack","changeMode"],["soloRevealHint","soloRevealHint"],
+  ["soloAckBtn","ackPass"],
+  ["soloToolPencil","pencil"],["soloToolEraser","eraser"],
+  ["soloToolUndo","undo"],["soloEndTurnBtn","endTurn"],
+  ["soloDiscussBtn","passVote"],["soloVoteHint","soloVoteHint"],
+  ["soloVoteValidate","validateVote"],
+  ["soloResultSave","saveDrawing"],["soloResultShare","shareDrawing"],
+  ["soloAgainBtn","newRound"],["soloHistoryBtn","history"],
+  ["soloResetBtn","resetScores"],["soloPlayersBtn","changePlayers"],
+  ["soloModeBtn","homeBtn"]
+];
+const STATIC_TITLES = [
+  ["#lock .big","lockTitle"],["#mode .big","modeTitle"],
+  ["#menuPanel > .big","menuTitle"],["#menuHistory .big","historyTitle"],
+  ["#menuQr .big","qrTitle"],["#createParty .big","createTitle"],
+  ["#join .big","joinTitle"],["#lobby .big","lobbyTitle"],
+  ["#reveal .big","revealTitle"],["#discussion .big","discussion"],
+  ["#vote .big","voteTitle"],["#soloSetup .big","soloTitle"],
+  ["#soloDiscuss .big","discussion"],["#soloGuess .big","guessCaught"]
+];
+function setModeButton(id, key) {
+  const title = $(id + "Title"), sub = $(id + "Sub");
+  if (title) title.textContent = t(key);
+  if (sub) sub.textContent = t(key + "Small");
+}
+function applyLang() {
+  const ar = LANG === "ar";
+  document.documentElement.lang = ar ? "ar" : "fr";
+  document.documentElement.dir = ar ? "rtl" : "ltr";
+  document.body.classList.toggle("rtl", ar);
+  STATIC_I18N.forEach(([id, key]) => { const el = $(id); if (el) el.textContent = t(key); });
+  STATIC_TITLES.forEach(([sel, key]) => {
+    const el = document.querySelector(sel); if (el) el.textContent = t(key);
+  });
+  setModeButton("modeMulti", "modeMulti");
+  setModeButton("modeSolo", "modeSolo");
+  $("helpBox").innerHTML = t("helpHtml");
+  $("aboutBox").innerHTML = t("aboutHtml");
+  $("homeLangLabel").textContent = LANG === "ar" ? "العربية" : "Français";
+  $("homeLangFlag").className = "lang-flag " + (LANG === "ar" ? "ar" : "fr");
+  $("homeSettingsBtn").setAttribute("aria-label", t("settingsBtn"));
+  $("homeSettingsBtn").title = t("settingsBtn");
+  if (typeof demoRefreshLang === "function") demoRefreshLang();
+  $("kw").placeholder = t("kwPh");
+  $("hostName").placeholder = t("hostNamePh");
+  $("name").placeholder = t("namePh");
+  $("partyCodeInput").placeholder = t("partyCodePh");
+  $("customWord").placeholder = t("customWordPh");
+  $("optKeyword").placeholder = t("newKeywordPh");
+  document.querySelectorAll(".face.front").forEach(el => {
+    el.innerHTML = esc(t("cardFront")) + "<small>" + esc(t("cardFrontSmall")) + "</small>";
+  });
+  document.querySelectorAll("#optLangSeg button").forEach(b =>
+    b.classList.toggle("on", b.dataset.lang === LANG));
+  document.querySelectorAll(".ink-label").forEach(el => el.textContent = t("inkTurn"));
+  if (typeof menuRender === "function" && !$("menuOverlay").classList.contains("hidden")) menuRender();
+  if (typeof render === "function" && multiMode && S) render();
+  if (typeof soloRefreshLang === "function") soloRefreshLang();
+}
+function setLang(lang, announce) {
+  LANG = lang === "ar" ? "ar" : "fr";
+  try { localStorage.setItem("cs_lang", LANG); } catch(e) {}
+  // Manche solo en cours : convertir mot et catégorie affichés.
+  if (typeof G !== "undefined" && G && G.word) {
+    G.word = SoloEngine.wordLabel(G.word, LANG);
+    const inv = {};
+    Object.keys(SoloEngine.CATEGORIES_AR).forEach(k => inv[SoloEngine.CATEGORIES_AR[k]] = k);
+    const canonical = inv[G.category] || G.category;
+    G.category = SoloEngine.categoryLabel(canonical, LANG);
+    G.guessOptions = G.guessOptions.map(w => SoloEngine.wordLabel(w, LANG));
+    G.setOptions({lang: LANG});
+  }
+  applyLang();
+  if (typeof myId !== "undefined" && myId && multiMode) {
+    api("/api/lang", {player_id: myId, lang: LANG})
+      .then(j => { S = j.state; render(); }).catch(() => {});
+  }
+  if (announce) toast(t("langChanged"));
+}
+
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add("hidden"), 3500);
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function paintStrokes(canvas, strokes, curPts, curColor){
+  const ctx = canvas.getContext("2d"), W = canvas.width;
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,W,W);
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 9;
+  for(const st of (strokes||[])){
+    ctx.strokeStyle = st.color; ctx.beginPath();
+    st.points.forEach((pt,i)=> i?ctx.lineTo(pt[0]*W,pt[1]*W):ctx.moveTo(pt[0]*W,pt[1]*W));
+    ctx.stroke();
+  }
+  if(curPts && curPts.length>=1){
+    // Trait en cours visible immédiatement sous le doigt, même un point.
+    ctx.strokeStyle = curColor || "#333";
+    ctx.fillStyle = curColor || "#333";
+    if(curPts.length===1){
+      ctx.beginPath();
+      ctx.arc(curPts[0][0]*W, curPts[0][1]*W, 5, 0, Math.PI*2);
+      ctx.fill();
+    }else{
+      ctx.beginPath();
+      curPts.forEach((pt,i)=> i?ctx.lineTo(pt[0]*W,pt[1]*W):ctx.moveTo(pt[0]*W,pt[1]*W));
+      ctx.stroke();
+    }
+  }
+}
+function cardHtml(sec){
+  if(sec.intruder){
+    const letter = sec.firstLetter || sec.first_letter;
+    const two = sec.twoIntruders || sec.two_intruders;
+    return {cls:"face back intruder", html:
+      `<div class="q">?</div><div class="word">${esc(t("intruderCard"))}</div>
+       ${sec.category
+         ? `<div class="cat">${esc(t("categoryIs"))} <b>${esc(sec.category)}</b></div>`
+         : `<div class="cat"><b>${esc(t("secretCategory"))}</b> ${esc(t("hardNote"))}</div>`}
+       ${letter?`<div class="cat">${esc(t("firstLetterIs"))} <b style="font-size:26px">${esc(letter)}</b></div>`:""}
+       ${two?`<div class="cat">${esc(t("twoIntrudersNote"))}</div>`:""}
+       <div class="cat">${esc(t("intruderAdvice"))}</div>`};
+  }
+  return {cls:"face back normal", html:
+    `<div class="cat">${esc(t("secretWordIs"))}</div>
+     <div class="word">${esc(sec.word||"")}</div>
+     <div class="cat">${esc(t("categoryIs"))} ${esc(sec.category||"")}</div>
+     <div class="cat">${esc(t("drawAdvice"))}</div>`};
+}
+// Confettis sobres à la victoire du groupe.
+function confetti(){
+  const colors = ["#0879D9","#FFC629","#E94B43","#40B978","#853CE8"];
+  for(let i=0;i<36;i++){
+    const el = document.createElement("div");
+    el.className = "confetti";
+    el.style.left = (Math.random()*100) + "vw";
+    el.style.background = colors[i % colors.length];
+    el.style.animationDelay = (Math.random()*0.7) + "s";
+    el.style.transform = "rotate(" + Math.floor(Math.random()*180) + "deg)";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3600);
+  }
+}
+// Image du dessin final : titre, dessin, mot secret et date en légende.
+function drawingImage(strokes, word, category){
+  const c = document.createElement("canvas");
+  c.width = 900; c.height = 1080;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#FFF9EF"; ctx.fillRect(0,0,900,1080);
+  ctx.fillStyle = "#07366E";
+  ctx.font = "bold 54px Georgia, serif"; ctx.textAlign = "center";
+  ctx.fillText("Chelet Skon", 450, 78);
+  ctx.fillStyle = "#5a6b76"; ctx.font = "28px system-ui, sans-serif";
+  ctx.fillText(t("appSub"), 450, 120);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(70,150,760,760);
+  ctx.strokeStyle = "#CFE6F7"; ctx.lineWidth = 4;
+  ctx.strokeRect(70,150,760,760);
+  ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 11;
+  (strokes||[]).forEach(st => {
+    ctx.strokeStyle = st.color; ctx.beginPath();
+    st.points.forEach((pt,i) => i
+      ? ctx.lineTo(70+pt[0]*760, 150+pt[1]*760)
+      : ctx.moveTo(70+pt[0]*760, 150+pt[1]*760));
+    ctx.stroke();
+  });
+  ctx.fillStyle = "#24313a"; ctx.font = "bold 40px system-ui, sans-serif";
+  ctx.fillText(t("secretWord") + " " + (word || "?"), 450, 972);
+  ctx.fillStyle = "#5a6b76"; ctx.font = "27px system-ui, sans-serif";
+  const d = new Date();
+  const dateTxt = d.toLocaleDateString(LANG === "ar" ? "ar-TN" : "fr-FR");
+  ctx.fillText((category ? category + " · " : "") + dateTxt, 450, 1018);
+  return c.toDataURL("image/png");
+}
+function saveDrawing(share, strokes, word, category){
+  const dataUrl = drawingImage(strokes, word, category);
+  const base64 = dataUrl.split(",")[1];
+  const iso = new Date().toISOString().slice(0,10);
+  const name = SoloEngine.drawingFileName(word, iso);
+  if(window.CheletSkon && window.CheletSkon.saveImage){
+    const msg = share && window.CheletSkon.shareImage
+      ? window.CheletSkon.shareImage(base64, name)
+      : window.CheletSkon.saveImage(base64, name);
+    toast(msg);
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = dataUrl; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast(t("drawingSavedDl"));
+}
+
+// ================= Options du menu ☰ =================
+const OPT = (() => {
+  let o = {turnSeconds:20, inkUnlimited:false, vibration:true,
+           categories:null, difficulty:"normal", twoIntruders:false,
+           discussionSeconds:60, darkMode:false};
+  try{ Object.assign(o, JSON.parse(localStorage.getItem("cs_options") || "{}")); }catch(e){}
+  if([10,20,30].indexOf(o.turnSeconds) < 0) o.turnSeconds = 20;
+  o.inkUnlimited = !!o.inkUnlimited;
+  o.vibration = o.vibration !== false;
+  if(["facile","normal","difficile"].indexOf(o.difficulty) < 0) {
+    o.difficulty = o.easyMode ? "facile" : "normal";
+  }
+  o.twoIntruders = !!o.twoIntruders;
+  if([0,30,60,90].indexOf(o.discussionSeconds) < 0) o.discussionSeconds = 60;
+  o.darkMode = !!o.darkMode;
+  if(!Array.isArray(o.categories) || !o.categories.length) o.categories = null;
+  return o;
+})();
+function applyDark(){ document.body.classList.toggle("dark", OPT.darkMode); }
+applyDark();
+function saveOptions(){
+  try{ localStorage.setItem("cs_options", JSON.stringify(OPT)); }catch(e){}
+}
+// Mots personnalisés mémorisés sur ce téléphone.
+function loadCustomWords(){
+  try{ return SoloEngine.cleanCustomWords(
+    JSON.parse(localStorage.getItem("cs_custom_words") || "[]")); }
+  catch(e){ return []; }
+}
+function saveCustomWords(list){
+  try{ localStorage.setItem("cs_custom_words", JSON.stringify(list)); }catch(e){}
+}
+let CUSTOM_WORDS = loadCustomWords();
+// Historique des scores entre soirées (mode un seul appareil).
+function loadHistory(){
+  try{ return JSON.parse(localStorage.getItem("cs_history") || "{}") || {}; }
+  catch(e){ return {}; }
+}
+function saveHistory(h){
+  try{ localStorage.setItem("cs_history", JSON.stringify(h)); }catch(e){}
+}
+// Catégories connues : les 8 tunisiennes + celles des mots personnalisés.
+function knownCategories(){
+  const cats = SoloEngine.CATEGORIES.slice();
+  CUSTOM_WORDS.forEach(c => { if(cats.indexOf(c.category) < 0) cats.push(c.category); });
+  return cats;
+}
+function categoryWordCount(cat){
+  let n = SoloEngine.WORDS.filter(w => w[1] === cat).length;
+  n += CUSTOM_WORDS.filter(c => c.category === cat).length;
+  return n;
+}
+// Options complètes à donner au moteur solo / au serveur.
+function loadPlayedWords(){
+  try{ return JSON.parse(localStorage.getItem("cs_played_words") || "[]"); }
+  catch(e){ return []; }
+}
+function savePlayedWords(){
+  if(!G) return;
+  try{ localStorage.setItem("cs_played_words",
+    JSON.stringify(G.playedWords || [])); }catch(e){}
+}
+function gameOptions(){
+  return {turnSeconds:OPT.turnSeconds, inkUnlimited:OPT.inkUnlimited,
+          categories:OPT.categories, difficulty:OPT.difficulty,
+          twoIntruders:OPT.twoIntruders,
+          discussionSeconds:OPT.discussionSeconds,
+          lang:LANG || "fr", customWords:CUSTOM_WORDS,
+          playedWords:loadPlayedWords()};
+}
+function settingsSummary(){
+  const cats = OPT.categories
+    ? t("summaryCats", {n: OPT.categories.length}) : t("summaryAllCats");
+  return cats + " · " + t("summaryCustom", {n: CUSTOM_WORDS.length})
+    + " · " + t("summaryDiff", {diff: t(OPT.difficulty)})
+    + (OPT.twoIntruders ? " · " + t("summaryTwo") : "")
+    + " · " + (OPT.discussionSeconds
+        ? t("summaryDiscuss", {sec: OPT.discussionSeconds})
+        : t("summaryNoDiscuss"))
+    + " · " + t("summaryTurn", {sec: OPT.turnSeconds});
+}
+function buzz(pattern){
+  if(OPT.vibration && navigator.vibrate) navigator.vibrate(pattern || 60);
+}
+function currentKeyword(){
+  try{ return localStorage.getItem("cs_keyword") || MOT_CLE; }catch(e){ return MOT_CLE; }
+}
+let currentMode = "none"; // none | solo | multi
+
+// ================= Mode plusieurs téléphones =================
+let myId = sessionStorage.getItem("cs_id") || "";
+let myToken = sessionStorage.getItem("cs_token") || "";
+let S = null;
+let drawing = false, curPts = [], lastSend = 0;
+let multiMode = false;
+let selectedVote = null;
+let toolMode = "pencil"; // pencil | eraser (mode plusieurs téléphones)
+let selectedColor = SoloEngine.PLAYER_COLORS[0];
+let hostSelectedColor = SoloEngine.PLAYER_COLORS[0];
+function renderSwatches(boxId, selected, taken, cb){
+  const box = $(boxId);
+  box.innerHTML = SoloEngine.PLAYER_COLORS.map(c =>
+    `<span class="swatch ${c===selected?"picked":""} ${taken.indexOf(c)>=0?"taken":""}"
+       data-color="${c}" style="background:${c}"></span>`).join("");
+  box.querySelectorAll("[data-color]").forEach(el =>
+    el.onclick = () => cb(el.dataset.color));
+}
+
+async function api(path, body){
+  body = body || {};
+  // Jeton secret personnel : l'identifiant public seul ne suffit plus.
+  if(body.player_id && body.player_id === myId && myToken) {
+    body = Object.assign({}, body, {player_token:myToken});
+  }
+  const r = await fetch(path, {method:"POST",
+    headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(trError(j.error || "Erreur du serveur"));
+  return j;
+}
+function nameOf(id){ const p=(S.players||[]).find(p=>p.id===id); return p?p.name:"?"; }
+function playerRows(activeId){
+  return S.players.map(p =>
+    `<div class="player ${p.id===activeId?"active":""}">
+       <span class="dot" style="background:${p.color}"></span>
+       <span>${esc(p.name)}${p.id===myId?" " + esc(t("you")):""}</span>
+       ${p.id===S.host_id?'<span class="badge">'+esc(t("hostBadge"))+'</span>':""}
+       ${S.phase!=="lobby"&&!p.in_round?'<span class="badge">'+esc(t("nextRoundBadge"))+'</span>':""}
+       <span class="score">${esc(t("points",{n:p.score}))}</span>
+     </div>`).join("");
+}
+function paint(canvas){
+  const me = S && S.players.find(p=>p.id===myId);
+  paintStrokes(canvas, S ? S.strokes : [], drawing ? curPts : null, me ? me.color : "#333");
+}
+async function hostAddress(){
+  try{
+    const r = await fetch("/api/hostinfo");
+    const j = await r.json();
+    const addrs = (j.addresses||[]).filter(a=>a!=="127.0.0.1");
+    const main = addrs.length ? addrs[0] : "192.168.43.1";
+    let addr = "http://" + main + ":" + (j.port||8765);
+    if(S && S.party_code) addr += "/?code=" + S.party_code;
+    return addr;
+  }catch(e){
+    return "http://192.168.43.1:8765"
+      + (S && S.party_code ? "/?code=" + S.party_code : "");
+  }
+}
+async function showHostAddress(boxId, addrId){
+  $(addrId).textContent = await hostAddress();
+  $(boxId).classList.remove("hidden");
+}
+function render(){
+  if(!S || !multiMode) return;
+  const isHost = myId === S.host_id;
+  if(S.phase === "lobby"){
+    show("lobby");
+    $("lobbyPlayers").innerHTML = playerRows(null);
+    $("lobbyHint").textContent = S.players.length < S.min_players
+      ? t("lobbyWaitPlayers", {min:S.min_players, n:S.players.length})
+      : isHost ? t("lobbyHostReady") : t("lobbyWaitHost");
+    $("startBtn").classList.toggle("hidden", !isHost);
+    $("startBtn").disabled = S.players.length < S.min_players;
+    $("lobbySettingsBtn").classList.toggle("hidden", !isHost);
+    $("lobbyCodeBox").classList.toggle("hidden", !(isHost && S.party_code));
+    if(isHost && S.party_code) $("lobbyCode").textContent = S.party_code;
+    if(isHost) showHostAddress("lobbyAddrBox","lobbyAddr");
+  }
+  else if(S.phase === "reveal"){
+    if(!S.in_round){ show("lobby"); $("lobbyPlayers").innerHTML = playerRows(null);
+      $("lobbyHint").textContent = t("lobbyInRound");
+      $("startBtn").classList.add("hidden");
+      $("lobbySettingsBtn").classList.add("hidden"); return; }
+    show("reveal");
+    const c = cardHtml(S.secret || {});
+    $("cardBack").className = c.cls;
+    $("cardBack").innerHTML = c.html;
+    $("ackBtn").disabled = !!S.acked;
+    $("ackBtn").textContent = S.acked ? t("ackWaiting") : t("ackReady");
+    $("ackHint").textContent = t("acksCount",
+      {n:S.acks_count||0, total:S.players.filter(p=>p.in_round).length});
+    $("forceBtn").classList.toggle("hidden", !isHost);
+  }
+  else if(S.phase === "drawing"){
+    show("draw");
+    const mine = S.current_id === myId;
+    const turnKey = S.round + "-" + S.turn_index + "-" + S.current_id;
+    if(mine && render._lastTurnKey !== turnKey){
+      render._lastTurnKey = turnKey;
+      buzz(60);
+      scrollCardIntoView("draw");
+    }
+    $("drawBanner").textContent = mine
+      ? t("yourTurnDraw") : t("nameDraws", {name:nameOf(S.current_id)});
+    $("turnInfo").textContent = mine
+      ? t("yourTurnDraw") : t("nameDraws", {name:nameOf(S.current_id)});
+    $("timer").textContent = S.awaiting_first_stroke
+      ? (mine ? t("touchDrawing") : t("waitFirstStroke"))
+      : (S.seconds_left!=null ? S.seconds_left+" s" : "");
+    const pct = S.ink_unlimited ? 100
+      : Math.max(0, Math.min(100, 100*S.ink_remaining/S.ink_max));
+    $("inkBar").style.width = pct+"%";
+    $("inkTxt").textContent = S.ink_unlimited ? t("inkUnlimited") : Math.round(pct)+" %";
+    if(S.paused) $("turnInfo").textContent = t("pausedMenu");
+    $("drawHint").textContent = mine
+      ? (S.awaiting_first_stroke
+          ? t("drawHintMineWait", {sec:S.turn_seconds, n:S.turn_index+1, total:S.total_turns})
+          : t("drawHintMine", {n:S.turn_index+1, total:S.total_turns}))
+      : t("drawHintOther", {n:S.turn_index+1, total:S.total_turns});
+    $("endTurnBtn").classList.toggle("hidden", !mine);
+    $("drawTools").style.display = mine ? "flex" : "none";
+    $("toolPencil").classList.toggle("on", toolMode === "pencil");
+    $("toolEraser").classList.toggle("on", toolMode === "eraser");
+    $("drawPlayers").innerHTML = playerRows(S.current_id);
+    paint($("board"));
+  }
+  else if(S.phase === "discussion"){
+    show("discussion");
+    paint($("boardDiscuss"));
+    $("discussTimer").textContent =
+      S.discussion_seconds_left != null ? S.discussion_seconds_left + " s" : "";
+    $("discussDoneBtn").classList.toggle("hidden", !isHost);
+    $("discussHint").textContent = isHost ? "" : t("discussWait");
+  }
+  else if(S.phase === "vote"){
+    show("vote");
+    paint($("boardVote"));
+    if(S.my_vote) selectedVote = S.my_vote;
+    $("voteHint").textContent = (S.vote_round===2 ? t("voteHintTie") : t("voteHint"))
+      + t("voteHow");
+    $("voteList").innerHTML = S.players.filter(p=>p.in_round && p.id!==myId).map(p =>
+      `<button class="vote-btn ${selectedVote===p.id?"picked":""}" data-vote="${p.id}">
+         <span class="dot" style="background:${p.color};display:inline-block;vertical-align:middle"></span>
+         ${esc(p.name)} ${selectedVote===p.id?"✓":""}</button>`).join("");
+    document.querySelectorAll("[data-vote]").forEach(b =>
+      b.onclick = () => { selectedVote = b.dataset.vote; render(); });
+    const vb = $("voteValidate");
+    vb.disabled = !selectedVote;
+    vb.textContent = S.my_vote ? t("voteSaved") : t("validateVote");
+    vb.onclick = () => {
+      if(!selectedVote) return;
+      api("/api/vote",{player_id:myId,target_id:selectedVote})
+        .then(j=>{S=j.state;buzz(60);render();}).catch(e=>toast(e.message));
+    };
+    $("voteCount").textContent = t("votesCount", {n:S.votes_cast, total:S.votes_needed});
+    $("voteSkipAbsent").classList.toggle("hidden", !isHost);
+    $("voteSkipAbsent").onclick = () => api("/api/skip_absent",{player_id:myId})
+      .then(j=>{S=j.state;render();}).catch(e=>toast(e.message));
+  }
+  else if(S.phase === "guess"){
+    show("guess");
+    paint($("boardGuess"));
+    if(S.secret && S.secret.intruder){
+      $("guessTitle").textContent = t("guessCaught");
+      $("guessArea").innerHTML =
+        `<p class="hint">${esc(S.secret.category
+            ? t("guessHint", {cat:S.secret.category}) : t("guessHintNoCat"))}</p>` +
+        (S.guess_options||[]).map(w=>`<button data-guess="${esc(w)}">${esc(w)}</button>`).join("") +
+        `<input id="freeGuess" placeholder="${esc(t("freeGuessPh"))}"><button class="alt" id="freeBtn">${esc(t("validateGuess"))}</button>`;
+      document.querySelectorAll("[data-guess]").forEach(b =>
+        b.onclick = () => api("/api/guess",{player_id:myId,guess:b.dataset.guess})
+          .then(j=>{S=j.state;render();}).catch(e=>toast(e.message)));
+      $("freeBtn").onclick = () => api("/api/guess",{player_id:myId,guess:$("freeGuess").value})
+        .then(j=>{S=j.state;render();}).catch(e=>toast(e.message));
+    }else{
+      $("guessTitle").textContent = t("guessOtherTitle");
+      $("guessArea").innerHTML = `<p class="hint">${esc(t("guessOtherHint"))}</p>`;
+    }
+  }
+  else if(S.phase === "result"){
+    show("result");
+    paint($("boardResult"));
+    const r = S.result || {};
+    const intruderIds = r.intruder_ids || [r.intruder_id];
+    $("resultTitle").textContent = r.intruder_wins
+      ? (intruderIds.length > 1 ? t("intrudersWin") : t("intruderWins"))
+      : t("groupWins");
+    $("resultTxt").innerHTML =
+      `${esc(trReason(r.reason||""))}<br>`
+      + `${esc(intruderIds.length > 1 ? t("intrudersWere") : t("intruderWas"))} `
+      + `<b>${esc(intruderIds.map(nameOf).join(" + "))}</b>.<br>`
+      + `${esc(t("secretWord"))} <b>${esc(r.word||"")}</b> (${esc(r.category||"")})`;
+    $("resultPlayers").innerHTML = playerRows(null);
+    $("againBtn").classList.toggle("hidden", !isHost);
+    $("resetBtn").classList.toggle("hidden", !isHost);
+    $("resultHint").textContent = isHost ? "" : t("resultWaitHost");
+    $("resultSave").onclick = () => saveDrawing(false, S.strokes, r.word, r.category);
+    $("resultShare").onclick = () => saveDrawing(true, S.strokes, r.word, r.category);
+    const confKey = S.round + "-" + (r.word||"");
+    if(!r.intruder_wins && render._confettiFor !== confKey){
+      render._confettiFor = confKey; confetti();
+    }
+  }
+}
+async function poll(){
+  if(!myId || !multiMode) return;
+  try{
+    const r = await fetch("/api/state?player_id="+encodeURIComponent(myId)
+      + "&player_token="+encodeURIComponent(myToken));
+    S = await r.json(); $("netErr").textContent = "";
+    if(S.players && !S.players.some(p=>p.id===myId)){
+      // Serveur relancé (application fermée puis rouverte) : on rejoint à nouveau.
+      myId = ""; myToken = "";
+      sessionStorage.removeItem("cs_id"); sessionStorage.removeItem("cs_token");
+      S = null; show("join"); return;
+    }
+    render();
+  }catch(e){ $("netErr").textContent = t("netLost"); }
+}
+setInterval(poll, 700);
+
+// Code de partie venu du QR code (?code=XXXX), pré-rempli pour l'ami.
+try{
+  const codeParam = new URLSearchParams(location.search).get("code");
+  if(codeParam) $("partyCodeInput").value = codeParam.toUpperCase().slice(0,4);
+}catch(e){}
+async function refreshJoinColors(){
+  let taken = [];
+  try{
+    const r = await fetch("/api/state?player_id=");
+    const j = await r.json();
+    taken = (j.players || []).map(p => p.color);
+  }catch(e){}
+  if(taken.indexOf(selectedColor) >= 0){
+    selectedColor = SoloEngine.PLAYER_COLORS.find(c => taken.indexOf(c) < 0)
+      || selectedColor;
+  }
+  renderSwatches("joinColors", selectedColor, taken, c => {
+    selectedColor = c; refreshJoinColors();
+  });
+}
+function renderHostColors(){
+  renderSwatches("hostColors", hostSelectedColor, [], c => {
+    hostSelectedColor = c; renderHostColors();
+  });
+}
+async function doJoin(name, color, partyCode, errId){
+  const j = await api("/api/join", {name:name, color:color,
+    party_code:partyCode || "", lang:LANG || "fr"});
+  myId = j.player_id; myToken = j.player_token || "";
+  sessionStorage.setItem("cs_id", myId);
+  sessionStorage.setItem("cs_token", myToken);
+  S = j.state;
+  // L'hôte envoie tout de suite ses réglages : ils servent pour la partie.
+  if(j.host) pushOptionsToServer();
+  render();
+  return j;
+}
+$("joinBtn").onclick = async () => {
+  try{
+    await doJoin($("name").value, selectedColor,
+      $("partyCodeInput").value.trim().toUpperCase());
+  }catch(e){ $("joinErr").textContent = e.message; refreshJoinColors(); }
+};
+// Création de partie par l'hôte : réglages d'abord, invitation ensuite.
+$("createSettingsBtn").onclick = () => { openMenu(); menuShow("options"); menuRender(); };
+$("createBack").onclick = () => { multiMode = false; currentMode = "none"; show("mode"); };
+$("createBtn").onclick = async () => {
+  try{
+    await doJoin($("hostName").value, hostSelectedColor, "");
+    toast(t("partyCodeIs", {code:(S && S.party_code) || ""}));
+  }catch(e){ $("createErr").textContent = e.message; }
+};
+$("lobbySettingsBtn").onclick = () => { openMenu(); menuShow("options"); menuRender(); };
+$("lobbyQrBtn").onclick = () => { openMenu(); showQr(); };
+$("discussDoneBtn").onclick = () => api("/api/discussion_done",{player_id:myId})
+  .then(j=>{S=j.state;render();}).catch(e=>toast(e.message));
+$("joinBack").onclick = () => { multiMode = false; currentMode = "none"; show("mode"); };
+$("startBtn").onclick = () => api("/api/start",{player_id:myId})
+  .then(j=>{S=j.state;$("flip").classList.remove("open");render();}).catch(e=>toast(e.message));
+$("againBtn").onclick = () => api("/api/start",{player_id:myId})
+  .then(j=>{S=j.state;$("flip").classList.remove("open");render();}).catch(e=>toast(e.message));
+$("resetBtn").onclick = () => api("/api/reset",{player_id:myId})
+  .then(j=>{S=j.state;render();}).catch(e=>toast(e.message));
+$("flip").onclick = () => $("flip").classList.toggle("open");
+$("ackBtn").onclick = () => api("/api/ack",{player_id:myId})
+  .then(j=>{S=j.state;render();}).catch(e=>toast(e.message));
+$("forceBtn").onclick = () => api("/api/force_drawing",{player_id:myId})
+  .then(j=>{S=j.state;render();}).catch(e=>toast(e.message));
+
+const board = $("board");
+function posOf(canvas, e){
+  const r = canvas.getBoundingClientRect();
+  return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),
+          Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];
+}
+// Dessin tactile robuste (correction « je ne peut pas dessiner ») :
+// Pointer Events ET Touch Events ET souris, preventDefault pour empêcher
+// la page de défiler pendant le dessin, capture du pointeur protégée.
+// callbacks : onStart(pos) -> true si le dessin commence, onMove(pos), onEnd().
+function attachDrawing(canvas, cb){
+  let active = false, lastPointerAt = 0;
+  function start(x, y){
+    if(active) return;
+    if(cb.onStart(posOf(canvas, {clientX:x, clientY:y}))) active = true;
+  }
+  function move(x, y){
+    if(active) cb.onMove(posOf(canvas, {clientX:x, clientY:y}));
+  }
+  function end(){ if(active){ active = false; cb.onEnd(); } }
+  canvas.addEventListener("pointerdown", e=>{
+    lastPointerAt = Date.now();
+    e.preventDefault();
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    start(e.clientX, e.clientY);
+  }, {passive:false});
+  canvas.addEventListener("pointermove", e=>{
+    if(active){ e.preventDefault(); move(e.clientX, e.clientY); }
+  }, {passive:false});
+  canvas.addEventListener("pointerup", e=>{ e.preventDefault(); end(); }, {passive:false});
+  canvas.addEventListener("pointercancel", ()=>end());
+  canvas.addEventListener("touchstart", e=>{
+    // Si les Pointer Events fonctionnent, ils ont déjà pris le relais.
+    if(Date.now() - lastPointerAt < 1000) return;
+    e.preventDefault();
+    const t = e.changedTouches[0];
+    if(t) start(t.clientX, t.clientY);
+  }, {passive:false});
+  canvas.addEventListener("touchmove", e=>{
+    if(Date.now() - lastPointerAt < 1000) return;
+    e.preventDefault();
+    const t = e.changedTouches[0];
+    if(t) move(t.clientX, t.clientY);
+  }, {passive:false});
+  canvas.addEventListener("touchend", e=>{
+    if(Date.now() - lastPointerAt < 1000) return;
+    e.preventDefault(); end();
+  }, {passive:false});
+  canvas.addEventListener("touchcancel", ()=>end());
+  canvas.addEventListener("mousedown", e=>{
+    if(Date.now() - lastPointerAt < 1000) return;
+    e.preventDefault(); start(e.clientX, e.clientY);
+  });
+  canvas.addEventListener("mousemove", e=>{ if(active) move(e.clientX, e.clientY); });
+  canvas.addEventListener("mouseup", ()=>end());
+  canvas.addEventListener("mouseleave", ()=>end());
+}
+// Amène la carte de dessin à l'écran (le canvas ne doit pas être sous le pli).
+function scrollCardIntoView(id){
+  const el = $(id);
+  if(el) window.scrollTo(0, Math.max(0, el.offsetTop - 8));
+}
+async function sendStroke(){
+  if(curPts.length === 1) curPts.push([curPts[0][0]+0.002, curPts[0][1]]);
+  if(curPts.length < 2) return;
+  const pts = curPts; curPts = [pts[pts.length-1]];
+  try{ const j = await api("/api/stroke",{player_id:myId,points:pts}); S = j.state; }
+  catch(e){ /* tour terminé entre-temps : on ignore */ }
+  render();
+}
+let eraseLastSend = 0;
+function eraseAtServer(pos){
+  if(Date.now() - eraseLastSend < 120) return;
+  eraseLastSend = Date.now();
+  api("/api/erase", {player_id:myId, x:pos[0], y:pos[1]})
+    .then(j=>{S=j.state;render();}).catch(()=>{});
+}
+attachDrawing(board, {
+  onStart: pos => {
+    if(!S || S.phase!=="drawing" || S.current_id!==myId || S.paused) return false;
+    if(toolMode === "eraser"){ eraseAtServer(pos); return true; }
+    drawing = true; curPts = [pos]; paint(board);
+    return true;
+  },
+  onMove: pos => {
+    if(toolMode === "eraser"){ eraseAtServer(pos); return; }
+    curPts.push(pos); paint(board);
+    if(Date.now()-lastSend > 250 && curPts.length > 4){ lastSend = Date.now(); sendStroke(); }
+  },
+  onEnd: () => {
+    if(toolMode === "eraser") return;
+    drawing = false; sendStroke();
+  }
+});
+$("toolPencil").onclick = () => { toolMode = "pencil"; render(); };
+$("toolEraser").onclick = () => { toolMode = "eraser"; render(); };
+$("toolUndo").onclick = () => api("/api/undo",{player_id:myId})
+  .then(j=>{S=j.state;render();}).catch(e=>toast(e.message));
+$("endTurnBtn").onclick = () => api("/api/end_turn",{player_id:myId})
+  .then(j=>{S=j.state;render();}).catch(e=>toast(e.message));
+
+// ================= Mode un seul appareil =================
+let G = null;                 // partie SoloEngine
+let soloRevealIdx = 0;        // joueur qui voit sa carte
+let soloVoteIdx = 0;          // joueur qui vote
+let soloDrawing = false, soloPts = [], soloLastSend = 0;
+let soloTimer = null;
+let soloToolMode = "pencil";
+let soloDiscussTimer = null;
+let soloDiscussLeftMs = null; // pause du minuteur de discussion (menu)
+
+function soloRows(activeId){
+  return G.players.map(p =>
+    `<div class="player ${p.id===activeId?"active":""}">
+       <span class="dot" style="background:${p.color}"></span>
+       <span>${esc(p.name)}</span>
+       <span class="score">${esc(t("points",{n:p.score}))}</span>
+     </div>`).join("");
+}
+function soloPass(title, name, hint, btnText, cb, skipText, skipCb){
+  $("soloPassTitle").textContent = title;
+  $("soloPassName").textContent = name;
+  $("soloPassHint").textContent = hint || "";
+  $("soloPassBtn").textContent = btnText || t("readyBtn");
+  $("soloPassBtn").onclick = cb;
+  const skip = $("soloPassSkip");
+  skip.classList.toggle("hidden", !skipCb);
+  if(skipCb){ skip.textContent = skipText || t("absentBtn"); skip.onclick = skipCb; }
+  show("soloPass");
+}
+
+// --- Préparation : prénoms ---
+function soloNameInputs(){
+  return Array.from(document.querySelectorAll(".solo-name"));
+}
+function soloAddNameRow(value, color){
+  const rows = soloNameInputs();
+  if(rows.length >= SoloEngine.MAX_PLAYERS) return;
+  const i = rows.length;
+  const taken = Array.from(document.querySelectorAll("#soloNames .name-row"))
+    .map(r => r.dataset.color);
+  let chosen = color;
+  if(SoloEngine.PLAYER_COLORS.indexOf(chosen) < 0 || taken.indexOf(chosen) >= 0){
+    chosen = SoloEngine.PLAYER_COLORS.find(c => taken.indexOf(c) < 0)
+      || SoloEngine.PLAYER_COLORS[i];
+  }
+  const div = document.createElement("div");
+  div.className = "name-row";
+  div.dataset.color = chosen;
+  div.innerHTML = `<span class="dot" style="background:${chosen}"></span>
+    <input class="solo-name" maxlength="20" value="${esc(value||"")}">
+    <button class="ghost solo-remove">✖</button>`;
+  // Toucher le rond : couleur suivante libre, sans doublon.
+  div.querySelector(".dot").onclick = () => {
+    const others = Array.from(document.querySelectorAll("#soloNames .name-row"))
+      .filter(r => r !== div).map(r => r.dataset.color);
+    const palette = SoloEngine.PLAYER_COLORS;
+    let idx = palette.indexOf(div.dataset.color);
+    for(let k=0;k<palette.length;k++){
+      idx = (idx + 1) % palette.length;
+      if(others.indexOf(palette[idx]) < 0) break;
+    }
+    div.dataset.color = palette[idx];
+    div.querySelector(".dot").style.background = palette[idx];
+  };
+  div.querySelector(".solo-remove").onclick = () => {
+    if(soloNameInputs().length <= SoloEngine.MIN_PLAYERS) return;
+    div.remove(); soloRefreshNameRows();
+  };
+  $("soloNames").appendChild(div);
+  soloRefreshNameRows();
+}
+function soloRefreshNameRows(){
+  soloNameInputs().forEach((inp,i)=>{
+    inp.placeholder = t("playerNamePh", {n:i+1});
+    inp.parentElement.querySelector(".solo-remove").title = t("removePlayer");
+  });
+  $("soloAdd").disabled = soloNameInputs().length >= SoloEngine.MAX_PLAYERS;
+}
+function soloInitSetup(){
+  $("soloNames").innerHTML = "";
+  let saved = [], savedColors = [];
+  try{ saved = JSON.parse(localStorage.getItem("cs_solo_names") || "[]"); }catch(e){}
+  try{ savedColors = JSON.parse(localStorage.getItem("cs_solo_colors") || "[]"); }catch(e){}
+  const count = Math.max(SoloEngine.MIN_PLAYERS, Math.min(SoloEngine.MAX_PLAYERS, saved.length || 4));
+  for(let i=0;i<count;i++) soloAddNameRow(saved[i] || "", savedColors[i]);
+  $("soloSetupErr").textContent = "";
+  $("soloSettingsHint").textContent = settingsSummary();
+  show("soloSetup");
+}
+$("soloAdd").onclick = () => soloAddNameRow("");
+$("soloSettingsBtn").onclick = () => { openMenu(); menuShow("options"); menuRender(); };
+$("soloSetupBack").onclick = () => { currentMode = "none"; show("mode"); };
+$("soloStart").onclick = () => {
+  const rows = Array.from(document.querySelectorAll("#soloNames .name-row"))
+    .filter(r => r.querySelector(".solo-name").value.trim());
+  const names = rows.map(r => r.querySelector(".solo-name").value.trim());
+  const colors = rows.map(r => r.dataset.color);
+  try{
+    const opts = gameOptions(); opts.colors = colors;
+    G = SoloEngine.createGame(names, null, opts);
+    G.startRound(); savePlayedWords();
+  }catch(e){ $("soloSetupErr").textContent = trError(e.message); return; }
+  try{
+    localStorage.setItem("cs_solo_names", JSON.stringify(names));
+    localStorage.setItem("cs_solo_colors", JSON.stringify(colors));
+  }catch(e){}
+  soloRevealIdx = 0;
+  soloRevealPass();
+};
+
+// --- Distribution secrète, un par un ---
+function soloRevealPass(){
+  const p = G.players[soloRevealIdx];
+  soloPass(t("revealPassTitle"), p.name,
+    t("revealPassHint", {name:p.name}),
+    t("showMyCard"),
+    () => {
+      const c = cardHtml(G.secretFor(p.id));
+      $("soloCardBack").className = c.cls;
+      $("soloCardBack").innerHTML = c.html;
+      $("soloRevealTitle").textContent = t("cardOf", {name:p.name});
+      $("soloFlip").classList.remove("open");
+      show("soloReveal");
+    });
+}
+$("soloFlip").onclick = () => $("soloFlip").classList.toggle("open");
+$("soloAckBtn").onclick = () => {
+  $("soloFlip").classList.remove("open");
+  soloRevealIdx++;
+  if(soloRevealIdx < G.players.length) soloRevealPass();
+  else soloDrawPass();
+};
+
+// --- Dessin à tour de rôle sur le même écran ---
+function soloDrawPass(){
+  // Garde-fou (bug du 20 déc. 2026) : on n'arrive à la Discussion que
+  // quand les deux rotations sont finies et que la phase est "vote".
+  if(G.phase === "vote"){ soloDiscuss(); return; }
+  if(G.phase === "guess"){ soloGuessPass(); return; }
+  if(G.phase === "result"){ soloShowResult(); return; }
+  const cur = G.currentPlayer();
+  if(!cur){
+    toast(t("screenProblem"));
+    return;
+  }
+  soloPass(t("drawPassTitle", {n:G.turnIndex+1, total:G.totalTurns}), cur.name,
+    t("drawPassHint", {name:cur.name,
+      ink: isFinite(G.inkMax) ? t("inkLimitedTxt") : t("inkUnlimitedTxt"),
+      sec:G.turnSeconds}),
+    t("meDraw"),
+    () => {
+      G.beginTurnOnFirstStroke();
+      soloRenderDraw();
+      scrollCardIntoView("soloDraw");
+    },
+    t("skipTurn"),
+    () => {
+      if(G.phase === "reveal") G.beginTurnOnFirstStroke();
+      G.endTurn(); soloAfterTurn();
+    });
+}
+function soloRenderDraw(){
+  const cur = G.currentPlayer();
+  if(!cur) return;
+  show("soloDraw");
+  $("soloDrawBanner").textContent = t("soloDrawBanner", {name:cur.name});
+  $("soloTurnInfo").textContent = t("nameDraws", {name:cur.name});
+  const left = G.secondsLeft(Date.now());
+  $("soloTimer").textContent = G.awaitingFirstStroke
+    ? t("touchDrawing")
+    : (left!=null ? left+" s" : "");
+  const pct = isFinite(G.inkMax)
+    ? Math.max(0, Math.min(100, 100*G.inkRemaining()/G.inkMax)) : 100;
+  $("soloInkBar").style.width = pct+"%";
+  $("soloInkTxt").textContent = isFinite(G.inkMax) ? Math.round(pct)+" %" : t("inkUnlimited");
+  $("soloDrawHint").textContent = G.awaitingFirstStroke
+    ? t("soloDrawHintWait", {sec:G.turnSeconds, n:G.turnIndex+1, total:G.totalTurns})
+    : t("soloDrawHint", {n:G.turnIndex+1, total:G.totalTurns});
+  $("soloToolPencil").classList.toggle("on", soloToolMode === "pencil");
+  $("soloToolEraser").classList.toggle("on", soloToolMode === "eraser");
+  $("soloDrawPlayers").innerHTML = soloRows(cur.id);
+  paintStrokes($("soloBoard"), G.strokes, soloDrawing ? soloPts : null, cur.color);
+}
+function soloStartTimer(){
+  soloStopTimer();
+  soloTimer = setInterval(() => {
+    if(!G || G.phase !== "drawing"){ soloStopTimer(); return; }
+    if(G.checkTimeout(Date.now())){
+      soloStopTimer(); soloDrawing = false; soloPts = [];
+      if(G.phase === "vote") soloDiscuss(); else soloDrawPass();
+      return;
+    }
+    const left = G.secondsLeft(Date.now());
+    $("soloTimer").textContent = left!=null ? left+" s" : "";
+  }, 250);
+}
+function soloStopTimer(){ if(soloTimer){ clearInterval(soloTimer); soloTimer = null; } }
+function soloAfterTurn(){
+  soloStopTimer(); soloDrawing = false; soloPts = [];
+  if(G.phase === "vote") soloDiscuss(); else soloDrawPass();
+}
+$("soloEndTurnBtn").onclick = () => { G.endTurn(); soloAfterTurn(); };
+
+const soloBoard = $("soloBoard");
+function soloCommitStroke(){
+  if(soloPts.length === 1) soloPts.push([soloPts[0][0]+0.002, soloPts[0][1]]);
+  if(soloPts.length < 2) return false;
+  const pts = soloPts; soloPts = [pts[pts.length-1]];
+  const r = G.addStroke(pts);
+  if(r.turnAdvanced){ soloAfterTurn(); return true; }
+  soloRenderDraw();
+  return false;
+}
+attachDrawing(soloBoard, {
+  onStart: pos => {
+    if(!G || G.phase!=="drawing") return false;
+    if(soloToolMode === "eraser"){
+      if(G.eraseAt(pos[0], pos[1]) > 0) soloRenderDraw();
+      return true;
+    }
+    // Premier trait : le minuteur démarre maintenant, pas avant.
+    if(G.startTimerIfNeeded(Date.now())){
+      soloStartTimer();
+      soloRenderDraw();
+    }
+    soloDrawing = true; soloPts = [pos];
+    const cur = G.currentPlayer();
+    paintStrokes(soloBoard, G.strokes, soloPts, cur ? cur.color : "#333");
+    return true;
+  },
+  onMove: pos => {
+    if(soloToolMode === "eraser"){
+      if(G.eraseAt(pos[0], pos[1]) > 0) soloRenderDraw();
+      return;
+    }
+    soloPts.push(pos);
+    const cur = G.currentPlayer();
+    paintStrokes(soloBoard, G.strokes, soloPts, cur ? cur.color : "#333");
+    if(Date.now()-soloLastSend > 250 && soloPts.length > 4){
+      soloLastSend = Date.now();
+      if(soloCommitStroke()) soloDrawing = false;
+    }
+  },
+  onEnd: () => {
+    if(soloToolMode === "eraser") return;
+    soloDrawing = false; soloCommitStroke();
+  }
+});
+$("soloToolPencil").onclick = () => { soloToolMode = "pencil"; soloRenderDraw(); };
+$("soloToolEraser").onclick = () => { soloToolMode = "eraser"; soloRenderDraw(); };
+$("soloToolUndo").onclick = () => {
+  if(G && G.undoLastStroke()) soloRenderDraw();
+};
+
+// --- Discussion puis vote secret, un par un ---
+function soloStopDiscussTimer(){
+  if(soloDiscussTimer){ clearInterval(soloDiscussTimer); soloDiscussTimer = null; }
+}
+function soloStartDiscussTimer(){
+  soloStopDiscussTimer();
+  const el = $("soloDiscussTimer");
+  if(!G.discussionSeconds){ el.textContent = ""; return; }
+  const tick = () => {
+    const left = G.discussionSecondsLeft(Date.now());
+    el.textContent = left != null ? left + " s" : "";
+    if(G.discussionExpired(Date.now())){
+      soloStopDiscussTimer();
+      buzz([80, 60, 80]);
+      soloVoteIdx = 0; soloVotePass();
+    }
+  };
+  tick();
+  soloDiscussTimer = setInterval(tick, 250);
+}
+function soloDiscuss(){
+  // La Discussion n'existe qu'après le dessin (phase "vote"). Si on y
+  // arrive trop tôt, on retourne au dessin au lieu d'afficher un cadre
+  // vide puis un vote impossible.
+  if(G.phase !== "vote"){ soloDrawPass(); return; }
+  show("soloDiscuss");
+  $("soloDiscussHint").textContent = G.voteRound===2
+    ? t("soloDiscussTie") : t("soloDiscussHint");
+  paintStrokes($("soloBoardDiscuss"), G.strokes, null, null);
+  G.beginDiscussion(Date.now());
+  soloStartDiscussTimer();
+}
+$("soloDiscussBtn").onclick = () => {
+  if(G.phase !== "vote"){
+    toast(t("voteNotOpen"));
+    soloDrawPass();
+    return;
+  }
+  soloStopDiscussTimer();
+  soloVoteIdx = 0; soloVotePass();
+};
+let soloSelectedVote = null;
+function soloAfterVote(){
+  soloVoteIdx++;
+  if(G.phase === "guess") soloGuessPass();
+  else if(G.phase === "result") soloShowResult();
+  else if(soloVoteIdx < G.players.length) soloVotePass();
+  else soloDiscuss(); // égalité : second tour de vote
+}
+function soloVotePass(){
+  const voter = G.players[soloVoteIdx];
+  buzz(60);
+  soloPass(t("votePassTitle"), voter.name,
+    t("votePassHint", {name:voter.name, n:soloVoteIdx+1, total:G.players.length}),
+    t("meVote"),
+    () => {
+      soloSelectedVote = null;
+      $("soloVoteTitle").textContent = t("voteOf", {name:voter.name});
+      $("soloVoteProgress").textContent =
+        t("voteProgress", {n:soloVoteIdx+1, total:G.players.length})
+        + (G.voteRound===2 ? t("voteSecond") : "");
+      $("soloVoteErr").textContent = "";
+      const validate = $("soloVoteValidate");
+      validate.disabled = true;
+      validate.textContent = t("validateVote");
+      const paintList = () => {
+        $("soloVoteList").innerHTML = G.players.filter(p=>p.id!==voter.id).map(p =>
+          `<button class="vote-btn ${soloSelectedVote===p.id?"picked":""}" data-solo-vote="${p.id}">
+             <span class="dot" style="background:${p.color};display:inline-block;vertical-align:middle"></span>
+             ${esc(p.name)} ${soloSelectedVote===p.id?"✓":""}</button>`).join("");
+        document.querySelectorAll("[data-solo-vote]").forEach(b =>
+          b.onclick = () => {
+            soloSelectedVote = b.dataset.soloVote;
+            $("soloVoteErr").textContent = "";
+            validate.disabled = false;
+            paintList();
+          });
+      };
+      paintList();
+      validate.onclick = () => {
+        if(!soloSelectedVote){
+          $("soloVoteErr").textContent = t("pickFirst");
+          return;
+        }
+        try{ G.castVote(voter.id, soloSelectedVote); }
+        catch(e){ $("soloVoteErr").textContent = trError(e.message); return; }
+        buzz(60);
+        soloAfterVote();
+      };
+      $("soloVoteSkip").onclick = () => {
+        try{ G.skipVote(voter.id); }
+        catch(e){ $("soloVoteErr").textContent = trError(e.message); return; }
+        soloAfterVote();
+      };
+      show("soloVote");
+    },
+    t("absentBtn"),
+    () => {
+      try{ G.skipVote(voter.id); }
+      catch(e){ toast(trError(e.message)); return; }
+      soloAfterVote();
+    });
+}
+
+// --- Dernière chance de l'intrus ---
+function soloGuessPass(){
+  const intruder = G.player(G.guesserId || G.intruderId);
+  soloPass(t("guessPassTitle"), intruder.name,
+    t("guessPassHint", {name:intruder.name}),
+    t("meGuess"),
+    () => {
+      $("soloGuessArea").innerHTML =
+        `<p class="hint">${esc(G.difficulty === "difficile"
+            ? t("guessHintNoCat") : t("guessHint", {cat:G.category||""}))}</p>` +
+        G.guessOptions.map(w=>`<button data-solo-guess="${esc(w)}">${esc(w)}</button>`).join("") +
+        `<input id="soloFreeGuess" placeholder="${esc(t("freeGuessPh"))}"><button class="alt" id="soloFreeBtn">${esc(t("validateGuess"))}</button>`;
+      document.querySelectorAll("[data-solo-guess]").forEach(b =>
+        b.onclick = () => { G.guess(b.dataset.soloGuess); soloShowResult(); });
+      $("soloFreeBtn").onclick = () => { G.guess($("soloFreeGuess").value); soloShowResult(); };
+      show("soloGuess");
+      paintStrokes($("soloBoardGuess"), G.strokes, null, null);
+    },
+    t("guessAbandon"),
+    () => { G.guess(""); soloShowResult(); });
+}
+
+// --- Résultat ---
+let soloHistoryRecordedFor = null;
+function soloShowResult(){
+  soloStopTimer();
+  buzz([80, 60, 80]);
+  const r = G.result || {};
+  // Historique des soirées : une seule fois par manche terminée
+  // (l'objet résultat est nouveau à chaque manche).
+  if(r.points && soloHistoryRecordedFor !== r){
+    soloHistoryRecordedFor = r;
+    const entries = G.players.map(p => ({name:p.name, points:r.points[p.id] || 0}));
+    saveHistory(SoloEngine.History.add(loadHistory(), entries));
+  }
+  const intruderIds = r.intruder_ids || [r.intruder_id];
+  const intruderNames = intruderIds.map(id => {
+    const pl = G.player(id); return pl ? pl.name : "?";
+  }).join(" + ");
+  $("soloResultTitle").textContent = r.intruder_wins
+    ? (intruderIds.length > 1 ? t("intrudersWin") : t("intruderWins"))
+    : t("groupWins");
+  $("soloResultTxt").innerHTML =
+    `${esc(trReason(r.reason||""))}<br>`
+    + `${esc(intruderIds.length > 1 ? t("intrudersWere") : t("intruderWas"))} `
+    + `<b>${esc(intruderNames)}</b>.<br>`
+    + `${esc(t("secretWord"))} <b>${esc(r.word||"")}</b> (${esc(r.category||"")})`;
+  $("soloResultPlayers").innerHTML = soloRows(null);
+  $("soloResultSave").onclick = () => saveDrawing(false, G.strokes, r.word, r.category);
+  $("soloResultShare").onclick = () => saveDrawing(true, G.strokes, r.word, r.category);
+  show("soloResult");
+  paintStrokes($("soloBoardResult"), G.strokes, null, null);
+  if(!r.intruder_wins && soloShowResult._confettiFor !== r){
+    soloShowResult._confettiFor = r; confetti();
+  }
+}
+$("soloAgainBtn").onclick = () => {
+  try{ G.setOptions(gameOptions()); G.startRound(); savePlayedWords(); }
+  catch(e){ toast(trError(e.message)); return; }
+  soloRevealIdx = 0; soloRevealPass();
+};
+$("soloHistoryBtn").onclick = () => { openMenu(); renderHistory(); menuShow("history"); };
+$("soloResetBtn").onclick = () => { G.resetScores(); soloShowResult(); };
+$("soloPlayersBtn").onclick = () => soloInitSetup();
+$("soloModeBtn").onclick = () => { currentMode = "none"; show("mode"); };
+
+
+function soloRefreshLang(){
+  if(currentMode !== "solo") return;
+  $("soloSettingsHint").textContent = settingsSummary();
+  soloRefreshNameRows();
+  if(!G) return;
+  if(!$("soloDraw").classList.contains("hidden")) soloRenderDraw();
+  else if(!$("soloDiscuss").classList.contains("hidden")){
+    $("soloDiscussHint").textContent = G.voteRound===2
+      ? t("soloDiscussTie") : t("soloDiscussHint");
+  }
+  else if(!$("soloResult").classList.contains("hidden") && G.phase === "result"){
+    soloShowResult();
+  }
+}
+
+// ================= Menu ☰ (visible en permanence, même en pleine partie) =================
+// Le menu ne montre jamais le mot secret ni l'intrus.
+let menuPausedSoloMs = null;   // temps restant du tour solo pendant le menu
+let menuPausedMulti = false;   // pause serveur demandée par l'hôte
+let menuConfirmAction = null;
+
+function menuInRound(){
+  if(currentMode === "solo" && G)
+    return ["reveal","drawing","vote","guess"].indexOf(G.phase) >= 0;
+  if(currentMode === "multi" && S)
+    return ["reveal","drawing","discussion","vote","guess"].indexOf(S.phase) >= 0;
+  return false;
+}
+function menuIsHost(){ return currentMode === "multi" && S && myId === S.host_id; }
+
+function menuShow(view){
+  $("menuMain").classList.toggle("hidden", view !== "main");
+  $("menuOptions").classList.toggle("hidden", view !== "options");
+  $("menuHistory").classList.toggle("hidden", view !== "history");
+  $("menuQr").classList.toggle("hidden", view !== "qr");
+  $("menuHelp").classList.toggle("hidden", view !== "help");
+  $("menuAbout").classList.toggle("hidden", view !== "about");
+  $("menuConfirm").classList.toggle("hidden", view !== "confirm");
+}
+function menuRender(){
+  $("menuDemoQuit").classList.toggle("hidden", currentMode !== "demo");
+  $("menuHint").textContent =
+    currentMode === "demo" ? t("demoProgress", {n:demoStep+1, total:DEMO_TOTAL})
+    : currentMode === "solo" ? t("menuHintSolo")
+    : currentMode === "multi"
+      ? (menuIsHost() ? t("menuHintHost") : t("menuHintGuest"))
+      : t("menuHintNone");
+  $("menuRestart").disabled = currentMode === "none"
+    || (currentMode === "solo" && !G)
+    || (currentMode === "multi" && !menuIsHost());
+  $("menuRestart").textContent = (currentMode === "multi" && S && !menuIsHost())
+    ? t("restartHost") : t("restart");
+  document.querySelectorAll("#optTurnSeg button").forEach(b =>
+    b.classList.toggle("on", +b.dataset.turn === OPT.turnSeconds));
+  document.querySelectorAll("#optInkSeg button").forEach(b =>
+    b.classList.toggle("on", (b.dataset.ink === "unlimited") === OPT.inkUnlimited));
+  document.querySelectorAll("#optVibSeg button").forEach(b =>
+    b.classList.toggle("on", (b.dataset.vib === "on") === OPT.vibration));
+  const guestMulti = currentMode === "multi" && S && !menuIsHost();
+  document.querySelectorAll(
+    "#optTurnSeg button, #optInkSeg button, #optDiffSeg button,"
+    + " #optTwoSeg button, #optDiscussSeg button")
+    .forEach(b => b.disabled = guestMulti);
+  $("optMultiHint").textContent = guestMulti ? t("optGuestHint")
+    : currentMode === "multi" ? t("optHostHint") : t("optSoloHint");
+  // Chez un invité, on montre les réglages de l'hôte.
+  const diff = guestMulti && S ? (S.difficulty || "normal") : OPT.difficulty;
+  document.querySelectorAll("#optDiffSeg button").forEach(b =>
+    b.classList.toggle("on", b.dataset.diff === diff));
+  const two = guestMulti && S ? !!S.two_intruders : OPT.twoIntruders;
+  document.querySelectorAll("#optTwoSeg button").forEach(b =>
+    b.classList.toggle("on", (b.dataset.two === "on") === two));
+  const discuss = guestMulti && S ? S.discussion_seconds : OPT.discussionSeconds;
+  document.querySelectorAll("#optDiscussSeg button").forEach(b =>
+    b.classList.toggle("on", +b.dataset.discuss === discuss));
+  document.querySelectorAll("#optDarkSeg button").forEach(b =>
+    b.classList.toggle("on", (b.dataset.dark === "on") === OPT.darkMode));
+  document.querySelectorAll("#optLangSeg button").forEach(b =>
+    b.classList.toggle("on", b.dataset.lang === LANG));
+  renderCategoryOptions(guestMulti);
+  renderCustomWords(guestMulti);
+}
+// Cases à cocher des catégories. Au moins une doit rester cochée.
+function renderCategoryOptions(guestMulti){
+  const box = $("optCategories");
+  const selected = guestMulti && S
+    ? (S.categories || knownCategories())
+    : (OPT.categories || knownCategories());
+  box.innerHTML = knownCategories().map(cat =>
+    `<label class="check-row">
+       <input type="checkbox" data-cat="${esc(cat)}"
+         ${selected.indexOf(cat) >= 0 ? "checked" : ""}
+         ${guestMulti ? "disabled" : ""}>
+       <span>${esc(SoloEngine.categoryLabel(cat, LANG))}</span>
+       <span class="cnt">${esc(t("wordsCount",{n:categoryWordCount(cat)}))}</span>
+     </label>`).join("");
+  box.querySelectorAll("[data-cat]").forEach(cb => {
+    cb.onchange = () => {
+      const checked = Array.from(box.querySelectorAll("[data-cat]:checked"))
+        .map(x => x.dataset.cat);
+      if(!checked.length){
+        cb.checked = true;
+        toast(t("catAtLeastOne"));
+        return;
+      }
+      OPT.categories = checked.length === knownCategories().length
+        ? null : checked;
+      applyOptions();
+      toast(t("catsChosen", {list: checked.map(c =>
+        SoloEngine.categoryLabel(c, LANG)).join(" · ")}));
+    };
+  });
+  // Liste des catégories pour un nouveau mot personnalisé.
+  const sel = $("customCat");
+  const previous = sel.value;
+  sel.innerHTML = knownCategories().concat(
+      knownCategories().indexOf(SoloEngine.CUSTOM_CATEGORY) < 0
+        ? [SoloEngine.CUSTOM_CATEGORY] : [])
+    .map(cat => `<option value="${esc(cat)}">${esc(SoloEngine.categoryLabel(cat, LANG))}</option>`).join("");
+  sel.value = previous || SoloEngine.CUSTOM_CATEGORY;
+  if(!sel.value) sel.selectedIndex = 0;
+}
+function renderCustomWords(guestMulti){
+  const box = $("customList");
+  $("customWord").disabled = !!guestMulti;
+  $("customCat").disabled = !!guestMulti;
+  $("customAdd").disabled = !!guestMulti;
+  if(!CUSTOM_WORDS.length){
+    box.innerHTML = `<p class="hint">${esc(t("noCustom"))}</p>`;
+    return;
+  }
+  box.innerHTML = CUSTOM_WORDS.map((c, i) =>
+    `<div class="word-row"><span>${esc(c.word)}</span>
+       <span class="cat">${esc(SoloEngine.categoryLabel(c.category, LANG))}</span>
+       <button class="ghost" data-del-word="${i}" ${guestMulti ? "disabled" : ""}
+         title="Supprimer ce mot">✖</button></div>`).join("");
+  box.querySelectorAll("[data-del-word]").forEach(b => {
+    b.onclick = () => {
+      const removed = CUSTOM_WORDS.splice(+b.dataset.delWord, 1)[0];
+      saveCustomWords(CUSTOM_WORDS);
+      applyOptions();
+      toast(t("wordDeleted", {word: removed ? removed.word : ""}));
+    };
+  });
+}
+function openMenu(){
+  menuShow("main");
+  menuRender();
+  $("menuOverlay").classList.remove("hidden");
+  // Pause du minuteur pendant le menu.
+  if(currentMode === "solo" && G && G.phase === "drawing" && G.deadline){
+    menuPausedSoloMs = Math.max(0, G.deadline - Date.now());
+    soloStopTimer();
+  }
+  if(currentMode === "solo" && G && G.discussionDeadline
+      && !$("soloDiscuss").classList.contains("hidden")){
+    soloDiscussLeftMs = Math.max(0, G.discussionDeadline - Date.now());
+    soloStopDiscussTimer();
+  }
+  if(menuIsHost() && S && S.phase === "drawing" && !S.paused){
+    menuPausedMulti = true;
+    api("/api/pause", {player_id:myId, paused:true})
+      .then(j => { S = j.state; }).catch(() => { menuPausedMulti = false; });
+  }
+}
+function closeMenu(resume){
+  $("menuOverlay").classList.add("hidden");
+  if(resume !== false){
+    if(menuPausedSoloMs != null && G && G.phase === "drawing"){
+      G.deadline = Date.now() + menuPausedSoloMs;
+      soloRenderDraw();
+      soloStartTimer();
+    }
+    if(menuPausedMulti){
+      api("/api/pause", {player_id:myId, paused:false})
+        .then(j => { S = j.state; render(); }).catch(() => {});
+    }
+    if(soloDiscussLeftMs != null && G){
+      G.discussionDeadline = Date.now() + soloDiscussLeftMs;
+      soloStartDiscussTimer();
+    }
+    soloDiscussLeftMs = null;
+  }
+  menuPausedSoloMs = null;
+  menuPausedMulti = false;
+  menuConfirmAction = null;
+}
+function menuAsk(text, action){
+  if(!menuInRound()){ action(); return; }
+  $("menuConfirmTxt").textContent = text;
+  menuConfirmAction = action;
+  menuShow("confirm");
+}
+$("menuBtn").onclick = openMenu;
+$("menuOverlay").addEventListener("click", e => {
+  if(e.target === $("menuOverlay")) closeMenu(true);
+});
+$("menuResume").onclick = () => closeMenu(true);
+$("menuConfirmNo").onclick = () => { menuConfirmAction = null; menuShow("main"); };
+$("menuConfirmYes").onclick = () => {
+  const a = menuConfirmAction;
+  menuConfirmAction = null;
+  if(a) a();
+};
+$("menuRestart").onclick = () => menuAsk(t("restartConfirm"),
+  () => {
+    if(currentMode === "solo" && G){
+      closeMenu(false);
+      soloStopTimer();
+      try{
+        G.setOptions(gameOptions());
+        G.startRound(); savePlayedWords();
+      }catch(e){ toast(trError(e.message)); return; }
+      soloRevealIdx = 0;
+      soloRevealPass();
+      toast(t("restartToast"));
+    }else if(menuIsHost()){
+      api("/api/restart", {player_id:myId})
+        .then(j => { S = j.state; selectedVote = null;
+                     $("flip").classList.remove("open");
+                     closeMenu(false); render();
+                     toast(t("restartAllToast")); })
+        .catch(e => toast(e.message));
+    }
+  });
+$("menuNew").onclick = () => menuAsk(t("newConfirm"),
+  () => {
+    if(currentMode === "demo"){ closeMenu(false); exitDemo(); }
+    else if(currentMode === "solo"){
+      closeMenu(false);
+      soloStopTimer();
+      soloInitSetup();
+    }else if(menuIsHost()){
+      api("/api/reset", {player_id:myId})
+        .then(j => { S = j.state; selectedVote = null;
+                     closeMenu(false); render();
+                     toast(t("newToast")); })
+        .catch(e => toast(e.message));
+    }else{
+      closeMenu(false);
+      multiMode = false;
+      currentMode = "none";
+      show("mode");
+    }
+  });
+$("menuQuit").onclick = () => menuAsk(t("quitConfirm"),
+  () => {
+    closeMenu(false);
+    soloStopTimer();
+    if(window.CheletSkon && window.CheletSkon.quitApp){
+      window.CheletSkon.quitApp();
+      return;
+    }
+    // Navigateur d'un ami : retour à l'écran du mot-clé.
+    multiMode = false;
+    currentMode = "none";
+    sessionStorage.removeItem("cs_unlocked");
+    $("kw").value = "";
+    show("lock");
+  });
+$("menuOptionsBtn").onclick = () => { menuRender(); menuShow("options"); };
+$("menuOptionsBack").onclick = () => { menuRender(); menuShow("main"); };
+
+function pushOptionsToServer(){
+  if(!menuIsHost()) return;
+  api("/api/options", {player_id:myId, turn_seconds:OPT.turnSeconds,
+                       ink_unlimited:OPT.inkUnlimited,
+                       categories:OPT.categories, difficulty:OPT.difficulty,
+                       two_intruders:OPT.twoIntruders,
+                       discussion_seconds:OPT.discussionSeconds,
+                       custom_words:CUSTOM_WORDS})
+    .then(j => { S = j.state; render(); }).catch(e => toast(e.message));
+}
+function applyOptions(){
+  saveOptions();
+  if(G) G.setOptions(gameOptions());
+  pushOptionsToServer();
+  menuRender();
+  if($("soloSettingsHint")) $("soloSettingsHint").textContent = settingsSummary();
+  if($("createSummary")) $("createSummary").textContent = settingsSummary();
+}
+document.querySelectorAll("#optLangSeg button").forEach(b =>
+  b.onclick = () => setLang(b.dataset.lang, true));
+document.querySelectorAll("#optTurnSeg button").forEach(b =>
+  b.onclick = () => { OPT.turnSeconds = +b.dataset.turn; applyOptions();
+                      toast(t("turnToast", {sec:OPT.turnSeconds})); });
+document.querySelectorAll("#optInkSeg button").forEach(b =>
+  b.onclick = () => { OPT.inkUnlimited = b.dataset.ink === "unlimited"; applyOptions();
+                      toast(OPT.inkUnlimited ? t("inkUnlimitedToast") : t("inkLimitedToast")); });
+document.querySelectorAll("#optDiffSeg button").forEach(b =>
+  b.onclick = () => { OPT.difficulty = b.dataset.diff; applyOptions();
+                      toast(t("diffToast", {diff:t(OPT.difficulty)})); });
+document.querySelectorAll("#optTwoSeg button").forEach(b =>
+  b.onclick = () => { OPT.twoIntruders = b.dataset.two === "on"; applyOptions();
+                      toast(OPT.twoIntruders ? t("twoToastOn") : t("twoToastOff")); });
+document.querySelectorAll("#optDiscussSeg button").forEach(b =>
+  b.onclick = () => { OPT.discussionSeconds = +b.dataset.discuss; applyOptions();
+                      toast(OPT.discussionSeconds
+                        ? t("discussToast", {sec:OPT.discussionSeconds})
+                        : t("discussOffToast")); });
+document.querySelectorAll("#optDarkSeg button").forEach(b =>
+  b.onclick = () => { OPT.darkMode = b.dataset.dark === "on";
+                      saveOptions(); applyDark(); menuRender();
+                      toast(OPT.darkMode ? t("darkToastOn") : t("darkToastOff")); });
+$("customAdd").onclick = () => {
+  const word = $("customWord").value.trim();
+  const cat = $("customCat").value || SoloEngine.CUSTOM_CATEGORY;
+  if(word.length < 2){ toast(t("wordTooShort")); return; }
+  const dup = SoloEngine.WORDS.some(w =>
+      SoloEngine.normalize(w[0]) === SoloEngine.normalize(word))
+    || CUSTOM_WORDS.some(c =>
+      SoloEngine.normalize(c.word) === SoloEngine.normalize(word));
+  if(dup){ toast(t("wordExists")); return; }
+  CUSTOM_WORDS.push({word:word, category:cat});
+  CUSTOM_WORDS = SoloEngine.cleanCustomWords(CUSTOM_WORDS);
+  saveCustomWords(CUSTOM_WORDS);
+  // Cocher automatiquement la catégorie du nouveau mot pour qu'il sorte.
+  if(OPT.categories && OPT.categories.indexOf(cat) < 0){
+    OPT.categories.push(cat);
+    if(OPT.categories.length === knownCategories().length) OPT.categories = null;
+  }
+  $("customWord").value = "";
+  applyOptions();
+  toast(t("wordAdded", {word:word,
+    cat:SoloEngine.categoryLabel(cat, LANG)}));
+};
+$("customWord").addEventListener("keydown", e=>{
+  if(e.key==="Enter") $("customAdd").click();
+});
+
+// Classement des soirées (historique gardé sur ce téléphone).
+function renderHistory(){
+  const rows = SoloEngine.History.sorted(loadHistory());
+  $("historyList").innerHTML = rows.length
+    ? rows.map((r, i) =>
+        `<div class="player"><span><b>${i+1}.</b></span>
+           <span>${esc(r.name)}</span>
+           <span class="cnt" style="color:var(--muted);font-size:13px">${esc(t("roundsCount",{n:r.rounds}))}</span>
+           <span class="score">${esc(t("points",{n:r.points}))}</span></div>`).join("")
+    : `<p class="hint">${esc(t("historyEmpty"))}</p>`;
+}
+$("menuHistoryBtn").onclick = () => { renderHistory(); menuShow("history"); };
+$("menuHistoryBack").onclick = () => { menuRender(); menuShow("main"); };
+$("historyReset").onclick = () => {
+  $("menuConfirmTxt").textContent = t("historyResetConfirm");
+  menuConfirmAction = () => {
+    saveHistory(SoloEngine.History.reset());
+    renderHistory();
+    menuShow("history");
+    toast(t("historyResetToast"));
+  };
+  menuShow("confirm");
+};
+
+// QR code vers l'adresse du point d'accès, généré hors ligne.
+async function showQr(){
+  menuShow("qr");
+  const addr = await hostAddress();
+  $("qrAddr").textContent = addr
+    + (S && S.party_code ? "  ·  " + t("partyCodeIs", {code:S.party_code}) : "");
+  const canvas = $("qrCanvas");
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+  try{
+    const qr = CheletQR.encode(addr);
+    const quiet = 4, total = qr.size + quiet*2;
+    const cell = Math.floor(canvas.width / total);
+    const offset = Math.floor((canvas.width - cell*total) / 2);
+    ctx.fillStyle = "#24313a";
+    for(let y=0;y<qr.size;y++)
+      for(let x=0;x<qr.size;x++)
+        if(qr.modules[y][x])
+          ctx.fillRect(offset+(x+quiet)*cell, offset+(y+quiet)*cell, cell, cell);
+  }catch(e){
+    $("qrHint").textContent = t("qrFail");
+  }
+}
+$("menuQrBtn").onclick = showQr;
+$("menuQrBack").onclick = () => { menuRender(); menuShow("main"); };
+document.querySelectorAll("#optVibSeg button").forEach(b =>
+  b.onclick = () => { OPT.vibration = b.dataset.vib === "on"; saveOptions(); menuRender();
+                      buzz(60); });
+$("optKeywordSave").onclick = () => {
+  const kw = $("optKeyword").value.trim();
+  if(kw.length < 3){ toast(t("keywordTooShort")); return; }
+  try{ localStorage.setItem("cs_keyword", kw); }catch(e){}
+  $("optKeyword").value = "";
+  toast(t("keywordSaved"));
+};
+
+// ================= Aide et démo guidée =================
+// Aide : règles courtes, questions fréquentes, e-mail vers skon.
+// Aucune donnée n'est envoyée automatiquement.
+function contactEmail(){
+  const subject = t("emailSubject"), body = t("emailBody");
+  if(window.CheletSkon && window.CheletSkon.openEmail){
+    toast(window.CheletSkon.openEmail(subject, body));
+    return;
+  }
+  window.location.href = "mailto:919kander@gmail.com?subject="
+    + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+}
+function openHelp(){
+  $("helpBox").innerHTML = t("helpHtml");
+  openMenu();
+  menuShow("help");
+}
+$("menuHelpBtn").onclick = () => { $("helpBox").innerHTML = t("helpHtml"); menuShow("help"); };
+$("menuHelpBack").onclick = () => { menuRender(); menuShow("main"); };
+$("helpEmailBtn").onclick = contactEmail;
+$("homeRulesBtn").onclick = openHelp;
+$("homeHistoryBtn").onclick = () => {
+  openMenu(); renderHistory(); menuShow("history");
+};
+$("homeAboutBtn").onclick = () => {
+  $("aboutBox").innerHTML = t("aboutHtml");
+  openMenu(); menuShow("about");
+};
+$("menuAboutBack").onclick = () => { menuRender(); menuShow("main"); };
+$("aboutHelpBtn").onclick = () => {
+  $("helpBox").innerHTML = t("helpHtml"); menuShow("help");
+};
+$("aboutEmailBtn").onclick = contactEmail;
+$("homeSettingsBtn").onclick = () => { openMenu(); menuShow("options"); };
+$("homeLangBtn").onclick = () => setLang(LANG === "ar" ? "fr" : "ar", true);
+$("demoHelp").onclick = openHelp;
+
+// Démo : manche fictive guidée, aucun score, aucun historique.
+// Logique pure entre les marqueurs, testée sous Node.
+// DEMO-LOGIC-START
+const DEMO_TOTAL = 8;
+function demoValidate(step, state){
+  state = state || {};
+  if(step === 1 || step === 2) return state.cardOpen ? null : "card";
+  if(step === 3) return state.drew ? null : "demoDrawFirst";
+  if(step === 5) return state.vote ? null : "demoPickFirst";
+  if(step === 6) return state.guess ? null : "demoPickFirst";
+  return null;
+}
+function demoVoteRight(vote){ return vote === "Yassine"; }
+function demoGuessRight(guess){ return guess === "Couscous"; }
+// DEMO-LOGIC-END
+let demoStep = 0;
+let demoState = {};
+const DEMO_PLAYERS = [
+  {name:"Skon", color:"#0879D9"}, {name:"Amina", color:"#E94B43"},
+  {name:"Yassine", color:"#40B978"}, {name:"Lina", color:"#FFC629"}];
+const DEMO_STROKES = [
+  {color:"#0879D9", points:[[0.22,0.55],[0.35,0.72],[0.65,0.72],[0.78,0.55]]},
+  {color:"#E94B43", points:[[0.30,0.50],[0.42,0.40],[0.58,0.40],[0.70,0.50]]},
+  {color:"#40B978", points:[[0.72,0.30],[0.72,0.62]]},
+  {color:"#FFC629", points:[[0.38,0.34],[0.46,0.28],[0.54,0.34]]}];
+function startDemo(){
+  currentMode = "demo"; multiMode = false;
+  demoStep = 0; demoState = {cardOpen:false, drew:false, vote:null,
+    guess:null, feedback:false, userStrokes:[]};
+  renderDemo();
+}
+function exitDemo(){
+  currentMode = "none";
+  show("mode");
+}
+function demoWord(){ return SoloEngine.wordLabel("Couscous", LANG); }
+function demoCat(){ return SoloEngine.categoryLabel("Cuisine tunisienne", LANG); }
+function renderDemo(){
+  if(currentMode !== "demo") return;
+  show("demo");
+  $("demoProgress").textContent = t("demoProgress",
+    {n:demoStep+1, total:DEMO_TOTAL});
+  $("demoTitle").textContent = t("demoS"+demoStep+"Title");
+  let note = t("demoS"+demoStep+"Note");
+  if(demoState.feedback && demoStep === 5)
+    note += " " + t(demoVoteRight(demoState.vote) ? "demoRightVote" : "demoWrongVote");
+  if(demoState.feedback && demoStep === 6)
+    note += " " + t(demoGuessRight(demoState.guess) ? "demoRightGuess" : "demoWrongGuess");
+  $("demoNote").textContent = note;
+  $("demoErr").textContent = "";
+  $("demoNext").textContent = demoStep === DEMO_TOTAL-1
+    ? t("demoPlayReal") : t("demoNext");
+  const area = $("demoArea");
+  if(demoStep === 0){
+    area.innerHTML = DEMO_PLAYERS.map(p =>
+      `<div class="player"><span class="dot" style="background:${p.color}"></span>
+       <span>${esc(p.name)}</span></div>`).join("");
+  } else if(demoStep === 1 || demoStep === 2){
+    const sec = demoStep === 1
+      ? {intruder:false, word:demoWord(), category:demoCat()}
+      : {intruder:true, category:demoCat()};
+    const c = cardHtml(sec);
+    area.innerHTML = `<div class="flip ${demoState.cardOpen?"open":""}" id="demoFlip">
+      <div class="flip-inner">
+      <div class="face front">${esc(t("cardFront"))}<small>${esc(t("cardFrontSmall"))}</small></div>
+      <div class="${c.cls}">${c.html}</div></div></div>`;
+    $("demoFlip").onclick = () => {
+      demoState.cardOpen = !demoState.cardOpen; renderDemo();
+    };
+  } else if(demoStep === 3 || demoStep === 4){
+    area.innerHTML = `<canvas id="demoBoard" class="board" width="640" height="640"
+      role="img" aria-label="Dessin de la démo"></canvas>`;
+    const canvas = $("demoBoard");
+    const all = () => DEMO_STROKES.concat(demoState.userStrokes);
+    paintStrokes(canvas, all(), null, null);
+    if(demoStep === 3){
+      let pts = [];
+      attachDrawing(canvas, {
+        onStart: pos => { pts = [pos];
+          paintStrokes(canvas, all(), pts, "#0879D9"); return true; },
+        onMove: pos => { pts.push(pos);
+          paintStrokes(canvas, all(), pts, "#0879D9"); },
+        onEnd: () => {
+          if(pts.length === 1) pts.push([pts[0][0]+0.002, pts[0][1]]);
+          if(pts.length >= 2){
+            demoState.userStrokes.push({color:"#0879D9", points:pts});
+            demoState.drew = true; $("demoErr").textContent = "";
+          }
+          pts = []; paintStrokes(canvas, all(), null, null);
+        }
+      });
+    }
+  } else if(demoStep === 5){
+    area.innerHTML = DEMO_PLAYERS.slice(1).map(p =>
+      `<button class="vote-btn ${demoState.vote===p.name?"picked":""}"
+         data-demo-vote="${esc(p.name)}">
+         <span class="dot" style="background:${p.color};display:inline-block;vertical-align:middle"></span>
+         ${esc(p.name)} ${demoState.vote===p.name?"✓":""}</button>`).join("");
+    area.querySelectorAll("[data-demo-vote]").forEach(b =>
+      b.onclick = () => { demoState.vote = b.dataset.demoVote;
+        demoState.feedback = false; renderDemo(); });
+  } else if(demoStep === 6){
+    const opts = ["Couscous","Brik à l'œuf","Harissa","Makroudh"];
+    area.innerHTML = opts.map(w =>
+      `<button class="vote-btn ${demoState.guess===w?"picked":""}"
+         data-demo-guess="${esc(w)}">${esc(SoloEngine.wordLabel(w, LANG))}
+         ${demoState.guess===w?"✓":""}</button>`).join("");
+    area.querySelectorAll("[data-demo-guess]").forEach(b =>
+      b.onclick = () => { demoState.guess = b.dataset.demoGuess;
+        demoState.feedback = false; renderDemo(); });
+  } else {
+    area.innerHTML = `<canvas id="demoBoard" class="board small" width="640" height="640"></canvas>
+      <div class="btn-row">
+        <button id="demoAgain" class="ghost">${esc(t("demoAgain"))}</button>
+        <button id="demoHome" class="ghost">${esc(t("demoHome"))}</button>
+      </div>`;
+    paintStrokes($("demoBoard"), DEMO_STROKES.concat(demoState.userStrokes), null, null);
+    $("demoAgain").onclick = startDemo;
+    $("demoHome").onclick = exitDemo;
+  }
+}
+function demoRefreshLang(){
+  if(currentMode === "demo" && !$("demo").classList.contains("hidden")) renderDemo();
+}
+$("demoNext").onclick = () => {
+  if(demoStep === DEMO_TOTAL-1){
+    currentMode = "solo"; multiMode = false; soloInitSetup(); return;
+  }
+  const problem = demoValidate(demoStep, demoState);
+  if(problem === "card"){
+    demoState.cardOpen = true; renderDemo(); return;
+  }
+  if(problem){ $("demoErr").textContent = t(problem); return; }
+  if((demoStep === 5 || demoStep === 6) && !demoState.feedback){
+    demoState.feedback = true; renderDemo(); return;
+  }
+  demoStep++;
+  demoState.cardOpen = false;
+  demoState.feedback = false;
+  renderDemo();
+};
+$("demoQuit").onclick = exitDemo;
+$("menuDemoQuit").onclick = () => { closeMenu(false); exitDemo(); };
+$("helpDemoBtn").onclick = () => { closeMenu(false); startDemo(); };
+
+// ================= Mot-clé et choix du mode =================
+function unlocked(){ return sessionStorage.getItem("cs_unlocked")==="1"; }
+$("unlock").onclick = () => {
+  if($("kw").value.trim() === currentKeyword()){
+    sessionStorage.setItem("cs_unlocked","1");
+    show("mode");
+    showHostAddress("hostAddrBox","hostAddr");
+  }else{
+    $("lockErr").textContent = t("kwWrong");
+    $("kw").value = "";
+  }
+};
+$("kw").addEventListener("keydown", e=>{ if(e.key==="Enter") $("unlock").click(); });
+$("modeMulti").onclick = () => {
+  multiMode = true; currentMode = "multi";
+  if(myId){ show("lobby"); poll(); }
+  else if(window.CheletSkon && window.CheletSkon.quitApp){
+    // Dans l'application : l'hôte crée la partie et règle les options
+    // avant d'inviter les amis par QR code ou code de partie.
+    $("createSummary").textContent = settingsSummary();
+    renderHostColors();
+    show("createParty");
+  }else{
+    show("join");
+    refreshJoinColors();
+  }
+};
+$("modeSolo").onclick = () => { multiMode = false; currentMode = "solo"; soloInitSetup(); };
+// Choix de la langue dès le début, avant le lancement du jeu.
+function afterLangChoice(){
+  if(unlocked()){ show("mode"); showHostAddress("hostAddrBox","hostAddr"); }
+  else show("lock");
+}
+$("langFr").onclick = () => { setLang("fr", false); afterLangChoice(); };
+$("langAr").onclick = () => { setLang("ar", false); afterLangChoice(); };
+
+if(!LANG){
+  // Premier lancement : langue d'abord, en français par défaut pour
+  // les textes autour des deux gros boutons.
+  LANG = "fr";
+  applyLang();
+  LANG = null;
+  show("lang");
+}else{
+  applyLang();
+  afterLangChoice();
+}
+</script></body></html>
