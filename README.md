@@ -54,6 +54,10 @@ Une démo guidée optionnelle explique le jeu pas à pas avec des joueurs fictif
 
 ## Installer
 
+**Téléchargement officiel gratuit : [Chelet Skon sur itch.io](https://iskander-saidani.itch.io/chelet-skon)** — APK Android et version PC, sans compte et sans paiement. Mot-clé à l’ouverture du jeu : `chelet-skon`.
+
+Vous pouvez aussi télécharger les fichiers directement depuis ce dépôt, ci-dessous.
+
 ### Android
 
 1. Téléchargez [`releases/Chelet-Skon-v3.0.apk`](releases/Chelet-Skon-v3.0.apk) sur votre téléphone.
@@ -146,5 +150,7 @@ Voir [`LICENSE`](LICENSE). Choix proposé à valider par l’auteur : code sous 
 - **حاسوب**: افتح `pc/Chelet-Skon-PC.html` في المتصفح. من غير تثبيت ومن غير إنترنت.
 
 48 كلمة تونسية في 8 أصناف، بالفرنسية والعربية، من غير حساب ومن غير خلاص ومن غير تتبّع.
+
+**التحميل الرسمي المجاني: [Chelet Skon على itch.io](https://iskander-saidani.itch.io/chelet-skon)** — نسخة أندرويد ونسخة حاسوب. كلمة الدخول: `chelet-skon`.
 
 للتواصل: **919kander@gmail.com**
